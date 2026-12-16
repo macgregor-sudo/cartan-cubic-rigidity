@@ -1,0 +1,41 @@
+name = "cartan_cubic_rigidity"
+version = "1.0.0"
+description = "Lean formalization of the rigidity of Cartan's isoparametric cubics among symmetric cubic tensors, the sharp 1/14 deviation gap, a tolerant form of Hurwitz's theorem and the region of attraction of the one-loop flow."
+defaultTargets = ["CubicRigidity", "CartanCubicRigidity"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# Earlier AI-generated work of the author, cartan-cubic-planes v1.0.2: symmetric cubics, the four
+# Cartan cubics, their classification and the one-loop potential. Used in proofs only.
+[[require]]
+name = "cartan_cubic_planes"
+scope = "macgregor-sudo"
+git = "https://github.com/macgregor-sudo/cartan-cubic-planes.git"
+rev = "1757cc7c89275ab7add4f8bbde4ca7171422bbc4"
+
+# Earlier AI-generated work of the author, quaternionic-mub-bound v1.0.0: used only for the
+# five-planes corollary.
+[[require]]
+name = "quaternionic_mub_bound"
+scope = "macgregor-sudo"
+git = "https://github.com/macgregor-sudo/quaternionic-mub-bound.git"
+rev = "12f6e508223a02fe465e4fb7f0c8e454daf720f3"
+
+[[lean_lib]]
+name = "CubicRigidity"
+srcDir = "src"
+globs = ["CubicRigidity.+"]
+
+# The statement file (Challenge, definitions and theorems without proofs), the proof-side copy of
+# its definitions, and the file that proves the same statements from the library (Solution).
+[[lean_lib]]
+name = "CartanCubicRigidity"
+srcDir = "src"
+globs = ["CartanCubicRigidity.+"]

@@ -1,0 +1,173 @@
+version: v0.4
+project:
+  name: "On Chebyshev's problem and the rigidity of Cartan's cubics"
+  description: |-
+    How small can the peak of ‖T(x,x)‖² on the unit sphere be at fixed Frobenius norm? For a nonzero real symmetric cubic tensor T in dimension n ≥ 3, Theorem A gives the lower bound r = ‖T‖²/N, where N = n(n+2)/2. Equality holds exactly for Cartan’s cubics in dimensions 5, 8, 14 and 26, up to scale and orthogonal change of variables. Let C consist of zero and all equality cases. In other dimensions C = {0}. The deviation δ = max_{‖x‖=1} |‖T(x,x)‖²/r − 1| satisfies δ ≥ c dist(T,C)/‖T‖ with c = 1/100. Outside the four dimensions, δ has a minimum in each dimension. In dimension three it is 1/14, attained only by the ternary Chebyshev cubic up to scale and rotation. In every excluded dimension n ≥ 4 it exceeds 1/14.
+
+    Theorem B assumes the rescaled one-loop Wess–Zumino equation. Its gradient potential A is bounded below by −N/(4(n+10)) on real symmetric couplings in n ≥ 3 dimensions, with equality exactly at Cartan cubics of squared norm 2N/(n+10). From nonzero symmetric initial data the forward solution exists uniquely and stays symmetric and nonzero. Write A₄ for the quartic part of A and T̂ = √N T/‖T‖. The quartic excess X = (4/3)(A₄(T̂) − N(n+10)/16) never increases. Initial X ≤ 1/196 forces one of the four dimensions and convergence to a single minimizer.
+
+    For a bilinear map μ from ℝᵈ × ℝᵈ to ℝᵈ, d ≥ 1, suppose |‖μ(x,y)‖² − ‖x‖²‖y‖²| ≤ ε‖x‖²‖y‖² for all x,y. Lean proves d ∈ {1,2,4,8} for ε ≤ 31/169 or ε < 1/d. The paper proves this dimension restriction for all ε < 1. For ε < 1/d or ε ≤ 1/16, one length-multiplying product satisfies both the Frobenius and operator bounds of Theorem 4.2.
+  authors:
+    - name: "Robert R. MacGregor"
+      orcid: "0009-0003-1734-8054"
+  responsible_maintainers:
+    - Robert R. MacGregor
+  license: Apache-2.0
+classification:
+  arxiv: [math.MG, math.RA, math-ph]
+  msc2020: ['15A69', '17A75', '53C40', '81T17']
+sources:
+  - type: paper
+    title: "On Chebyshev's problem and the rigidity of Cartan's cubics"
+    authors: ["Robert R. MacGregor"]
+    relationship: formalizes
+    location: "Theorems A and B and part of Theorem 4.2 (tolerant Hurwitz theorem)"
+    note: "docs/PAPER-COVERAGE.tsv records the scope of the Lean results for each numbered statement."
+  - type: paper
+    title: "Sur des familles remarquables d'hypersurfaces isoparamétriques dans les espaces sphériques"
+    authors: ["É. Cartan"]
+    relationship: background
+    id: "https://doi.org/10.1007/BF01580289"
+    location: "Math. Z. 45 (1939), 335–367, Part I, § I, nos. 1–6, pp. 336–341"
+    note: "The four isoparametric cubics."
+  - type: paper
+    title: "A generalization of Cartan's theorem on isoparametric cubics"
+    authors: ["V. G. Tkachev"]
+    relationship: background
+    id: "https://doi.org/10.1090/S0002-9939-10-10385-2"
+    location: "Proc. Amer. Math. Soc. 138 (2010), 2889–2895, Theorem 1.1"
+    note: "Classification of cubic solutions of the eikonal equation, quoted in the paper as Theorem 2.3. The Lean proof uses the formalization in cartan-cubic-planes."
+  - type: paper
+    title: "A Jordan algebra approach to the cubic eiconal equation"
+    authors: ["V. G. Tkachev"]
+    relationship: background
+    id: "https://doi.org/10.1016/j.jalgebra.2014.06.039"
+    location: "J. Algebra 419 (2014), 34–51, arXiv:1211.7223v2, Theorem 1(α)"
+    note: "The substitution X = √3 Θ gives the paper’s trace metric and the cubic √6 times the trace of the Jordan cube of Θ."
+  - type: paper
+    title: "Hsiang cubics as spherical Chebyshev polynomials: equioscillation and idempotent quadrature"
+    authors: ["V. G. Tkachev"]
+    relationship: background
+    id: "https://arxiv.org/abs/2610.13532v1"
+    location: "(1.2)–(1.3), Theorem 4.1, Remark 6.4 and (6.7)"
+    note: "The lower bound for harmonic cubics and its equality case."
+  - type: paper
+    title: "Chebyshev polynomials and best rank-one approximation ratio"
+    authors: ["A. Agrachev", "K. Kozhasov", "A. Uschmajew"]
+    relationship: background
+    id: "https://arxiv.org/abs/1904.00488v2"
+    location: "SIAM J. Matrix Anal. Appl. 41 (2020), 308–331, arXiv:1904.00488v2, Theorem 1.2"
+    note: "Best rank-one approximation ratio and the ternary extremal."
+  - type: paper
+    title: "Über homogene Polynome in (L²)"
+    authors: ["S. Banach"]
+    relationship: background
+    id: "https://doi.org/10.4064/sm-7-1-36-44"
+    location: "Studia Math. 7 (1938), 36–44, §3, Hilfssatz 2, pp. 40–41"
+    note: "The norm of a symmetric multilinear form equals its diagonal supremum; proved in the library."
+  - type: paper
+    title: "Convexity properties of the cone of nonnegative polynomials"
+    authors: ["G. Blekherman"]
+    relationship: background
+    id: "https://doi.org/10.1007/s00454-004-1090-x"
+    location: "Discrete Comput. Geom. 32 (2004), 345–371, Theorem 6.3"
+    note: "Maximum of a nonnegative form against its sphere average; the degree-four case is proved in the library."
+  - type: paper
+    title: "Ueber die Composition der quadratischen Formen von beliebig vielen Variabeln"
+    authors: ["A. Hurwitz"]
+    relationship: background
+    location: "Nachr. Königl. Ges. Wiss. Göttingen, Math.-Phys. Kl. (1898), 309–316"
+    note: "The Lean proof imports a formalized classification through the dependencies."
+  - type: paper
+    title: "The octonions"
+    authors: ["J. C. Baez"]
+    relationship: background
+    id: "https://arxiv.org/abs/math/0105155"
+    location: "Bull. Amer. Math. Soc. 39 (2002), 145–205, §1.1, Theorem 1"
+    note: "Normed division algebras."
+  - type: paper
+    title: "On the parallelizability of the spheres"
+    authors: ["R. Bott", "J. Milnor"]
+    relationship: background
+    id: "https://doi.org/10.1090/S0002-9904-1958-10166-4"
+    location: "Bull. Amer. Math. Soc. 64 (1958), 87–89, Corollary 1, p. 87"
+    note: "Dimension restriction for real division algebras used in the paper for ε < 1. The Lean proofs do not use this result."
+  - type: paper
+    title: "Vector fields on spheres"
+    authors: ["J. F. Adams"]
+    relationship: background
+    location: "Ann. of Math. 75 (1962), Theorem 1.1"
+    note: "Alternative proof in the paper of the dimension clause of Theorem 4.2 for ε < 1. The Lean proofs do not use this result."
+  - type: paper
+    title: "Seeking SUSY fixed points in the 4 − ε expansion"
+    authors: ["P. Liendo", "J. Rong"]
+    relationship: background
+    id: "https://doi.org/10.1007/JHEP12(2021)033"
+    location: "J. High Energy Phys. 2021(12) 033, (2.1)–(2.3)"
+    note: "Equation (2.1) gives the one-loop beta function. Lean takes the rescaled component equation in Section 2.4 of the paper as the definition of the flow."
+related_formalizations:
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000073-v1.json
+    relationship: builds-on
+    note: "cartan-cubic-planes v1.0.2 at 1757cc7c89275ab7add4f8bbde4ca7171422bbc4, an earlier AI-generated formalization of the author, is a Lake dependency; registered at v1.0.0, 38a79db212924d3f85f38d86277330d833f8c83f, with the same Lean sources. It supplies the symmetric cubics, the four model cubics, the classification of cubics of constant energy, the one-loop potential, the orthogonal-product form of Hurwitz's theorem and the quaternionic closed planes. The statement file reproduces its complex and Hermitian matrix definitions and adapts its quaternionic scalar-star instance. The library adapts its interval-gluing and polarization proofs. See THIRD_PARTY_NOTICES.md."
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-12-10-000057-v1.json
+    relationship: builds-on
+    note: "quaternionic-mub-bound v1.0.0 at 12f6e508223a02fe465e4fb7f0c8e454daf720f3, an earlier AI-generated formalization of the author, is a Lake dependency, used only for Corollary 5.12 through QuaternionicMUB.DimensionThree.maximum_four."
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000005-v1.json
+    relationship: builds-on
+    note: "albert-sequential-measurements v2.0.0 at 10e5ca8ce341a1cb3a812569d3081005a40007c8, an earlier AI-generated formalization of the author, is a transitive Lake dependency through cartan-cubic-planes and quaternionic-mub-bound. Its CompositionAlgebra.hurwitz_classification is used, and the octonion conventions of the statement file follow its src/Challenge.lean."
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-08-29-000018-v1.json
+    relationship: builds-on
+    note: "Composition Algebras supplies the Hurwitz classification adapted within the albert-sequential-measurements dependency."
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-10-16-000013-v1.json
+    relationship: other
+    note: "compact-albert-recognition at 40d3b344180d9ddb78aaa2876873377c1e631515, an earlier AI-generated formalization of the author, on frames in the compact Albert algebra. No code was taken directly from this package."
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-10-29-000034-v1.json
+    relationship: other
+    note: "tight-39-code at 46f01c135aacea9003435e7f1dc99b4a69568e83, an earlier AI-generated formalization of the author, on tight codes in the Cayley plane. No code was taken directly from this package."
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-09-13-000001-v1.json
+    relationship: other
+    note: "albert-frame-triple-invariants at dd06ef5d423a0e4a5d814d2c221e999b98887ee1, an earlier AI-generated formalization of the author, on frame triples in the split Albert algebra. No code was taken directly from this package."
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-12-11-000005-v1.json
+    relationship: other
+    note: "finite-quantum-memory at cfa30b0baf15776a75eb6007e1189391b1891b56, an earlier AI-generated formalization of the author, on cones of squares in Jordan algebras. No code was taken directly from this package."
+  - id: https://github.com/macgregor-sudo/projective-face-lattices/tree/d78acdbe78c750816e90d13c31c9cdddbb366f3d
+    relationship: other
+    note: "projective-face-lattices v1.0.0, an earlier AI-generated formalization of the author, on convex bodies whose faces form a projective space. No code was taken directly from this package."
+automation:
+  methods:
+    - method: agent
+      models: [Anthropic Claude, OpenAI models]
+      tool_setup: AI generation under Robert R. MacGregor's direction
+      note: Except for attributed material, the text, mathematics, proofs and Lean code were generated by AI and have not been understood without AI interpretation.
+    - method: other
+      tool_setup: Lean 4.36.0 and dependencies pinned in lake-manifest.json
+      note: Lean checking and statement comparison are separate from mathematical and editorial review.
+review:
+  status: agent-reviewed
+  reviewers:
+    - Anthropic Claude
+    - OpenAI models
+  notes: Claude reviewers restated the compared statements and library definitions without seeing the paper. Another compared the statements with the paper and reran the build, axiom check and statement comparison. Separate OpenAI reviewers checked statement correspondence, scope and attribution. These are AI reviews.
+status:
+  scope: The README states all three theorems selected in comparator.json. The coverage table in docs/PAPER-COVERAGE.tsv distinguishes the formal statements from the printed ones. Theorem 2.4 (Adams) is outside the formalization.
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+  challenge_placeholders: The Mathlib-only Challenge intentionally leaves the three theorem proofs as placeholders. The Solution proves them from the CubicRigidity library, which uses its own copies of the Challenge definitions in CartanCubicRigidity.Definitions. A separate import of the Challenge produces a sorryAx negative control for the axiom check.
+  main_results:
+    - name: Challenge.CartanRigidity.theorem_A
+      comparator_config: comparator.json
+    - name: Challenge.CartanRigidity.theorem_B
+      comparator_config: comparator.json
+    - name: Challenge.CartanRigidity.tolerant_hurwitz
+      comparator_config: comparator.json
+  supporting_results:
+    - The sphere mean of ‖T(x,x)‖² (Lemma 3.1), the peak bound and its equality case (Proposition 3.3), the three-field case (Proposition 3.7) and the bound from the peak alone (Corollary 3.9).
+    - Banach's theorem, the degree-four case of Blekherman's bound and the classification of cubics of constant energy, proved or imported in the forms used.
+    - Rounding of nearly isometric symmetric pencils (Lemma 4.1) and the dimension restriction m ∈ {1,2,4,8} for linear pencils of symmetric operators on ℝ²ᵐ with m+1 real parameters, m ≥ 1, and squared norms on unit pairs in [0.69B, B] for B > 0.
+    - The nearly length-preserving product (Lemma 5.5), the gap (Theorem 5.6), stability with constant 13 for δ ≤ 1/100 (Theorem 5.9), the rigidity corollary (Corollary 5.10), the dimension restriction n = 26 for δ = 0 and five pairwise orthogonal closed two-planes (Corollary 5.12) and two fields (Remark 5.13).
+    - The round flow (Proposition 6.1), the gap of the potential (Proposition 6.4), the coarse distance bound (Lemma 6.6), the gradient inequality (Lemma 6.8), the region of attraction (Theorem 6.10) and the rates (Corollary 6.13).
+    - The four-field bounds of the discussion.
+  scope_notes:
+    - The dimension clause of Theorem 4.2 is formalized for ε ≤ 31/169 or ε < 1/d. The paper also proves it for all ε < 1.
+    - Theorem B uses the rescaled one-loop equation in Section 2.4. The proof includes forward existence and uniqueness, preservation of symmetry and nonvanishing from nonzero initial data.
+    - Theorem A proves δ ≥ c dist(T,C)/‖T‖ with c = 1/100 for nonzero real symmetric cubic tensors in dimension n ≥ 3.
+    - Apache-2.0 covers the software.

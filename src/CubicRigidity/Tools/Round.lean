@@ -9,11 +9,11 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 Let `P : V →ₗ[ℝ] Module.End ℝ U` be a linear family of symmetric operators on a
 finite-dimensional real inner product space `U`, with `q = finrank V` and
 `|‖P v u‖² - ‖v‖² ‖u‖²| ≤ t ‖v‖² ‖u‖²` for some `0 ≤ t` with `q t < 1`. Fix an orthonormal basis
-`(bᵢ)` of `V`. Repairing the slices `P bᵢ` one at a time (replace the current slice by its sign,
-keep only the parts of the later slices that anticommute with that sign) gives an exact Clifford
+`(bᵢ)` of `V`. Rounding the slices `P bᵢ` one at a time (replace the current slice by its sign,
+keep only the parts of the later slices that anticommute with that sign) gives an exact
 pencil `Q` (`Q v * Q v = ‖v‖² • 1`) with
 
-* the Hilbert–Schmidt cost bound (4.1):
+* the cost bound (4.1), where `‖·‖_HS` is the Frobenius norm:
   `∑ᵢ ‖P bᵢ - Q bᵢ‖²_HS ≤ p ∑_{j<q} (r_j² + (q - 1 - j) b_j²)`, `p = finrank U`;
 * the operator bound (4.2):
   `‖(P v - Q v) u‖ ≤ (r_{q-1} + ∑_{j<q-1} √(r_j² + b_j²)) ‖v‖ ‖u‖`;
@@ -24,7 +24,7 @@ Here `t_j = t / (1 - j t)`, `r_j = 1 - √(1 - t_j)` and `b_j = t_j / √(1 - t_
 
 ## Main results
 
-* `CubicRigidity.hsSq`: the squared Hilbert–Schmidt norm as a sum over an orthonormal basis, with
+* `CubicRigidity.hsSq`: the squared Frobenius norm as a sum over an orthonormal basis, with
   `hsSq_eq_of_basis` (basis independence) and the Pythagoras rule `hsSq_add_of_commute`.
 * `CubicRigidity.exists_round_slices`: the rounding lemma for a finite list of slices (the
   induction on the number of slices).
@@ -49,13 +49,14 @@ open Module RealInnerProductSpace
 
 section Constants
 
-/-- Relative defect at the `j`-th repair, indexed from zero: `t_j = ε / (1 - j ε)`. -/
+/-- The bound `t_j = ε / (1 - j ε)` on the relative error after `j` steps of the rounding, `j`
+counted from zero. Here `ε` is the `t` of Lemma 4.1. -/
 noncomputable def roundT (ε : ℝ) (j : ℕ) : ℝ := ε / (1 - (j : ℝ) * ε)
 
-/-- Change of the chosen slice at the `j`-th repair: `r_j = 1 - √(1 - t_j)`. -/
+/-- Change of the chosen slice at the `j`-th step: `r_j = 1 - √(1 - t_j)`. -/
 noncomputable def roundR (ε : ℝ) (j : ℕ) : ℝ := 1 - Real.sqrt (1 - roundT ε j)
 
-/-- Operator cost of a discarded diagonal block at the `j`-th repair: `b_j = t_j / √(1 - t_j)`. -/
+/-- Operator cost of a discarded diagonal block at the `j`-th step: `b_j = t_j / √(1 - t_j)`. -/
 noncomputable def roundB (ε : ℝ) (j : ℕ) : ℝ := roundT ε j / Real.sqrt (1 - roundT ε j)
 
 /-- The right side of (4.1) without the factor `p`:
@@ -69,7 +70,7 @@ noncomputable def opBound (ε : ℝ) (q : ℕ) : ℝ :=
 
 theorem roundT_zero (ε : ℝ) : roundT ε 0 = ε := by simp [roundT]
 
-/-- The defects form a semigroup: starting the recursion at `t₁ = ε / (1 - ε)` shifts the index
+/-- The error bounds form a semigroup: starting the recursion at `t₁ = ε / (1 - ε)` shifts the index
 by one, `t_j(t₁) = t_{j+1}(ε)`. -/
 theorem roundT_roundT_one {ε : ℝ} (h : ε ≠ 1) (j : ℕ) :
     roundT (roundT ε 1) j = roundT ε (j + 1) := by
@@ -101,8 +102,8 @@ theorem roundB_nonneg {ε : ℝ} (hε : 0 ≤ ε) {j : ℕ} (hj : (j : ℝ) * ε
     0 ≤ roundB ε j :=
   div_nonneg (roundT_nonneg hε hj) (Real.sqrt_nonneg _)
 
-/-- The recursion for the cost constant: the first repair contributes `r₀² + n b₀²`, the rest is
-the cost constant of the residual pencil with defect `t₁`. -/
+/-- The recursion for the cost constant: the first step contributes `r₀² + n b₀²`, the rest is
+the cost constant of the residual pencil with error bound `t₁`. -/
 theorem costBound_succ {ε : ℝ} (h : ε ≠ 1) (n : ℕ) :
     costBound ε (n + 1) =
       roundR ε 0 ^ 2 + (n : ℝ) * roundB ε 0 ^ 2 + costBound (roundT ε 1) n := by
@@ -146,13 +147,13 @@ end Constants
 
 variable {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
 
-/-! ### Hilbert–Schmidt norms as basis sums -/
+/-! ### Frobenius norms as basis sums -/
 
 section HilbertSchmidt
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- The squared Hilbert–Schmidt (Frobenius) norm of `A`, computed in the orthonormal basis `c`:
+/-- The squared Frobenius norm `‖A‖²_HS` of `A`, computed in the orthonormal basis `c`:
 `∑ₖ ‖A cₖ‖²`. It does not depend on the basis (`hsSq_eq_of_basis`). -/
 noncomputable def hsSq (c : OrthonormalBasis ι ℝ U) (A : Module.End ℝ U) : ℝ :=
   ∑ k, ‖A (c k)‖ ^ 2
@@ -168,12 +169,12 @@ theorem hsSq_eq_sum_adjoint (c : OrthonormalBasis ι ℝ U) (c' : OrthonormalBas
   refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun k _ => ?_
   rw [← LinearMap.adjoint_inner_left, real_inner_comm]
 
-/-- Basis independence of the squared Hilbert–Schmidt norm. -/
+/-- Basis independence of the squared Frobenius norm. -/
 theorem hsSq_eq_of_basis (c : OrthonormalBasis ι ℝ U) (c' : OrthonormalBasis κ ℝ U)
     (A : Module.End ℝ U) : hsSq c A = hsSq c' A := by
   rw [hsSq_eq_sum_adjoint c c', hsSq_eq_sum_adjoint c' c']
 
-/-- Multiplying on either side by a symmetric involution does not change the Hilbert–Schmidt
+/-- Multiplying on either side by a symmetric involution does not change the Frobenius
 norm. -/
 theorem hsSq_mul_mul_of_involution (c : OrthonormalBasis ι ℝ U) {J : Module.End ℝ U}
     (hJs : J.IsSymmetric) (hJ : J * J = 1) (A : Module.End ℝ U) :
@@ -189,7 +190,7 @@ theorem hsSq_mul_mul_of_involution (c : OrthonormalBasis ι ℝ U) {J : Module.E
       norm_map_of_involution hJs hJ]
   rw [mul_assoc, h1, h2]
 
-/-- Pythagoras for Hilbert–Schmidt norms: a part commuting with a symmetric involution `J` is
+/-- Pythagoras for squared Frobenius norms: a part commuting with a symmetric involution `J` is
 Frobenius orthogonal to a part anticommuting with `J`. -/
 theorem hsSq_add_of_commute (c : OrthonormalBasis ι ℝ U) {J X Y : Module.End ℝ U}
     (hJs : J.IsSymmetric) (hJ : J * J = 1) (hX : J * X = X * J) (hY : J * Y = -(Y * J)) :
@@ -303,10 +304,10 @@ theorem pairBounds_of_sliceBounds {L : Fin (n + 1) → Module.End ℝ U} {s : �
 
 /-- **Rounding lemma for a list of slices.** Let `L₀, …, L_{n-1}` be symmetric operators whose
 combinations satisfy `SliceBounds L s` with `0 ≤ s` and `n s < 1`. Then there are symmetric `Qᵢ`
-whose combinations square to `|a|²` (an exact Clifford pencil), with Hilbert–Schmidt cost at most
+whose combinations square to `|a|²` (an exact pencil), with squared Frobenius cost at most
 `p · costBound s n`, operator error at most `opBound s n`, and such that every map anticommuting
 with all `Lᵢ` anticommutes with all `Qᵢ`. (Proof of Lemma 4.1: `Q₀ = sign L₀`; the later
-slices are replaced by their parts anticommuting with `Q₀`, and the defect becomes
+slices are replaced by their parts anticommuting with `Q₀`, and the error bound becomes
 `t₁ = s / (1 - s)`.) -/
 theorem exists_round_slices {ι : Type*} [Fintype ι] (c : OrthonormalBasis ι ℝ U) :
     ∀ (n : ℕ) (s : ℝ) (L : Fin n → Module.End ℝ U), 0 ≤ s → (n : ℝ) * s < 1 →
@@ -330,7 +331,7 @@ theorem exists_round_slices {ι : Type*} [Fintype ι] (c : OrthonormalBasis ι �
         (norm_nonneg _)
   | succ n ih =>
     intro s L hs hns hL hb
-    -- the defect and the next defect `s' = s / (1 - s)`
+    -- the error bound `s` and the next one `s' = s / (1 - s)`
     have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     push_cast at hns
     have hs1 : s < 1 := by nlinarith
@@ -389,7 +390,7 @@ theorem exists_round_slices {ι : Type*} [Fintype ι] (c : OrthonormalBasis ι �
       refine Fin.cases ?_ (fun i => ?_) i
       · simpa using hJs
       · simpa using hQ's i
-    · -- exact Clifford pencil
+    · -- exact pencil
       intro a
       rw [comb_succ, sum_sq_succ]
       simp only [Fin.cons_zero, Fin.cons_succ]
@@ -399,7 +400,7 @@ theorem exists_round_slices {ι : Type*} [Fintype ι] (c : OrthonormalBasis ι �
       simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, hJ, hX, hXX]
       rw [add_smul, smul_add, smul_neg, smul_smul, sq]
       abel
-    · -- Hilbert–Schmidt cost
+    · -- Frobenius cost
       rw [Fin.sum_univ_succ]
       simp only [Fin.cons_zero, Fin.cons_succ]
       have hr : hsSq c (L 0 - J) ≤ finrank ℝ U * roundR s 0 ^ 2 := by
@@ -511,10 +512,10 @@ variable [FiniteDimensional ℝ U]
 /-- **Rounding a symmetric pencil** (Lemma 4.1). Let `P : V →ₗ[ℝ] Module.End ℝ U` have
 symmetric values, `0 ≤ t`, `q t < 1` with `q = finrank V`, and
 `|‖P v u‖² - ‖v‖² ‖u‖²| ≤ t ‖v‖² ‖u‖²`. Fix an orthonormal coefficient basis `(bᵢ)` of `V`.
-Then there is an exact symmetric Clifford pencil `Q` (`Q v * Q v = ‖v‖² • 1`) with
+Then there is an exact symmetric pencil `Q` (`Q v * Q v = ‖v‖² • 1`) with
 
 * (4.1): `∑ᵢ ‖P bᵢ - Q bᵢ‖²_HS ≤ p ∑_{j<q} (r_j² + (q - 1 - j) b_j²)`, `p = finrank U`, the
-  Hilbert–Schmidt norm computed in any orthonormal basis of `U`;
+  Frobenius norm computed in any orthonormal basis of `U`;
 * (4.2): `‖(P v - Q v) u‖ ≤ (r_{q-1} + ∑_{j<q-1} √(r_j² + b_j²)) ‖v‖ ‖u‖`;
 * every linear map anticommuting with all `P v` anticommutes with all `Q v` (in particular every
   orthogonal involution doing so).

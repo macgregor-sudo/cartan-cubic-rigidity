@@ -13,7 +13,7 @@ Let `κ` be a symmetric cubic on a real inner product space of dimension `n` wit
 Differentiating the identity twice gives `L_x κ(x,x) = c‖x‖²x` and
 `2L_x² + L_{κ(x,x)} = c(‖x‖²I + 2xxᵀ)`; taking traces gives
 `2M = c(n+2)I − L_h` and `2 tr L_x³ = c(‖x‖²⟪h,x⟫ + 2f(x)) − ⟪Mx,κ(x,x)⟫`
-(the proof of Proposition 6.1, with `c = 1` there).
+(identities of the Lean proof of Proposition 6.1; the printed proof does not use them).
 
 ## Main results
 
@@ -264,8 +264,8 @@ theorem two_inner_doubleContraction_of_round (hr : IsRound κ c) (x y : V) :
   linarith
 
 /-- Trace of `L_x` times the second derivative:
-`2 tr L_x³ = c(‖x‖²⟪h,x⟫ + 2f(x)) − ⟪Mx, κ(x,x)⟫` (the repaired formula of the proof of
-Proposition 6.1). -/
+`2 tr L_x³ = c(‖x‖²⟪h,x⟫ + 2f(x)) − ⟪Mx, κ(x,x)⟫` (an identity of the Lean proof of
+Proposition 6.1; the printed proof does not use it). -/
 theorem two_trace_cube_of_round (hr : IsRound κ c) (x : V) :
     2 * κ.triangleContraction.apply x x x =
       c * (‖x‖ ^ 2 * ⟪κ.trVector, x⟫ + 2 * cubicForm κ x) -

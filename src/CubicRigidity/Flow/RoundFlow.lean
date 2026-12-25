@@ -5,7 +5,7 @@ public import CubicRigidity.Floor.Axial
 public import ThirteenPlanes.Nonharmonic.Classification
 
 /-!
-# Persistence of spherical energy along the one-loop flow
+# Constant energy along the one-loop flow
 
 Let `κ ≠ 0` be a symmetric cubic on a real inner product space `V` of dimension `n ≥ 3` whose
 energy `V_κ(x) = ‖κ(x,x)‖²/8` is constant on the unit sphere, i.e. `‖κ(x,x)‖² = c‖x‖⁴`.
@@ -24,7 +24,7 @@ Along the one-loop flow `κ̇ = F(κ)` (`rescaledField` of cartan-cubic-planes) 
   `energyLogDeriv_axialCubic_spread`: its maximum at `z = 1` exceeds its minimum at `z = 1/4`
   by `9(n−2)a²/4`.
 
-The non-harmonic case of Proposition 6.1 is reduced to the axial cubic by the nonharmonic
+The nonharmonic case of Proposition 6.1 is reduced to the axial cubic by the nonharmonic
 alternative of Tkachev's classification of eikonal cubics (Tkachev 2010, arXiv:1001.2387,
 Theorem 1.1), proved in cartan-cubic-planes as `ThirteenPlanes.ClosedBlocks.tkachevNonharmonic`.
 -/

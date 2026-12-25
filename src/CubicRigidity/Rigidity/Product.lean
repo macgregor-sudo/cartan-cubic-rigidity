@@ -4,7 +4,7 @@ public import CubicRigidity.Contracts.Rigidity
 public import CubicRigidity.Rigidity.PencilDim
 
 /-!
-# The hidden product (Lemma 5.5)
+# The product of Lemma 5.5
 
 For a pencil `P : V → End U` of symmetric operators with
 `(1 − η) ‖v‖²‖u‖² ≤ ‖P(v)u‖² ≤ (1 + η) ‖v‖²‖u‖²`, `0 ≤ η ≤ 5/14`, and with the sum-of-squares
@@ -34,7 +34,8 @@ bound to the original pencil, as explained in the formalization appendix.
 
 ## References
 
-* Adams (1962), Theorem 1.1, used in the printed proof for `m ∈ {1,2,4,8}`; here replaced by the
+* Bott and Milnor (1958), Corollary 1, or Adams (1962), Theorem 1.1, used in the printed proof
+  through Theorem 4.2 for `m ∈ {1,2,4,8}`; here replaced by the
   elementary dimension step `pencilDimRule`.
 -/
 
@@ -419,11 +420,13 @@ end Pencil
 /-! ### Lemma 5.5 -/
 
 /-- **Lemma 5.5 from the dimension step.** For every unit maximizer `e` and every frame
-carrying the split, block, pencil and sharp pencil specifications, the hidden product of
-`ProductSpec` exists: `p = 2m`, `q = m + 1`, `n = 3m + 2`, the three carriers `U₊`, `U₋`, `v₀⊥`
+carrying the split, block, pencil and sharp pencil specifications, the product of Lemma 5.5
+exists, as specified by `ProductSpec`:
+`p = 2m`, `q = m + 1`, `n = 3m + 2`, the three carriers `U₊`, `U₋`, `v₀⊥`
 of each unit `v₀` have dimension `m`, the projected product `(z, x) ↦ π₋ P(z) x` satisfies
 (5.7) with `η = 5δ`, and `m ∈ {1, 2, 4, 8}` by the dimension step applied to the pencil
-with `B = 1.205` (in the paper, Adams 1962, Theorem 1.1, through Theorem 4.2). -/
+with `B = 1.205` (in the paper, Bott and Milnor 1958, Corollary 1, or Adams 1962,
+Theorem 1.1, through Theorem 4.2). -/
 theorem productRule_of (hdim : PencilDimRule) : ProductRule := by
   intro E _ _ _ T δ e F hSt hmax hsplit _ hpen hsharp
   obtain ⟨-, -, hdev, hδ⟩ := hSt
@@ -481,7 +484,7 @@ theorem productRule_of (hdim : PencilDimRule) : ProductRule := by
   have hl : (1 - 2 * η) / (1 - η) * s = s - η / (1 - η) * s := by rw [← hlow]; ring
   constructor <;> linarith
 
-/-- **Lemma 5.5** (the hidden product), with the dimension step proved. -/
+/-- **Lemma 5.5**, with the dimension step proved. -/
 theorem productRule : ProductRule := productRule_of pencilDimRule
 
 end

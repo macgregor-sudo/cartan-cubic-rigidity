@@ -12,8 +12,9 @@ public import ThirteenPlanes.HessianSpectrum.SquaresInvariance
 Closed propositions (`def … : Prop`) for the rigidity section of the paper (§5: Lemma 5.1,
 Lemma 5.2, (5.3), Lemma 5.4, Lemma 5.5, Theorem 5.6, Lemma 5.7, (5.10), Theorem 5.9,
 Corollary 5.10), together with the three statements of the earlier sections that the rigidity
-proofs consume (Proposition 3.3, Proposition 3.7, and the five-direction dimension step that replaces
-Adams's theorem in Lemma 5.5). This file contains definitions only: no theorem is stated here.
+proofs consume (Proposition 3.3, Proposition 3.7, and the five-direction dimension step
+that replaces the theorem of Bott and Milnor, or Adams's theorem, in Lemma 5.5). This file contains
+definitions only: no theorem is stated here.
 Each statement is proved in its own module, either outright or as an implication from other
 statements, and `CubicRigidity.Main.Assembly` applies the implications in dependency order.
 
@@ -42,10 +43,10 @@ All statements quantify over finite-dimensional real inner product spaces in uni
 
 ## References
 
-* Tkachev (2010), on the cubic eikonal equation, Proposition 2.1 and §3 (11)–(18): the exact
+* Tkachev (2010), on the cubic eikonal equation, Proposition 2.1 and §3 (3.1)–(3.8): the exact
   splitting at an idempotent that Lemma 5.1 perturbs (as cited in the paper, §5.1).
-* Banach (1938), §3, Hilfssatz 2: the trilinear norm of a symmetric form equals its diagonal
-  norm, used in (5.3) with constant one.
+* Banach (1938), §3, Hilfssatz 2: the trilinear norm of a symmetric form equals its largest
+  absolute value on equal unit arguments, used in (5.3) with constant one.
 * Cartan (1939) and Tkachev (2010, Theorem 1.1): the classification behind Proposition 3.3 and the
   orbit membership in Lemma 5.7.
 -/
@@ -131,7 +132,7 @@ def BlocksRule : Prop :=
 
 /-! ### The pencil (Lemma 5.4) -/
 
-/-- **Pencil bounds** (paper, Lemma 5.4, (5.5)), for the compressed pencil
+/-- **Pencil bounds** (paper, Lemma 5.4, (5.5)), for the pencil
 `P = F.pencil` (`⟪P(v)u, w⟫ = 2T(u,w,v)/√3`, (5.4)):
 
 * `q = dim V ≥ 2`;
@@ -177,7 +178,7 @@ def SharpPencilRule : Prop :=
     Standing T δ → UnitMax T e → SplitSpec T e F δ → BlockBounds T F δ →
     PencilBounds T F δ → SharpPencilSpec T e F
 
-/-! ### The dimension step replacing Adams's theorem -/
+/-! ### The dimension step replacing the theorem of Bott and Milnor, or Adams's theorem -/
 
 /-- **Dimension step for a nearly exact symmetric pencil** (the elementary five-direction
 argument for Lemma 5.5 in the formalization appendix). For real inner
@@ -192,9 +193,9 @@ def PencilDimRule : Prop :=
     (∀ v, (P v).IsSymmetric) → Bounds P (69 / 100) B →
     m = 1 ∨ m = 2 ∨ m = 4 ∨ m = 8
 
-/-! ### The hidden product (Lemma 5.5) -/
+/-! ### The product of Lemma 5.5 -/
 
-/-- **The hidden product** (paper, Lemma 5.5). With `P = F.pencil` there is `m > 0`
+/-- **The product of Lemma 5.5.** With `P = F.pencil` there is `m > 0`
 such that `p = dim U = 2m`, `q = dim V = m + 1`, `n = 3m + 2`, `m ∈ {1,2,4,8}` and
 `n ∈ {5,8,14,26}`; and for every unit `v₀ ∈ V`, with `J = sign P(v₀)` (SignStep's `signOp`),
 `U₊ = posSpace J`, `U₋ = negSpace J`, `Z = v₀⊥ ∩ V` and `π₋` the orthogonal projection of `U`
@@ -247,7 +248,7 @@ def SpineRule : Prop :=
       SplitSpec T e F δ ∧ BlockBounds T F δ ∧ PencilBounds T F δ ∧
       SharpPencilSpec T e F ∧ ProductSpec T F δ
 
-/-! ### The normal form and its cost (Lemma 5.7, (5.10)) -/
+/-! ### The normal form and its distance from `T` (Lemma 5.7, (5.10)) -/
 
 /-- An **exact pencil**: a linear pencil of symmetric operators on `U` with `Q(v)² = ‖v‖² I`
 (paper, Lemma 5.7). -/
@@ -301,7 +302,7 @@ def ExactCubicRule : Prop :=
               ∑ i, ∑ j, ∑ k, T.apply (bV i) (bV j) (bV k) ^ 2) +
             9 / 4 * ∑ j, ∑ i, ‖(F.pencil (bV j) - Q (bV j)) (bU i)‖ ^ 2)
 
-/-! ### Floor and ternary statements consumed by the rigidity proofs -/
+/-! ### The averaging bound and dimension three, as used by the rigidity proofs -/
 
 /-- `T` is a **ternary cubic**: a nonzero multiple of an orthogonal transform of
 `f_3 = s³ − 3s|y|²`, i.e. `f_T(x) = c(4⟪e,x⟫³ − 3⟪e,x⟫‖x‖²)` for a unit `e` and `c ≠ 0`
@@ -327,7 +328,7 @@ def FloorRule : Prop :=
     3 ≤ finrank ℝ E → ∀ T : SymmetricCubic E, T ≠ 0 →
       reference T ≤ peak T ∧ (reference T = peak T ↔ T ∈ cone E)
 
-/-! ### The gap, stability and rigidity theorems -/
+/-! ### The gap theorem, the distance bound (Theorem 5.9) and rigidity -/
 
 /-- **Statement of Theorem 5.6** (5.8). In every dimension `n ≥ 3` outside `{5, 8, 14, 26}`:
 

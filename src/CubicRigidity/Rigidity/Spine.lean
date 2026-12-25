@@ -23,7 +23,8 @@ every unit maximizer one frame `e⊥ = U ⊕ V` carries all five specifications.
 ## References
 
 * Tkachev (2010), Proposition 2.1 and §3: the exact splitting perturbed in Lemma 5.1.
-* Adams (1962), Theorem 1.1, cited by the paper for `m ∈ {1, 2, 4, 8}`; here replaced by the
+* Bott and Milnor (1958), Corollary 1, and Adams (1962), Theorem 1.1, cited by the paper for
+  `m ∈ {1, 2, 4, 8}`, either of which suffices; here replaced by the
   elementary dimension step of `CubicRigidity.Rigidity.PencilDim`.
 -/
 

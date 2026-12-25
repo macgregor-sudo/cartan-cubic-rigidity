@@ -81,8 +81,9 @@ namespace Challenge.CartanRigidity
 
 open ThirteenPlanes ThirteenPlanes.SymmetricCubic CubicRigidity.Bridge
 
-/-- **Theorem B from Proposition 6.4 and Lemma 6.6.** Global lower bound, off-dimension gaps,
-existence and uniqueness, monotonicity and convergence of the one-loop flow, for a real symmetric
+/-- **Theorem B from Proposition 6.4 and Lemma 6.6.** Global lower bound, the gaps in dimensions
+other than 5, 8, 14 and 26, existence and uniqueness, monotonicity and convergence of the
+one-loop flow, for a real symmetric
 cubic tensor on `ℝⁿ`, `n ≥ 3`. The hypotheses are coordinate-free: `hgap` is Proposition 6.4 (in
 dimension `≥ 3`, `X ≤ 1/196` at a nonzero cubic forces a Cartan dimension, and outside the
 Cartan dimensions `A − A* > 1/(66(n+10)²)` at every cubic), `hcoarse` is Lemma 6.6

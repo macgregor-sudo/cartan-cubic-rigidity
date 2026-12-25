@@ -93,7 +93,7 @@ theorem inner_squareMap_one (T : SymmetricCubic E) (p q : ℝ) :
   simp only [cb, cc, cd]
   ring
 
-/-- **The binary square map in coordinates**:
+/-- **The squared length of the vector square in coordinates**, in dimension two:
 `‖T(x,x)‖² = (a p² + 2b pq + c q²)² + (b p² + 2c pq + d q²)²` for `x = p e₀ + q e₁`. -/
 theorem norm_squareMap_sq_coords (T : SymmetricCubic E) (p q : ℝ) :
     ‖T.squareMap (p • e 0 + q • e 1)‖ ^ 2 =

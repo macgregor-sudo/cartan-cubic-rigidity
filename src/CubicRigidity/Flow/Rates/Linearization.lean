@@ -9,7 +9,7 @@ public import ThirteenPlanes.PencilFlow.Hessian.PointSpectrum
 # The shape flow near a Cartan cubic, to second order
 
 Let `C` lie on the Cartan orbit, put `k = √(2/(n+10))`, `B = kC` and let `H` be the Hessian of
-the one-loop potential at the floor point `B` (`hessianOperator` of cartan-cubic-planes). On the sphere
+the one-loop potential at the minimum point `B` (`hessianOperator` of cartan-cubic-planes). On the sphere
 `‖T‖² = N` write `T = C + Z`. This file proves the two expansions used in Corollary 6.13:
 
 * the sphere gradient of the excess is linear in `Z` to second order,
@@ -36,8 +36,10 @@ identity `⟪Z, HZ⟫ = (3k²/2)‖D_C Z‖²` give the cubic remainder.
 
 ## References
 
-* Earlier AI-generated work of the author: the companion to *On the planes of Cartan's cubics*,
-  Proposition A.5. The Hessian formula at the floor is `hessianOperator_formula` in cartan-cubic-planes.
+* Earlier AI-generated work of the author: the companion to
+  *On the planes of Cartan's cubics and the missing seven*,
+  Proposition A.5(a). The Hessian formula at the floor is `hessianOperator_formula` in
+  cartan-cubic-planes.
 -/
 
 @[expose] public section
@@ -97,7 +99,7 @@ theorem inner_traceAdjoint_left (v : V) (Z : SymmetricCubic V) :
     ⟪traceAdjoint v, Z⟫ = ⟪v, cubicTrace Z⟫ := by
   rw [inner_cubicTrace]; rfl
 
-/-- The Hessian of the potential at a floor point `kC` is symmetric. -/
+/-- The Hessian of the potential at a minimum point `kC` is symmetric. -/
 theorem hessianOperator_isSymmetric {C : SymmetricCubic V} (hC : C ∈ orbit V) :
     (hessianOperator (Real.sqrt (kSq (Module.finrank ℝ V)) • C)).IsSymmetric := by
   have hfl := aFunction_floor_of_mem_orbit hC
@@ -116,7 +118,7 @@ theorem fderiv_neg_rescaledField_apply (B Y : SymmetricCubic V) :
     fderiv ℝ (fun κ => -rescaledField κ) B Y = hessianOperator B Y := by
   rw [hessianOperator, gradient_aFunction]; rfl
 
-/-- The radial direction is an eigenvector with eigenvalue one: `H C = C` at the floor point
+/-- The radial direction is an eigenvector with eigenvalue one: `H C = C` at the minimum point
 `kC`. It follows from the homogeneity `−rescaledField(sB) = s³ ∇A₄(B) − (s/2) B`. -/
 theorem hessianOperator_apply_self {C : SymmetricCubic V} (hC : C ∈ orbit V) :
     hessianOperator (Real.sqrt (kSq (Module.finrank ℝ V)) • C) C = C := by
@@ -186,7 +188,7 @@ theorem exists_norm_sphereGradX_sub_le {C : SymmetricCubic V} (hC : C ∈ orbit 
   have hCN := norm_sq_of_mem_orbit hC
   have hHsymm := hessianOperator_isSymmetric hC
   have hHC := hessianOperator_apply_self hC
-  -- Taylor bound for the gradient field at the floor point
+  -- Taylor bound for the gradient field at the minimum point
   have hF : ContDiff ℝ 2 (fun κ : SymmetricCubic V => -rescaledField κ) :=
     (rescaledField_contDiff (V := V) (2 : ℕ∞)).neg
   obtain ⟨K₀, hK₀, hTay⟩ := Rates.exists_norm_sub_sub_fderiv_le hF (k • C) (k * R)

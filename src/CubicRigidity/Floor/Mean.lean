@@ -5,7 +5,7 @@ public import ThirteenPlanes.HessianSpectrum.SquaresInvariance
 public import ThirteenPlanes.CubicMetric
 
 /-!
-# The sphere mean of the field energy of a cubic
+# The sphere mean of the squared length `‖T(x,x)‖²` for a cubic
 
 For a real symmetric cubic `T` on a real inner product space of dimension `n ≥ 1`, with trace
 vector `h(T)` (`⟪h(T), x⟫ = tr T(x,·)`) and Frobenius norm `‖T‖`,
@@ -35,7 +35,7 @@ noncomputable section
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The mean of the field energy** (paper Lemma 3.1, equality; the fourth moment of a uniform
+/-- **The mean of `‖T(x,x)‖²`** (paper Lemma 3.1, equality; the fourth moment of a uniform
 unit vector is the sum of the three pairings over `n(n+2)`). For every symmetric cubic `T`
 (zero included) on a space of dimension `n ≥ 1`,
 `𝔼_{‖x‖=1} ‖T(x,x)‖² = (2‖T‖² + ‖h(T)‖²)/(n(n+2))`, with `h(T)` the trace vector. -/

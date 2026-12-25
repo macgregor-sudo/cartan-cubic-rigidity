@@ -11,7 +11,7 @@ public import QuaternionicMUB.DimensionThree.BasisEquivalence
 # Five closed planes force the octonionic Cartan cubic
 
 Paper, Corollary 5.12. If `δ(T) = 0` and five mutually orthogonal two-planes `Wᵢ`
-satisfy `T(x,x) ∈ Wᵢ` for `x ∈ Wᵢ`, then `n = 26` and `T/√r_T` lies in the Cartan orbit.
+satisfy `T(x,x) ∈ Wᵢ` for `x ∈ Wᵢ` (closed planes), then `n = 26` and `T/√r_T` lies in the Cartan orbit.
 
 ## Main results
 

@@ -21,8 +21,8 @@ This file isolates the length estimate in the proof of Theorem 6.10 from the cub
 Where `x > 0` this says `‖Z'‖ ≤ (−(2/3)√x)'`; integrating gives the two-time estimate
 `‖Z b − Z a‖ ≤ ∫ₐᵇ ‖Z'‖ ≤ (2/3)(√x(a) − √x(b))`. Once `x` reaches `0` it stays there, its
 derivative vanishes, and the curve stops; so the estimate holds for all `0 ≤ a ≤ b`, splitting at
-the first zero of `x`. This is the paper's `∫ ‖κ̂'‖ ≤ ∫₀^{X(τ)} dx/(3√x) = (2/3)√X(τ)` together
-with its remark that a shape with `X = 0` stays fixed.
+the first zero of `x`. This gives `∫ ‖κ̂'‖ ≤ ∫₀^{X(τ)} dx/(3√x) = (2/3)√X(τ)`, together
+with the paper's remark that a shape with `X = 0` stays fixed.
 
 ## Main results
 

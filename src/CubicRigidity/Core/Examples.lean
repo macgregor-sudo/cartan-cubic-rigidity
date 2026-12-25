@@ -31,7 +31,7 @@ theorem N_cartan : N 5 = 35 / 2 ∧ N 8 = 40 ∧ N 14 = 112 ∧ N 26 = 364 := by
 theorem floorA_five : floorA 5 = -7 / 24 := by
   norm_num [floorA, N]
 
-/-- The equilibrium scale in dimension twenty-six: `k² = 1/18`. -/
+/-- The square of the equilibrium scale in dimension twenty-six: `k² = 1/18`. -/
 theorem kSq_twentySix : kSq 26 = 1 / 18 := by
   norm_num [kSq]
 

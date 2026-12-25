@@ -7,7 +7,7 @@ public import CubicRigidity.Tools.Hurwitz
 /-!
 # The splitting at a maximum of a Cartan cubic
 
-The exact case `δ = 0` of the splitting chain (paper, Remark 5.8). Let `C` lie in the
+The equality case `δ = 0` of the splitting chain (paper, Remark 5.8). Let `C` lie in the
 Cartan orbit and let `e` be a unit maximizer of `f_C`. Then the frame `e⊥ = U ⊕ V` produced by
 Lemma 5.1 satisfies:
 

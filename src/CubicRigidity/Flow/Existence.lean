@@ -14,7 +14,7 @@ This file specializes the abstract layer `CubicRigidity.ODE` to this field.
 
 * `solves_iff_odeSolves`: `CubicRigidity.Solves` is the abstract notion `ODE.Solves` for the
   field `rescaledField`.
-* `inner_rescaledField_self_nonpos`: the radial trap `⟪rescaledField κ, κ⟫ ≤ 0` outside the ball of
+* `inner_rescaledField_self_nonpos`: the field points inward, `⟪rescaledField κ, κ⟫ ≤ 0`, outside the ball of
   radius `trapRadius V = √(N k²)`, from the radial identity of Lemma 6.3.
 * `exists_solves`, `Solves.eqOn`, `existsUnique_solves`: every initial coupling has a forward
   solution on `[0, ∞)`, and any two agree there.
@@ -74,14 +74,14 @@ theorem rescaledField_zero : rescaledField (0 : SymmetricCubic V) = 0 := by
 theorem solves_iff_odeSolves (κ₀ : SymmetricCubic V) (u : ℝ → SymmetricCubic V) :
     Solves κ₀ u ↔ ODE.Solves rescaledField κ₀ u := Iff.rfl
 
-/-- The trap radius `√(N k²) = √(n(n+2)/(n+10))`: outside this ball the flow points inward. -/
+/-- The radius `√(N k²) = √(n(n+2)/(n+10))`: outside the ball of this radius the flow points inward. -/
 def trapRadius (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] : ℝ :=
   Real.sqrt (N (Module.finrank ℝ V) * kSq (Module.finrank ℝ V))
 
 theorem trapRadius_nonneg : 0 ≤ trapRadius V := Real.sqrt_nonneg _
 
-/-- **The radial trap.** Outside the ball of radius `√(N k²)` the field points inward:
+/-- Outside the ball of radius `√(N k²)` the field points inward:
 `⟪rescaledField κ, κ⟫ ≤ 0`. From the radial identity of Lemma 6.3,
 `⟪rescaledField κ, κ⟫ ≤ ½‖κ‖²(1 − ‖κ‖²/(N k²))`. -/
 theorem inner_rescaledField_self_nonpos {κ : SymmetricCubic V} (hκ : trapRadius V ≤ ‖κ‖) :

@@ -9,7 +9,7 @@ public import Mathlib.Topology.Order.MonotoneConvergence
 public import CubicRigidity.Flow.GlobalODE
 
 /-!
-# A single exponential rate for a perturbed linear flow (Rayleigh-quotient trapping)
+# A single exponential rate for a perturbed linear flow (convergence of the Rayleigh quotient)
 
 Let `H` be a symmetric operator on a finite-dimensional real inner product space and let `w`
 solve `w' = −b(t) H w + g(t)` for `t > 0`, where `0 < b₀ ≤ b ≤ b₁` and the perturbation is
@@ -252,7 +252,7 @@ theorem rayleigh_deriv_eq (x g : E) (hx : x ≠ 0) (b : ℝ) :
   field_simp
   ring
 
-/-- **Rayleigh-quotient trapping.** Let `H` be symmetric and let `w` solve
+/-- **Convergence of the Rayleigh quotient.** Let `H` be symmetric and let `w` solve
 `w' = −b(t) H w + g(t)` for `t > 0`, with `0 < b₀ ≤ b ≤ b₁`, `‖g‖ ≤ K e^{−at}‖w‖` and `w`
 nonvanishing. Let `B' = b + β` with `|β| ≤ K e^{−at}`. Then the Rayleigh quotient of `w`
 converges to an eigenvalue `λ` of `H`, and `log ‖w(t)‖ + λ B(t)` converges. -/
@@ -292,7 +292,7 @@ theorem exists_eigenvalue_tendsto_log_norm (hH : H.IsSymmetric) {w g : ℝ → E
   have hHw : ∀ t, 0 < t →
       HasDerivAt (fun s => H (w s)) (H (-(b t) • H (w t) + g t)) t := fun t ht =>
     HL.hasFDerivAt.comp_hasDerivAt t (hw t ht)
-  -- the Rayleigh quotient and its trapped modification
+  -- the Rayleigh quotient and its nonincreasing modification `R`
   set r : ℝ → ℝ := fun t => rayleigh H (w t)
   set V : ℝ → ℝ := fun t => residualSq H (w t)
   set r' : ℝ → ℝ := fun t =>

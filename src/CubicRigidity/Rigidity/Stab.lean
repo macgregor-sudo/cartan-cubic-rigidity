@@ -4,12 +4,12 @@ public import CubicRigidity.Rigidity.Spine
 public import CubicRigidity.Rigidity.Stab.Constants
 
 /-!
-# Stability and rigidity (Theorem 5.9, Corollary 5.10, Remark 5.11)
+# The distance bound and rigidity (Theorem 5.9, Corollary 5.10, Remark 5.11)
 
 At a unit maximizer of a cubic with small deviation, the estimates of §§5.1–5.3 give a frame
-`e⊥ = U ⊕ V` and a nearly exact compressed pencil. Rounding that pencil (Lemma 4.1) gives an
-exact pencil, whose normal form (Lemma 5.7) is a Cartan cubic; the cost identity
-(5.10) and the bounds of the chain then give a linear distance bound.
+`e⊥ = U ⊕ V` and a nearly exact pencil `P` (5.4). Rounding that pencil (Lemma 4.1) gives an
+exact pencil, whose normal form (Lemma 5.7) is a Cartan cubic; the formula
+(5.10) for `‖T − C‖²` and the bounds of the chain then give a linear distance bound.
 
 ## Main results
 
@@ -41,8 +41,8 @@ open ThirteenPlanes ThirteenPlanes.SymmetricCubic
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-/-- **Summing one slot over a basis** (paper, proof of Theorem 5.9, "fixing two indices and summing
-over the third"). If `|T(x, y, z)| ≤ c‖z‖` for all `z` in a subspace `S`, then for every
+/-- **Summing one argument over a basis** (paper, proof of Theorem 5.9, "fixing two indices and
+summing over the third"). If `|T(x, y, z)| ≤ c‖z‖` for all `z` in a subspace `S`, then for every
 orthonormal basis `(b_k)` of `S`, `∑_k T(x, y, b_k)² ≤ c²`: the vector `w = ∑_k T(x,y,b_k) b_k`
 has `‖w‖² = ∑_k T(x,y,b_k)² = T(x, y, w) ≤ c‖w‖`. -/
 theorem sum_sq_apply_le (T : SymmetricCubic E) {S : Submodule ℝ E} {κ : Type} [Fintype κ]
@@ -74,8 +74,8 @@ theorem sum_sq_apply_le (T : SymmetricCubic E) {S : Submodule ℝ E} {κ : Type}
 /-- **Theorem 5.9, normalized form.** Let `n ≥ 4`, `‖T‖² = N`, `δ(T) ≤ δ ≤ 1/100`. Then
 `n ∈ {5, 8, 14, 26}` and some `C` in the Cartan orbit has `‖T − C‖² ≤ 169 N δ²`.
 
-Take the splitting at a unit maximizer, round the
-compressed pencil with defect `t = 5δ` (Lemma 4.1; `q t ≤ 9 · 5/100 < 1`), compare `T` with the
+Take the splitting at a unit maximizer, round the pencil
+of (5.4) with relative error `t = 5δ` (Lemma 4.1; `q t ≤ 9 · 5/100 < 1`), compare `T` with the
 normal form of the rounded pencil (Lemma 5.7, (5.10)), and bound each term of
 (5.10) using the uniform rounding factor `12/11`. All four constants `B_m` are below `169 N`. -/
 theorem exists_orbit_sq_dist_le (hx : ExactCubicRule) {T : SymmetricCubic E} {δ : ℝ}
@@ -93,7 +93,7 @@ theorem exists_orbit_sq_dist_le (hx : ExactCubicRule) {T : SymmetricCubic E} {δ
   obtain ⟨m, hm0, hU, hV, hE, hm, hallowed, -⟩ := hprod
   refine ⟨hallowed, ?_⟩
   have hm8 : m ≤ 8 := by rcases hm with rfl | rfl | rfl | rfl <;> norm_num
-  -- round the compressed pencil with defect `5δ`
+  -- round the pencil of (5.4) with relative error `5δ`
   set bV := stdOrthonormalBasis ℝ F.V with hbV
   set bU := stdOrthonormalBasis ℝ F.U with hbU
   have hq : (finrank ℝ F.V : ℝ) * (5 * δ) < 1 := by
@@ -102,7 +102,7 @@ theorem exists_orbit_sq_dist_le (hx : ExactCubicRule) {T : SymmetricCubic E} {δ
     nlinarith
   obtain ⟨Q, hQsym, hQsq, hcost, -, -⟩ :=
     exists_round_pencil F.pencil F.pencil_isSymmetric (by linarith) hq hPt bV
-  -- the normal form of the rounded pencil and its cost identity
+  -- the normal form of the rounded pencil and formula (5.10)
   obtain ⟨⟨C, hC⟩, hallC⟩ := hx E T e F m Q he.1 hm0 hU hV ⟨hQsym, hQsq⟩
   obtain ⟨hCorb, hcostC⟩ := hallC C hC
   refine ⟨C, hCorb, ?_⟩
@@ -155,7 +155,7 @@ theorem exists_orbit_sq_dist_le (hx : ExactCubicRule) {T : SymmetricCubic E} {δ
           refine sum_sq_apply_le T bV _ _ (by positivity) fun z hz => ?_
           simpa [hV1] using hVVV _ (bV i).2 _ (bV j).2 z hz
       _ = _ := by simp; ring
-  -- the pencil term, from the rounding cost
+  -- the pencil term, from the bound (4.1)
   have hP : ∑ j, ∑ i, ‖(F.pencil (bV j) - Q (bV j)) (bU i)‖ ^ 2 ≤
       (finrank ℝ F.U : ℝ) * (δ ^ 2 * costConst (finrank ℝ F.V)) :=
     (hcost bU).trans

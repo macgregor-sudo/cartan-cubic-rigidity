@@ -9,11 +9,11 @@ public import Mathlib.Topology.EMetricSpace.BoundedVariation
 /-!
 # Cartan's cubics: the sharp lower bound, its rigidity, and the one-loop flow
 
-Statements for real symmetric cubic tensors `T` on `ℝⁿ`, in coordinates. `sq T x` is the vector
+Statements for real symmetric trilinear forms `T` on `ℝⁿ`, in coordinates. `sq T x` is the vector
 `T(x,x)`, `reference T = ‖T‖² / (n(n+2)/2)` is the averaging lower bound for the peak of
 `‖T(x,x)‖²` on the unit sphere, and `deviation T` is the largest relative departure of
 `‖T(x,x)‖²` from that bound. The orbit consists of the cubics `√6 · Re tr X³` on traceless
-Hermitian 3×3 matrices over `ℝ, ℂ, ℍ, 𝕆`, in every orthonormal frame.
+Hermitian 3×3 matrices over `ℝ, ℂ, ℍ, 𝕆`, in every orthonormal basis.
 
 * `theorem_A`: the bound, its equality case, a distance estimate, and the sharp gap `1/14`
   outside the four dimensions `5, 8, 14, 26`.
@@ -52,24 +52,24 @@ abbrev Tensor (n : ℕ) := EuclideanSpace ℝ (Fin n × Fin n × Fin n)
 
 variable {n : ℕ}
 
-/-- The adjacent transpositions generate every permutation of the three slots. -/
+/-- The adjacent transpositions generate every permutation of the three indices. -/
 def Sym (T : Tensor n) : Prop :=
   ∀ i j k, T (i,j,k) = T (j,i,k) ∧ T (i,j,k) = T (i,k,j)
 
-/-- The vector square, obtained by raising the last index. -/
+/-- The vector square `T(x,x)`, obtained by raising the last index. -/
 def sq (T : Tensor n) (x : E n) : E n :=
   WithLp.toLp 2 fun k => ∑ i, ∑ j, T (i,j,k) * x i * x j
 
-/-- The diagonal cubic. -/
+/-- The cubic form `T(x,x,x)`. -/
 def cubic (T : Tensor n) (x : E n) : ℝ := ⟪sq T x, x⟫_ℝ
 
 /-- The squared norm of a normalized Cartan tensor in its dimension. -/
 def N (n : ℕ) : ℝ := n * ((n : ℝ) + 2) / 2
 
-/-- The averaging lower bound on the peak squared response. -/
+/-- The averaging lower bound on the peak of `‖T(x,x)‖²`. -/
 def reference (T : Tensor n) := ‖T‖ ^ 2 / N n
 
-/-- Peak squared response over the sphere. -/
+/-- Peak of `‖T(x,x)‖²` over the unit sphere. -/
 def peak (T : Tensor n) := ⨆ x : sphere (0 : E n) 1, ‖sq T x‖ ^ 2
 
 /-- Uniform relative deviation from the averaging bound. Used only at nonzero tensors. -/
@@ -225,8 +225,8 @@ def field (T : Tensor n) : Tensor n := WithLp.toLp 2 fun (i,j,k) =>
 def solves (T : Tensor n) (u : ℝ → Tensor n) : Prop :=
   u 0 = T ∧ ∀ s ∈ Ici (0 : ℝ), HasDerivWithinAt u (field (u s)) (Ici 0) s
 
-/-- B. Global lower bound, off-dimension gaps, existence and uniqueness, monotonicity and convergence.
-The distance concerns the starting shape. The length concerns the whole shape trajectory. -/
+/-- B. Global lower bound, gaps in dimensions other than 5, 8, 14 and 26, existence and uniqueness,
+monotonicity and convergence. The distance concerns the starting shape. The length concerns the whole shape trajectory. -/
 theorem theorem_B (n : ℕ) (hn : 3 ≤ n) (T : Tensor n) (hT : Sym T) :
     floorA n ≤ A T ∧ (A T = floorA n ↔ ∃ C ∈ orbit n, T = scale n • C) ∧
     (¬ allowed n → 1 / (66 * ((n : ℝ) + 10)^2) < A T - floorA n) ∧
@@ -247,14 +247,15 @@ abbrev ProductMap (d : ℕ) := E d →ₗ[ℝ] E d →ₗ[ℝ] E d
 /-- Squared Frobenius norm of a bilinear map. -/
 def cost {d : ℕ} (μ : ProductMap d) : ℝ :=
   ∑ i : Fin d, ∑ j : Fin d, ‖μ (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)‖ ^ 2
-/-- Relative defect at the j-th repair, indexed from zero. -/
+/-- The bound `t_j` on the relative error after `j` steps of the rounding, `j` counted from zero.
+Each step replaces one matrix by its sign. -/
 def t (ε : ℝ) (j : ℕ) := ε / (1 - (j : ℝ) * ε)
-/-- Change in the chosen slice. -/
+/-- The bound `r_j` on the change, in operator norm, of the matrix replaced in the next step. -/
 def r (ε : ℝ) (j : ℕ) := 1 - Real.sqrt (1 - t ε j)
-/-- Cost of dropping a diagonal block. -/
+/-- The bound `b_j` on the operator norm of the diagonal block dropped from a remaining matrix. -/
 def b (ε : ℝ) (j : ℕ) := t ε j / Real.sqrt (1 - t ε j)
 
-/-- Tolerant composition. A relative error at most `31/169` already forces the dimension.
+/-- Tolerant Hurwitz theorem. A relative error at most `31/169` already forces the dimension.
 One exact product realizes both distance bounds, including their small-error specializations. -/
 theorem tolerant_hurwitz (d : ℕ) (hd : 1 ≤ d) (μ : ProductMap d) (ε : ℝ)
     (h : ∀ x y, |‖μ x y‖ ^ 2 - ‖x‖ ^ 2 * ‖y‖ ^ 2| ≤ ε * ‖x‖ ^ 2 * ‖y‖ ^ 2) :

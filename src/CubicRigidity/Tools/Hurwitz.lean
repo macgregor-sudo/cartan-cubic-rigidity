@@ -87,7 +87,7 @@ private def isometryOfNormSq {K : Type*} [NormedAddCommGroup K] [Module ℝ K]
     (f : E ≃ₗ[ℝ] K) (hnorm : ∀ p, ‖f p‖ ^ 2 = ‖p‖ ^ 2) : E ≃ₗᵢ[ℝ] K :=
   ⟨f, fun p => (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp (hnorm p)⟩
 
-/-- **Hurwitz's theorem, unital form** (Theorem 2.5; Hurwitz 1898, pp. 309, 313–314;
+/-- **Hurwitz's theorem, unital form** (Theorem 2.5; Hurwitz 1898, pp. 309, 312–314;
 Baez 2002, Theorem 1). Let `μ` be a bilinear product on a finite-dimensional real inner product
 space `E` of dimension at least one, with a two-sided unit `e` and `‖μ x y‖ = ‖x‖ ‖y‖` for all
 `x, y`. Then `(E, μ)` is isomorphic as an algebra to `ℝ`, `ℂ`, `ℍ` or `𝕆`, by a linear isometry

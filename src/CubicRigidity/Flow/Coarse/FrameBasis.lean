@@ -5,7 +5,7 @@ public import CubicRigidity.Core.Frame
 public import CubicRigidity.Flow.Coarse.Placements
 
 /-!
-# The quartic part of the residual in a frame basis
+# The quartic part of the residual in an adapted basis
 
 The first component of the residual `E(T)` of Lemma 6.3 is the coefficient array of
 `G = F(T) − R`, the symmetric quartic form
@@ -17,7 +17,7 @@ The first component of the residual `E(T)` of Lemma 6.3 is the coefficient array
 basis is at most `X(T)` (`sum_sq_fourDefect_le_X`).
 
 For a unit vector `e` with a frame `e⊥ = U ⊕ V` and orthonormal bases of `U` and `V`, the family
-`(e, U-basis, V-basis)` is an orthonormal basis of the space (`frameBasis`). Counting placements
+`(e, U-basis, V-basis)` is an orthonormal basis of the space, the adapted basis (`frameBasis`). Counting placements
 in it gives the inequality behind `ξ² + α² + β² + γ² ≤ u²` in the proof of Lemma 6.6
 (`fourDefect_placements_le_X`).
 -/
@@ -92,7 +92,7 @@ theorem sum_sq_fourDefect_le_X (b : OrthonormalBasis ι ℝ E) {T : SymmetricCub
 
 end Coordinates
 
-/-! ### The frame basis -/
+/-! ### The adapted basis -/
 
 section FrameBasis
 
@@ -143,7 +143,7 @@ def frameBasis (he : ‖e‖ = 1) : OrthonormalBasis (Unit ⊕ (κU ⊕ κV)) �
     frameBasis F bU bV he i = frameVec F bU bV i := by
   simp [frameBasis]
 
-/-- **Placements in the frame basis** (paper, proof of Lemma 6.6: `ξ² + α² + β² + γ² ≤ u²`).
+/-- **Placements in the adapted basis** (paper, proof of Lemma 6.6: `ξ² + α² + β² + γ² ≤ u²`).
 On `‖T‖² = N`, with `u_a`, `v_i` the basis vectors of `U` and `V`:
 `G(e,e,e,e)² + 6 Σ_{w,w' ∈ W} G(e,e,w,w')² + 4 Σ_{w₁,w₂,w₃ ∈ W} G(e,w₁,w₂,w₃)²
   + 6 Σ G(u_a,u_b,v_i,v_j)² ≤ X(T)`, where `W` runs over the joint basis of `e⊥`. -/

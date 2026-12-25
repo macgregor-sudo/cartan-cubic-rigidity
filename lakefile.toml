@@ -1,6 +1,6 @@
 name = "cartan_cubic_rigidity"
-version = "1.0.0"
-description = "Lean formalization of the rigidity of Cartan's isoparametric cubics among symmetric cubic tensors, the sharp 1/14 deviation gap, a tolerant form of Hurwitz's theorem and the region of attraction of the one-loop flow."
+version = "1.0.1"
+description = "Lean formalization of the rigidity of Cartan's isoparametric cubics among symmetric trilinear forms, the sharp 1/14 deviation gap, a tolerant form of Hurwitz's theorem and convergence of the one-loop flow in dimension n ≥ 3 from quartic excess at most 1/196."
 defaultTargets = ["CubicRigidity", "CartanCubicRigidity"]
 
 [leanOptions]
@@ -33,7 +33,7 @@ name = "CubicRigidity"
 srcDir = "src"
 globs = ["CubicRigidity.+"]
 
-# The statement file (Challenge, definitions and theorems without proofs), the proof-side copy of
+# The statement file (Challenge, definitions and theorems without proofs), the library copy of
 # its definitions, and the file that proves the same statements from the library (Solution).
 [[lean_lib]]
 name = "CartanCubicRigidity"

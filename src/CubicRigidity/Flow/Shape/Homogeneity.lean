@@ -3,10 +3,10 @@ module
 public import CubicRigidity.Flow.Existence
 
 /-!
-# Strength and shape of a coupling, and homogeneity of the sphere gradient
+# Size and shape of a coupling, and homogeneity of the sphere gradient
 
-A nonzero coupling is written `κ = ρ · κ̂` with strength `ρ > 0` and shape `κ̂ = shape κ` on the
-sphere `‖κ̂‖² = N` (paper, Lemma 6.9). Here `strengthSq κ = ρ² = ‖κ‖²/N`.
+A nonzero coupling is written `κ = ρ · κ̂` with size `ρ > 0` and shape `κ̂ = shape κ` on the
+sphere `‖κ̂‖² = N` (paper, Lemma 6.9). Here `strengthSq κ = ρ² = ‖κ‖²/N`, the strength divided by `N`.
 
 ## Main results
 
@@ -32,7 +32,7 @@ open ThirteenPlanes ThirteenPlanes.SymmetricCubic ThirteenPlanes.PencilFlow.Stat
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The squared strength `ρ² = ‖κ‖²/N` of a coupling `κ = ρ · shape κ` (paper, Lemma 6.9). -/
+/-- The strength divided by `N`, `ρ² = ‖κ‖²/N`, of a coupling `κ = ρ · shape κ` (paper, Lemma 6.9). -/
 def strengthSq (κ : SymmetricCubic V) : ℝ := ‖κ‖ ^ 2 / N (Module.finrank ℝ V)
 
 /-- A nonzero cubic lives in positive dimension, so `N > 0`. -/
@@ -42,7 +42,7 @@ theorem N_pos_of_ne_zero {κ : SymmetricCubic V} (hκ : κ ≠ 0) : 0 < N (Modul
 theorem strengthSq_pos {κ : SymmetricCubic V} (hκ : κ ≠ 0) : 0 < strengthSq κ :=
   div_pos (pow_pos (norm_pos_iff.mpr hκ) 2) (N_pos_of_ne_zero hκ)
 
-/-- **Strength times shape** (paper, Lemma 6.9): `κ = ρ • κ̂` with `ρ = √(‖κ‖²/N)` and
+/-- **Size times shape** (paper, Lemma 6.9): `κ = ρ • κ̂` with `ρ = √(‖κ‖²/N)` and
 `κ̂ = shape κ`, `‖κ̂‖² = N`. -/
 theorem eq_sqrt_strengthSq_smul_shape {κ : SymmetricCubic V} (hκ : κ ≠ 0) :
     κ = Real.sqrt (strengthSq κ) • shape κ := by

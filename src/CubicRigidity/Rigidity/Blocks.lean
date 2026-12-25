@@ -13,7 +13,7 @@ small:
 
 ## Method
 
-As in the paper, apply Banach's lemma with constant one (Banach 1938, §3, Hilfssatz 2;
+As in the paper, apply Banach's theorem with constant one (Banach 1938, §3, Hilfssatz 2;
 `abs_trilinear_le_of_abs_diag_le`) to the symmetrization
 `S(x,y,z) = (T(Ax,y,z) + T(x,Ay,z) + T(x,y,Az))/3` of `T(A·,·,·)`, where `A = T(e,·)`. To work on
 all of the ambient space, the three arguments are first projected onto `e⊥`; the diagonal of `S`
@@ -134,7 +134,7 @@ theorem symmetrized_apply_of_orthogonal (T : SymmetricCubic E) {e x y z : E}
 
 /-- **Banach's bound for the symmetrized slice form** (paper, §5.2, first step of (5.3)).
 If `|T(Ay,y,y)| ≤ δ` for unit `y ⊥ e`, then `|S(x,y,z)| ≤ δ‖x‖‖y‖‖z‖` for all `x, y, z`, by
-Banach's lemma with constant one (Banach 1938, §3, Hilfssatz 2). -/
+Banach's theorem with constant one (Banach 1938, §3, Hilfssatz 2). -/
 theorem abs_symmetrized_le (T : SymmetricCubic E) (e : E) {δ : ℝ} (hδ : 0 ≤ δ)
     (hdiag : ∀ y : E, ⟪e, y⟫ = 0 → ‖y‖ = 1 → |T.apply (T.L e y) y y| ≤ δ) (x y z : E) :
     |symmetrized T e x y z| ≤ δ * ‖x‖ * ‖y‖ * ‖z‖ := by
@@ -244,7 +244,7 @@ end Blocks
 open Blocks in
 /-- **Equation (5.3)** (paper, §5.2). For every unit maximizer `e` and every frame `e⊥ = U ⊕ V`
 satisfying the splitting specification, `‖T_UUU‖_× ≤ 2.5δ`, `‖T_UVV‖_× ≤ 2.5δ` and
-`‖T_VVV‖_× ≤ 1.1δ`. Proof: Banach's lemma with constant one (Banach 1938, §3, Hilfssatz 2)
+`‖T_VVV‖_× ≤ 1.1δ`. Proof: Banach's theorem with constant one (Banach 1938, §3, Hilfssatz 2)
 bounds the symmetrization of `T(A·,·,·)` on `e⊥` by `δ`; on each block, replacing `A` by the
 multipliers `1/2` on `U` and `−1` on `V` costs `1.26δ` times the block norm, and the resulting
 self-improving bound is solved for its fixed point. -/
@@ -292,7 +292,7 @@ theorem blocksRule : BlocksRule := by
     refine ⟨hcoe ▸ ((F.AV + 1) ⟨x, hx⟩).2, ?_⟩
     rw [← hcoe]
     simpa using h
-  -- A starting constant for every block: Banach's diagonal supremum on `E`.
+  -- A starting constant for every block: the supremum of `|T(u,u,u)|` over unit `u`.
   have hstart : ∀ S₁ S₂ S₃ : Submodule ℝ E, BlockBound T S₁ S₂ S₃ (diagSup T) := by
     intro S₁ S₂ S₃ x _ y _ z _
     have := abs_apply_le_diagSup T x y z

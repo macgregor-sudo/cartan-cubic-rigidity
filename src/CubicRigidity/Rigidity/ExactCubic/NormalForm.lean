@@ -217,7 +217,7 @@ theorem inner_pencil_swap (hQ : ∀ v, (Q v).IsSymmetric) (v : F.V) (a b : F.U) 
     ⟪Q v a, b⟫ = ⟪Q v b, a⟫ := by
   rw [hQ v a b, real_inner_comm]
 
-/-- The polarization `normalFormValue` is symmetric in its first two slots. -/
+/-- The polarization `normalFormValue` is symmetric in its first two arguments. -/
 theorem normalFormValue_swap₁₂ (hQ : ∀ v, (Q v).IsSymmetric) (x y z : E) :
     normalFormValue F Q x y z = normalFormValue F Q y x z := by
   simp only [normalFormValue]
@@ -226,7 +226,7 @@ theorem normalFormValue_swap₁₂ (hQ : ∀ v, (Q v).IsSymmetric) (x y z : E) :
     real_inner_comm (F.V.orthogonalProjectionOnto x) (F.V.orthogonalProjectionOnto y)]
   ring
 
-/-- The polarization `normalFormValue` is symmetric in its last two slots. -/
+/-- The polarization `normalFormValue` is symmetric in its last two arguments. -/
 theorem normalFormValue_swap₂₃ (hQ : ∀ v, (Q v).IsSymmetric) (x y z : E) :
     normalFormValue F Q x y z = normalFormValue F Q x z y := by
   simp only [normalFormValue]

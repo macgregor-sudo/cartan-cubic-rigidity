@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Complex.Polynomial.Basic
 # The binary model cubic `Re z³`
 
 On `ℂ`, viewed as a real inner product space, the cubic `T(x,y,z) = Re(xyz)` has cubic form
-`Re z³` and square map `T(z,z) = z̄²`, so `‖T(z,z)‖ = |z|²` and `‖T‖² = 4 = N(2)`. Its orbit
+`Re z³` and vector square `T(z,z) = z̄²`, so `‖T(z,z)‖ = |z|²` and `‖T‖² = 4 = N(2)`. Its orbit
 under linear isometries plays the role of the Cartan orbit in dimension two (paper, Remark 5.13).
 
 ## Main definitions

@@ -4,7 +4,7 @@ public import CubicRigidity.Floor.OneSided
 public import CubicRigidity.Contracts.Rigidity
 
 /-!
-# Stability from the peak alone (Corollary 3.9, second clause)
+# The distance bound from the peak alone (Corollary 3.9, second clause)
 
 With `η = max_{‖x‖=1} 8V_T(x)/r_T − 1 = peak T / r_T − 1` and `D = n(n+1)/2`, the first clause
 of Corollary 3.9 gives `δ(T) ≤ (D − 1)η` (`deviation_le_mul_excess`). If `(D − 1)η ≤ 1/100`,

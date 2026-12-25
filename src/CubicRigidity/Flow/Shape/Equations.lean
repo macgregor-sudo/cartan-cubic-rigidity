@@ -3,10 +3,10 @@ module
 public import CubicRigidity.Flow.Shape.Homogeneity
 
 /-!
-# The shape and strength equations along the one-loop flow (paper, Lemma 6.9)
+# The shape and size equations along the one-loop flow (paper, Lemma 6.9)
 
 Let `u` solve the one-loop flow `u' = rescaledField u = −∇A(u)` from `κ₀ ≠ 0`, and write
-`u = ρ • κ̂` with `ρ² = strengthSq u = ‖u‖²/N` and `κ̂ = shape u`, `‖κ̂‖² = N`. In the original
+`u = ρ • κ̂` with `ρ² = strengthSq u = ‖u‖²/N` and `κ̂ = shape u`, `‖κ̂‖² = N`. In the infrared
 time `s` (derivatives within `[0, ∞)`):
 
 * `Solves.hasDerivWithinAt_strengthSq`: `(ρ²)˙ = ρ² (1 − (k⁻² + 6X/N) ρ²)`;
@@ -175,7 +175,7 @@ theorem hasDerivWithinAt_inv_strengthSq (hκ₀ : κ₀ ≠ 0) (hu : Solves κ�
   field_simp
   ring
 
-/-- **Lower bound on the strength** (paper, Lemma 6.9): `ρ²` stays away from zero,
+/-- **Lower bound on the size** (paper, Lemma 6.9): `ρ²` stays away from zero,
 `min(ρ₀², 1/(k⁻² + 6X(κ₀)/N)) ≤ ρ²(s)` for all `s ≥ 0`. -/
 theorem le_strengthSq (hκ₀ : κ₀ ≠ 0) (hu : Solves κ₀ u) {s : ℝ} (hs : 0 ≤ s) :
     min (strengthSq κ₀) ((kSq (Module.finrank ℝ V))⁻¹ +
@@ -212,7 +212,7 @@ theorem le_strengthSq (hκ₀ : κ₀ ≠ 0) (hu : Solves κ₀ u) {s : ℝ} (hs
   · exact (min_le_left _ _).trans ((inv_le_inv₀ hρ hρ₀).mp hψ')
   · exact (min_le_right _ _).trans ((inv_le_inv₀ hρ (inv_pos.mpr hc₀)).mp (by rwa [inv_inv]))
 
-/-- **Upper bound on the strength** (paper, Lemma 6.9): `ρ²(s) ≤ max(ρ₀², k²)` for all
+/-- **Upper bound on the size** (paper, Lemma 6.9): `ρ²(s) ≤ max(ρ₀², k²)` for all
 `s ≥ 0`. -/
 theorem strengthSq_le (hκ₀ : κ₀ ≠ 0) (hu : Solves κ₀ u) {s : ℝ} (hs : 0 ≤ s) :
     strengthSq (u s) ≤ max (strengthSq κ₀) (kSq (Module.finrank ℝ V)) := by

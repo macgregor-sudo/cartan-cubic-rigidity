@@ -6,7 +6,7 @@ public import CubicRigidity.Rigidity.ExactCubic
 public import CubicRigidity.Rigidity.Stab
 
 /-!
-# The gap, stability and rigidity statements
+# The gap theorem, the distance bound and the rigidity corollary
 
 Theorem 5.6, Theorem 5.9 and Corollary 5.10, in the forms `GapRule`, `StabRule` and
 `RigidityRule` of `CubicRigidity.Contracts.Rigidity`. Each was proved as an implication from other
@@ -22,7 +22,7 @@ dimension `n ≥ 3` has deviation at least `1/14`, with equality exactly for the
 dimension three, and the minimum is attained. -/
 theorem gapRule : GapRule := gapRule_of ternaryRule
 
-/-- **The stability theorem** (Theorem 5.9): a nonzero cubic in dimension `n ≥ 3` with deviation
+/-- **The distance bound** (Theorem 5.9): a nonzero cubic in dimension `n ≥ 3` with deviation
 `δ ≤ 1/100` lives in one of the dimensions `5, 8, 14, 26` and lies within `13 δ ‖T‖` of a
 multiple of a Cartan cubic. -/
 theorem stabRule : StabRule := stabRule_of exactCubicRule ternaryRule

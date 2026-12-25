@@ -16,7 +16,7 @@ where `F(Y)` is the symmetric coefficient array of `‖Y(x,x)‖²` (one third o
 array `S`), `R` that of `‖x‖⁴` (one third of the pairing array `Π`), `M(Y)` the double contraction
 and `h(Y)` the trace vector. Here `E(Y)` takes values in the Euclidean space indexed by the
 disjoint union of the three index sets, so that its squared norm is the sum of the squared
-coefficient norms of the three components.
+Frobenius norms of the three components.
 
 ## Main results
 
@@ -31,7 +31,8 @@ coefficient norms of the three components.
 
 ## References
 
-Earlier AI-generated work of the author: the companion to *On the planes of Cartan's cubics*,
+Earlier AI-generated work of the author: the companion to
+*On the planes of Cartan's cubics and the missing seven*,
 Proposition 8.5(a). The sum of squares is `ThirteenPlanes.aFunction_sub_floor` in cartan-cubic-planes,
 with `S = 3F` and `Π = 3R`.
 -/
@@ -84,7 +85,7 @@ theorem norm_sq_eq_strength (Y : SymmetricCubic V) : ‖Y‖ ^ 2 = strength (Y.c
   rw [← real_inner_self_eq_norm_sq, inner_eq_tensorPairing, tensorPairing_self_eq_strength e]
 
 omit [FiniteDimensional ℝ V] in
-/-- The squared norm of the residual is the sum of the squared coefficient norms of its three
+/-- The squared norm of the residual is the sum of the squared Frobenius norms of its three
 components. -/
 theorem norm_residual_sq_eq_sum (Y : SymmetricCubic V) :
     ‖residual e Y‖ ^ 2 =
@@ -215,7 +216,7 @@ theorem X_nonneg {κ : SymmetricCubic V} (hκ : κ ≠ 0) : 0 ≤ X κ := by
 /-! ### The deviation bound (6.3) -/
 
 omit [DecidableEq ι] in
-/-- The fourth tensor power `x^{⊗4}` has squared coefficient norm `‖x‖⁸`. -/
+/-- The fourth tensor power `x^{⊗4}` has squared Frobenius norm `‖x‖⁸`. -/
 theorem sum_sq_tensorPower_four (φ : ι → ℝ) :
     ∑ a, ∑ b, ∑ c, ∑ d, (φ a * φ b * φ c * φ d) ^ 2 = vinner φ φ ^ 4 := by
   simp only [vinner, pow_succ, pow_zero, one_mul, Finset.sum_mul, Finset.mul_sum]
@@ -419,8 +420,8 @@ theorem aFunction_sub_floorA_eq {κ : SymmetricCubic V} (hκ : κ ≠ 0) :
   field_simp
   ring
 
-/-- The quartic lower bound behind the trap: `A₄(κ) ≥ ((n+10)/(8n(n+2))) ‖κ‖⁴`, a consequence
-of `X ≥ 0`. -/
+/-- A quartic lower bound: `A₄(κ) ≥ ((n+10)/(8n(n+2))) ‖κ‖⁴`, a consequence of `X ≥ 0`.
+By it the one-loop field points inward outside a ball. -/
 theorem A4_ge (κ : SymmetricCubic V) :
     ((Module.finrank ℝ V : ℝ) + 10) / (8 * (Module.finrank ℝ V : ℝ) *
         ((Module.finrank ℝ V : ℝ) + 2)) * ‖κ‖ ^ 4 ≤ A4 κ := by

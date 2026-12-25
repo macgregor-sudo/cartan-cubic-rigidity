@@ -7,14 +7,14 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 /-!
 # Rounding a symmetric family to exact Clifford generators in Frobenius norm
 
-This file proves the coefficient-norm rounding lemma of the paper (Lemma 6.5). For symmetric
+This file proves the lemma of the paper on rounding in Frobenius norm (Lemma 6.5). For symmetric
 operators `P₁, …, P_q` on a finite-dimensional real inner product space `U`, the Clifford defect
 is `𝒟ᵢⱼ = ½(PᵢPⱼ + PⱼPᵢ) − δᵢⱼ I` and `d² = ∑ᵢⱼ ‖𝒟ᵢⱼ‖_F²`. If `d ≤ 1/5`, the sign rounding
 procedure produces exact Clifford generators `Qᵢ` with `∑ᵢ ‖Pᵢ − Qᵢ‖_F² ≤ d² / (2(1 − 2d))`.
 
 ## Main definitions
 
-* `CubicRigidity.frobInner`, `CubicRigidity.frobSq`: the Frobenius (Hilbert–Schmidt) inner
+* `CubicRigidity.frobInner`, `CubicRigidity.frobSq`: the Frobenius inner
   product and squared norm of operators, as basis sums; `frobInner_eq_sum` shows that every
   orthonormal basis gives the same value.
 * `CubicRigidity.cliffordDefect`, `CubicRigidity.defectSq`: the defect array `𝒟ᵢⱼ` and `d²`.
@@ -27,7 +27,7 @@ procedure produces exact Clifford generators `Qᵢ` with `∑ᵢ ‖Pᵢ − Q�
 * `CubicRigidity.exists_cliffordFamily_of_defect_lt`: the same bound under the weaker hypothesis
   `d < 1/2`, which is all the proof uses.
 * `CubicRigidity.coeffround_five_sixths`: the consequence `∑ᵢ ‖Pᵢ − Qᵢ‖_F² ≤ (5/6) d²`.
-* `CubicRigidity.coeffround_pencil`: the pencil form, an exact Clifford pencil `Q` with
+* `CubicRigidity.coeffround_pencil`: the pencil form, an exact pencil `Q` with
   `Q(x)² = ‖x‖² I`, close to a symmetric pencil `P` on an orthonormal basis.
 
 ## Method
@@ -36,7 +36,7 @@ Induction on `q`, following the printed proof. With `B = P₁` and `J = sign B`,
 `B` shows `μ² ≥ 1 − d` for every eigenvalue, `2(1 − d)‖B − J‖_F² ≤ ‖𝒟₁₁‖_F²` and
 `(1 − d)‖Lᵢ‖_F² ≤ ‖𝒟₁ᵢ‖_F²`, where `Lᵢ` is the part of `Pᵢ` commuting with `J`. The remaining
 generators are replaced by their parts `Hᵢ` anticommuting with `J`. Their defect is the part of
-`𝒟ᵢⱼ` commuting with `J` minus `½(LᵢLⱼ + LⱼLᵢ)`, so the new error `d'` obeys
+`𝒟ᵢⱼ` commuting with `J` minus `½(LᵢLⱼ + LⱼLᵢ)`, so its norm `d'` obeys
 `d' ≤ √(d² − λ) + λ/(2(1 − d))` and `d'² ≤ d² − λ(1 − 2d)/(1 − d)`. Changes made at different
 steps are Frobenius-orthogonal (one side commutes and the other anticommutes with a sign), so the
 costs add. The sign of a symmetric operator and the split relative to an involution come from
@@ -55,7 +55,7 @@ variable {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U] [FiniteDim
 
 section Frobenius
 
-/-- The Frobenius (Hilbert–Schmidt) inner product `∑ᵢ ⟪A bᵢ, B bᵢ⟫` of two operators, computed in
+/-- The Frobenius inner product `∑ᵢ ⟪A bᵢ, B bᵢ⟫` of two operators, computed in
 the standard orthonormal basis; `frobInner_eq_sum` shows that any orthonormal basis gives the
 same value. -/
 noncomputable def frobInner (A B : Module.End ℝ U) : ℝ :=
@@ -287,7 +287,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 noncomputable def cliffordDefect (P : ι → Module.End ℝ U) (i j : ι) : Module.End ℝ U :=
   (1 / 2 : ℝ) • (P i * P j + P j * P i) - if i = j then 1 else 0
 
-/-- The squared total defect `d² = ∑ᵢⱼ ‖𝒟ᵢⱼ‖_F²`. -/
+/-- The squared norm of the defect, `d² = ∑ᵢⱼ ‖𝒟ᵢⱼ‖_F²`. -/
 noncomputable def defectSq (P : ι → Module.End ℝ U) : ℝ :=
   ∑ i, ∑ j, frobSq (cliffordDefect P i j)
 
@@ -296,7 +296,7 @@ noncomputable def defectSq (P : ι → Module.End ℝ U) : ℝ :=
 def IsCliffordFamily (Q : ι → Module.End ℝ U) : Prop :=
   (∀ i, (Q i).IsSymmetric) ∧ (∀ i, Q i * Q i = 1) ∧ ∀ i j, i ≠ j → Q i * Q j = -(Q j * Q i)
 
-/-- The squared defect is nonnegative. -/
+/-- The squared norm of the defect is nonnegative. -/
 theorem defectSq_nonneg (P : ι → Module.End ℝ U) : 0 ≤ defectSq P :=
   Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => frobSq_nonneg _
 
@@ -506,7 +506,7 @@ theorem defectSq_offDiagPart_le {ι : Type*} [Fintype ι] [DecidableEq ι] {J : 
     _ = ∑ i, frobSq (L i) := Real.sqrt_sq hsum0
 
 /-- The scalar bookkeeping of one step. With `d² = a₀ + 2e + R`, step cost `c₀ + A` where
-`2(1 − d)c₀ ≤ a₀` and `(1 − d)A ≤ e`, and new squared defect `D' ≤ (√R + A)²`, one has
+`2(1 − d)c₀ ≤ a₀` and `(1 − d)A ≤ e`, and new squared defect norm `D' ≤ (√R + A)²`, one has
 `D' ≤ d²` and, for `d ≤ r < 1/2`, `c₀ + A + D'/(2(1 − 2r)) ≤ d²/(2(1 − 2r))`. -/
 theorem step_arith {d r a₀ e R A c₀ D' : ℝ} (hd0 : 0 ≤ d) (hdr : d ≤ r) (hr : r < 1 / 2)
     (ha₀ : 0 ≤ a₀) (he : 0 ≤ e) (hR : 0 ≤ R) (hA0 : 0 ≤ A) (hd : d ^ 2 = a₀ + 2 * e + R)
@@ -551,8 +551,9 @@ end Step
 section Round
 
 /-- The rounding procedure for `q` generators, by induction on `q`, with a free threshold `r`.
-If the defect `d = √(defectSq P)` satisfies `d ≤ r < 1/2`, replacing the first generator by its
-sign, the others by their parts anticommuting with that sign, and recursing gives exact
+If the norm `d = √(defectSq P)` of the defect satisfies `d ≤ r < 1/2`, replacing the first
+generator by its sign, the others by their parts anticommuting with that sign, and
+recursing gives exact
 generators `Q` with `∑ᵢ ‖Pᵢ − Qᵢ‖_F² ≤ d² / (2(1 − 2r))`. Every operator anticommuting with all
 `Pᵢ` anticommutes with all `Qᵢ`. -/
 theorem exists_cliffordFamily_fin (q : ℕ) :
@@ -625,7 +626,7 @@ theorem exists_cliffordFamily_fin (q : ℕ) :
           rw [hJQ i, neg_neg]
         | succ j =>
           simpa using hQanti i j (fun h => hij (by rw [h]))
-    · -- the cost: the first slot, plus orthogonal discarded and later changes
+    · -- the cost: the first summand, plus orthogonal discarded and later changes
       rw [Fin.sum_univ_succ]
       simp only [Fin.cons_zero, Fin.cons_succ]
       have horth : ∀ i, frobSq (P i.succ - Q' i) = frobSq (L i) + frobSq (H i - Q' i) := by
@@ -736,8 +737,8 @@ theorem sum_smul_mul_self_of_isCliffordFamily {ι : Type*} [Fintype ι] [Decidab
   exact smul_right_injective _ two_ne_zero h2
 
 /-- **Lemma 6.5, pencil form.** Let `P : V → End U` be a linear pencil of symmetric
-operators and `v` an orthonormal basis of `V`, and let `d` be the defect of the slices `P(vᵢ)`.
-If `d ≤ 1/5`, there is an exact Clifford pencil `Q` (`Q x` symmetric with `Q(x)² = ‖x‖² I`)
+operators and `v` an orthonormal basis of `V`, and let `d` be the norm of the defect of the `P(vᵢ)`.
+If `d ≤ 1/5`, there is an exact pencil `Q` (`Q x` symmetric with `Q(x)² = ‖x‖² I`)
 with `∑ᵢ ‖P(vᵢ) − Q(vᵢ)‖_F² ≤ d² / (2(1 − 2d))`. Every operator anticommuting with all `P x`
 anticommutes with all `Q x`. -/
 theorem coeffround_pencil [FiniteDimensional ℝ V] {ι : Type*} [Fintype ι] [DecidableEq ι]

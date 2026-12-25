@@ -9,7 +9,7 @@ public import CubicRigidity.Floor.Ternary.Equality
 In dimension three every nonzero symmetric cubic has deviation `δ(T) ≥ 1/14`, with equality
 exactly for the ternary cubics `c(4⟪e,x⟫³ − 3⟪e,x⟫‖x‖²)` (paper, Proposition 3.7).
 
-With `M = sup_{‖u‖=1} |T(u,u,u)|`, Banach's lemma gives `‖T(x,y)‖ ≤ M‖x‖‖y‖`, two singular slices
+With `M = sup_{‖u‖=1} |T(u,u,u)|`, Banach's theorem gives `‖T(x,y)‖ ≤ M‖x‖‖y‖`, two singular slices
 give `‖T‖² ≤ 7M²` (`CubicRigidity.norm_sq_le_seven_mul_diagSup_sq`), and at a unit maximizer
 `‖T(x,x)‖ ≥ M`, so `δ(T) ≥ 15M²/(2‖T‖²) − 1 ≥ 1/14`. At equality the third slice is an isometry
 up to `M`, and `CubicRigidity.isTernary_of_isometric_slice` identifies the cubic. Conversely a

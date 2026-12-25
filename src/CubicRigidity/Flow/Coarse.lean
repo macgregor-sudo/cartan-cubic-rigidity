@@ -12,14 +12,14 @@ that the orbit is nonempty. The conclusion is `infDist T (orbit E) ≤ 4u`.
 
 The estimates here use different intermediate constants. Take the splitting of Lemmas 5.1–5.5 at a
 unit maximizer `e` with `δ = u`, choose eigenbases of `A = T(e,·)` on `U` and `V`, and read the
-quartic residual `G = F(T) − R` in the frame basis: its `eeee`, `ee··`, `e···` and `UUVV`
+quartic residual `G = F(T) − R` in the adapted basis: its `eeee`, `ee··`, `e···` and `UUVV`
 placements control `|a − 1|`, `‖A − A₀‖`, the blocks `UUU, UVV, VVV` and the joint Clifford
-defect `d` of the pencil (`Flow.Coarse.*`). Then `d ≤ 1/5`, Lemma 6.5 rounds the pencil to
-an exact one with cost `d²/(2(1 − 2d))`, Lemma 5.7 gives the exact cubic `C ∈ 𝒪`, and
+defect `d` of the pencil (`Flow.Coarse.*`). Then `d ≤ 1/5`, Lemma 6.5 replaces the pencil by
+an exact one at squared Frobenius distance at most `d²/(2(1 − 2d))`, Lemma 5.7 gives the exact cubic `C ∈ 𝒪`, and
 (5.10) bounds `‖T − C‖² ≤ 16u²` (`coarse_numeric`).
 
 The theorem takes the normal-form statement `ExactCubicRule` as a hypothesis. It uses neither the
-ternary bound nor the stability theorem (Theorem 5.9). For a dimension outside `{5, 8, 14, 26}` the
+ternary bound nor the distance bound (Theorem 5.9). For a dimension outside `{5, 8, 14, 26}` the
 orbit is empty and the distance is `0` by convention.
 -/
 
@@ -89,7 +89,7 @@ theorem sqrt_sum_eig_mul_add_half_le {κU κV : Type*} [Fintype κU] [Fintype κ
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The slice map `V → U ⊗ U` is bounded by `14.46` in squared Frobenius norm, from the sharp
+/-- The map `x ↦ T(·,·,x)` from `V` to `U ⊗ U` is bounded by `14.46` in squared Frobenius norm, from the sharp
 pencil bound `‖P(v)x‖² ≤ 1.205 ‖v‖²‖x‖²` and `p ≤ 16`. -/
 theorem sum_sq_apply_slice_le {T : SymmetricCubic E} {e : E} (F : Frame T e)
     (hB : Bounds F.pencil (69 / 100) (1205 / 1000)) {κU : Type*} [Fintype κU]

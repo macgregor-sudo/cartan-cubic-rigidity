@@ -55,7 +55,7 @@ theorem grading_mul_doubledPencil (μ : W →ₗ[ℝ] W →ₗ[ℝ] W) (x : W) :
     grading * doubledPencil μ x = -(doubledPencil μ x * grading) :=
   grading_mul_dblOp _ _
 
-/-- On the first slot the doubled pencil acts by `μ`: `P x (y, 0) = (0, μ x y)`. -/
+/-- On the first summand the doubled pencil acts by `μ`: `P x (y, 0) = (0, μ x y)`. -/
 theorem doubledPencil_inlL (μ : W →ₗ[ℝ] W →ₗ[ℝ] W) (x y : W) :
     (doubledPencil μ x (inlL y)).fst = 0 ∧ (doubledPencil μ x (inlL y)).snd = μ x y := by
   simp [doubledPencil_apply]
@@ -70,7 +70,7 @@ theorem slice_bounds {μ : W →ₗ[ℝ] W →ₗ[ℝ] W} {ε : ℝ}
   have := abs_le.mp (h x y)
   constructor <;> nlinarith [this.1, this.2]
 
-/-- The doubled pencil has the relative defect `ε` of `μ`. -/
+/-- The doubled pencil, like `μ`, has relative error at most `ε`. -/
 theorem doubledPencil_bounds {μ : W →ₗ[ℝ] W →ₗ[ℝ] W} {ε : ℝ}
     (h : ∀ x y, |‖μ x y‖ ^ 2 - ‖x‖ ^ 2 * ‖y‖ ^ 2| ≤ ε * ‖x‖ ^ 2 * ‖y‖ ^ 2) (x : W)
     (u : WithLp 2 (W × W)) :
@@ -134,10 +134,10 @@ theorem finrank_dbl : finrank ℝ (WithLp 2 (W × W)) = 2 * finrank ℝ W := by
 theorem finrank_graded : finrank ℝ (WithLp 2 (W × ℝ)) = finrank ℝ W + 1 := by
   rw [(WithLp.linearEquiv 2 ℝ (W × ℝ)).finrank_eq, Module.finrank_prod, Module.finrank_self]
 
-/-- **Rounding the doubled pencil.** If `μ` has relative defect `ε` with `0 ≤ ε` and
+/-- **Rounding the doubled pencil.** If `μ` has relative error at most `ε` with `0 ≤ ε` and
 `(dim W) ε < 1`, there is an exact length-multiplying bilinear `ν` with the Frobenius bound
 (in any orthonormal basis `e` of `W`) and the operator bound of Lemma 4.1, with `q = dim W`.
-The doubling has `p = 2 dim W`; its squared Hilbert–Schmidt norms are twice those of the blocks,
+The doubling has `p = 2 dim W`; its squared Frobenius norms are twice those of the blocks,
 and its operator norms equal those of the blocks. -/
 theorem exists_exact_product_near (μ : W →ₗ[ℝ] W →ₗ[ℝ] W) {ε : ℝ} (hε : 0 ≤ ε)
     (hεd : (finrank ℝ W : ℝ) * ε < 1)
@@ -171,7 +171,7 @@ theorem exists_exact_product_near (μ : W →ₗ[ℝ] W →ₗ[ℝ] W) {ε : ℝ
     rw [norm_sq_eq_fst_snd, hQfst, norm_zero, ← hν] at h1
     have h2 : ‖ν x y‖ ^ 2 = (‖x‖ * ‖y‖) ^ 2 := by rw [mul_pow]; linarith
     exact (pow_left_inj₀ (norm_nonneg _) (by positivity) two_ne_zero).mp h2
-  -- The error of `ν` is the error of the rounded pencil on the first slot.
+  -- The error of `ν` is the error of the rounded pencil on the first summand.
   have hdiff : ∀ x y, ‖(doubledPencil μ x - Q x) (inlL y)‖ = ‖(μ - ν) x y‖ := by
     intro x y
     have h1 : ‖(doubledPencil μ x - Q x) (inlL y)‖ ^ 2 = ‖(μ - ν) x y‖ ^ 2 := by
@@ -182,7 +182,7 @@ theorem exists_exact_product_near (μ : W →ₗ[ℝ] W →ₗ[ℝ] W) {ε : ℝ
       ring
     exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp h1
   refine ⟨ν, hνnorm, ?_, ?_⟩
-  · -- Frobenius: the Hilbert–Schmidt norm of each doubled difference is twice the block's.
+  · -- The squared Frobenius norm of each doubled difference is twice the block's.
     have hhs : ∀ i, hsSq (e.prod e) (doubledPencil μ (e i) - Q (e i)) =
         2 * ∑ j, ‖(μ - ν) (e i) (e j)‖ ^ 2 := by
       intro i

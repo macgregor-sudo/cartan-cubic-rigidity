@@ -30,7 +30,7 @@ Step 4 bounds `‖D_T T‖` by `u + √(7/6)N + ‖E(0)‖ ≤ u + 2.081N`. The 
 * `continuous_residual`, `isClosed_orbit`.
 * `sub_mem_orthogonal_rotationSpace_of_isMinOn`: the difference to a nearest orbit point is
   normal to the orbit.
-* `lojasiewicz_of_coarse`: Lemma 6.8 given Lemma 6.6 and the allowed dimension.
+* `lojasiewicz_of_coarse`: Lemma 6.8 given Lemma 6.6 and a Cartan dimension.
 -/
 
 @[expose] public section

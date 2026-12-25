@@ -24,7 +24,7 @@ gap behind it) enters as the single hypothesis `GradientRule V`: on the sphere `
 * Length: the shape curve is a `DescentCurve` both in the time `s` and in the time `τ`, and the
   file `CubicRigidity.Flow.Basin.Length` gives the two-time estimate, the speed integral and the
   variation bound, including the case where `X` reaches zero and the shape stops. The printed
-  proof divides the first two equations of (6.6); the formal proof integrates the same
+  proof bounds `−(√X)'` below by Lemma 6.8 and integrates; the formal proof integrates the same
   inequality `‖κ̂'‖ ≤ (−(2/3)√X)'`.
 * Convergence: finite variation gives a limit `C` (`BoundedVariationOn.exists_tendsto_atTop`);
   `dist(κ̂, 𝒪) ≤ √X/2 → 0` and closedness of the orbit put `C` in `𝒪`. The reciprocal `1/ρ²`
@@ -297,7 +297,7 @@ theorem exists_tendsto_shape (hG : GradientRule V) (hκ₀ : κ₀ ≠ 0) (hu : 
     rwa [X_shape (hu.ne_zero hκ₀ hs)] at this
   exact le_antisymm hle infDist_nonneg
 
-/-- The squared strength converges: `ρ² → k²` (from the radial equation and `X → 0`). -/
+/-- The strength divided by `N` converges: `ρ² → k²` (from the radial equation and `X → 0`). -/
 theorem tendsto_strengthSq (hG : GradientRule V) (hκ₀ : κ₀ ≠ 0) (hu : Solves κ₀ u)
     (hX : X κ₀ ≤ 1 / 196) :
     Tendsto (fun s => strengthSq (u s)) atTop (𝓝 (kSq (Module.finrank ℝ V))) := by

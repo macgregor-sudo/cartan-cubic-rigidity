@@ -16,7 +16,7 @@ hypothesis `GradientRule V`.
 Let `C` be the limit of the shape (Theorem 6.10), `Z = κ̂ − C` and `H` the Hessian of the potential
 at `kC`. By Lemma 6.9 and the linearization of the sphere gradient
 (`exists_norm_sphereGradX_sub_le`), `Z' = −(ρ²/k²) H Z + g` with `‖g‖ ≤ K ‖Z‖²`, and the tail
-length bound of Theorem 6.10 gives `‖Z(s)‖ ≤ D e^{−as}`. The abstract trapping theorem
+length bound of Theorem 6.10 gives `‖Z(s)‖ ≤ D e^{−as}`. The general theorem
 `Rates.exists_eigenvalue_tendsto_log_norm` (with `B(s) = s − log ρ²(s)`, whose derivative is
 `ρ²/k² + 6Xρ²/N`) gives an eigenvalue `λ` of `H` with `log ‖Z(s)‖ + λB(s)` convergent and the
 Rayleigh quotient tending to `λ`. A Grönwall bound keeps `Z ≠ 0`, since `X(κ₀) > 0`. The
@@ -25,7 +25,7 @@ excluded because `Z → 0`. Finally `X = (2/(3k²))⟪HZ, Z⟫ + O(‖Z‖³)` g
 `X e^{2λs} → (2λ/(3k²)) c₁² > 0`, where `‖Z‖e^{λs} → c₁`.
 
 The printed proof passes to the time `θ = τ/k²`; the formal proof stays in the time `s` and
-absorbs the change of clock in `B`.
+absorbs the change of time variable in `B`.
 
 ## Main results
 
@@ -57,8 +57,8 @@ theorem norm_sub_le_of_eVariationOn {E : Type*} [NormedAddCommGroup E] {f : ℝ 
   exact le_of_tendsto ((tendsto_const_nhds (x := f s)).dist hlim)
     (eventually_atTop.mpr ⟨s, h⟩)
 
-/-- The eigenvalues of the Hessian at a floor point `kC` are `0`, `1` and `(3n+14)/(n+10)`
-(the spectral decomposition `hessianOperator_decomp` of the Cartan cubic planes package). -/
+/-- The eigenvalues of the Hessian at a minimum point `kC` are `0`, `1` and `(3n+14)/(n+10)`
+(the spectral decomposition `hessianOperator_decomp` of cartan-cubic-planes). -/
 theorem eq_of_hasEigenvalue_hessianOperator {C : SymmetricCubic V} (hC : C ∈ orbit V) {lam : ℝ}
     (h : Module.End.HasEigenvalue
       (hessianOperator (Real.sqrt (kSq (Module.finrank ℝ V)) • C)) lam) :
@@ -130,7 +130,7 @@ theorem Solves.rates {κ₀ : SymmetricCubic V} {u : ℝ → SymmetricCubic V} (
     intro s hs
     calc ‖Z s‖ ≤ ‖Y s‖ + ‖C‖ := norm_sub_le _ _
       _ = R := by rw [hnormN _ (hYN s hs), hnormN _ hCN]; simp only [R]; ring
-  -- bounds for the strength
+  -- bounds for `ρ²`, the strength divided by `N`
   set m := strengthLower κ₀
   have hm : 0 < m := strengthLower_pos hκ₀
   set ρmax := max (strengthSq κ₀) kS
@@ -211,7 +211,7 @@ theorem Solves.rates {κ₀ : SymmetricCubic V} {u : ℝ → SymmetricCubic V} (
       calc ‖g t‖ ≤ cg * ‖Z t‖ ^ 2 := h
         _ = cg * ‖Z t‖ * ‖Z t‖ := by ring
         _ ≤ cg * R * ‖Z t‖ := by gcongr; exact hZR t ht) hZ0 hs
-  -- the clock `B(s) = s − log ρ²(s)`
+  -- the time variable `B(s) = s − log ρ²(s)`
   set B : ℝ → ℝ := fun s => s - Real.log (strengthSq (u s))
   set β : ℝ → ℝ := fun s => 6 * X (u s) * strengthSq (u s) / N n
   have hB : ∀ s, 0 < s → HasDerivAt B (b s + β s) s := by
@@ -253,7 +253,7 @@ theorem Solves.rates {κ₀ : SymmetricCubic V} {u : ℝ → SymmetricCubic V} (
       _ ≤ cg * (D * Real.exp (-a * s)) * ‖Z s‖ := by gcongr; exact hZdecay s hs.le
       _ = cg * D * Real.exp (-a * s) * ‖Z s‖ := by ring
       _ ≤ K * Real.exp (-a * s) * ‖Z s‖ := by gcongr; exact le_max_left _ _
-  -- the abstract trapping theorem
+  -- the general theorem: the Rayleigh quotient tends to an eigenvalue
   obtain ⟨lam, hEig, hray, L, hL⟩ := Rates.exists_eigenvalue_tendsto_log_norm
     (hessianOperator_isSymmetric hC) (b₀ := m / kS) (b₁ := ρmax / kS) ha hKnn
     (by positivity) (fun t ht => (hderiv t ht.le).hasDerivAt (Ici_mem_nhds ht))

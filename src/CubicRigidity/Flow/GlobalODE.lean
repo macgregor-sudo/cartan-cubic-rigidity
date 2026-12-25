@@ -26,10 +26,10 @@ differentiable from both sides at every positive time.
 * `CubicRigidity.ODE.Solves.eqOn`: uniqueness for a locally Lipschitz field (in particular a
   `C¹` field), and `Solves.eqOn_of_eq` for agreement at a later common time (backward
   uniqueness).
-* `CubicRigidity.ODE.Solves.norm_le_of_trap`: under the radial trap `⟪F x, x⟫ ≤ 0` for
-  `R ≤ ‖x‖`, every solution satisfies `‖u s‖ ≤ max ‖x₀‖ R`.
+* `CubicRigidity.ODE.Solves.norm_le_of_trap`: if the field points inward outside a ball,
+  `⟪F x, x⟫ ≤ 0` for `R ≤ ‖x‖`, every solution satisfies `‖u s‖ ≤ max ‖x₀‖ R`.
 * `CubicRigidity.ODE.exists_solves_of_trap`: global forward existence for a `C¹` field on a
-  finite-dimensional space under the radial trap.
+  finite-dimensional space under the same condition.
 * `CubicRigidity.ODE.Solves.ne_zero`: a solution from a nonzero point of a field vanishing at
   zero never reaches zero.
 * `CubicRigidity.ODE.Solves.mem_submodule`: invariant subspaces of the field are invariant
@@ -167,7 +167,7 @@ theorem Solves.eqOn_of_eq {F : E → E} (hF : LocallyLipschitz F) {x₀ y₀ : E
   · exact hback ⟨hs, hst⟩
   · exact Solves.eqOn_Icc hF hu hv ht huv ⟨hts, le_rfl⟩
 
-/-! ### The radial trap and global existence -/
+/-! ### Fields pointing inward outside a ball, and global existence -/
 
 /-- **A priori bound.** If `⟪F x, x⟫ ≤ 0` whenever `R ≤ ‖x‖`, every forward solution from `x₀`
 satisfies `‖u s‖ ≤ max ‖x₀‖ R` for all `s ≥ 0`. No regularity of `F` is needed. -/
@@ -255,12 +255,12 @@ theorem exists_solves_of_lipschitzWith [CompleteSpace E] {g : E → E} {K : ℝ�
       (hy m t ⟨ht, htm.le⟩)
 
 /-- **Global forward existence.** Let `F` be a `C¹` field on a finite-dimensional real inner
-product space with the radial trap `⟪F x, x⟫ ≤ 0` whenever `R ≤ ‖x‖`. Then every point has a
+product space, pointing inward outside a ball: `⟪F x, x⟫ ≤ 0` whenever `R ≤ ‖x‖`. Then every point has a
 forward solution on `[0, ∞)`.
 
 Proof: multiply `F` by a smooth bump function equal to one on the ball of radius
 `max ‖x₀‖ R + 1`; the product is `C¹` with compact support, hence globally Lipschitz and
-bounded, and still satisfies the trap. Its global solution obeys the a priori bound
+bounded, and still satisfies this inequality. Its global solution obeys the a priori bound
 `Solves.norm_le_of_trap`, so it stays where the bump is one and solves the original equation. -/
 theorem exists_solves_of_trap [FiniteDimensional ℝ E] {F : E → E} (hF : ContDiff ℝ 1 F)
     {R : ℝ} (hR : 0 ≤ R) (htrap : ∀ x : E, R ≤ ‖x‖ → ⟪F x, x⟫ ≤ 0) (x₀ : E) :
@@ -366,7 +366,7 @@ theorem Solves.eqOn_comp_linearIsometry {F : E → E} {G : E' → E'} (hF : Loca
     (hu : Solves F (ι y₀) u) (hw : Solves G y₀ w) : EqOn u (fun s ↦ ι (w s)) (Ici 0) :=
   hu.eqOn hF (hw.map_linearIsometry ι hFG)
 
-/-- The radial trap passes from `F` to an intertwined field `G` along a linear isometry. -/
+/-- The condition `⟪F x, x⟫ ≤ 0` for `R ≤ ‖x‖` passes from `F` to an intertwined field `G` along a linear isometry. -/
 theorem trap_of_linearIsometry {F : E → E} {G : E' → E'} (ι : E' →ₗᵢ[ℝ] E)
     (hFG : ∀ y, F (ι y) = ι (G y)) {R : ℝ} (htrap : ∀ x : E, R ≤ ‖x‖ → ⟪F x, x⟫ ≤ 0) :
     ∀ y : E', R ≤ ‖y‖ → ⟪G y, y⟫ ≤ 0 := fun y hy ↦ by
@@ -375,7 +375,7 @@ theorem trap_of_linearIsometry {F : E → E} {G : E' → E'} (ι : E' →ₗᵢ[
 
 /-- **Transport with existence.** Let `ι : E' → E` be a linear isometry with
 `F (ι y) = ι (G y)`, `F` locally Lipschitz, `G` a `C¹` field on a finite-dimensional space with
-the radial trap `⟪G y, y⟫ ≤ 0` for `R ≤ ‖y‖`. Then there is a forward `G`-solution `w` from `y₀`,
+`⟪G y, y⟫ ≤ 0` for `R ≤ ‖y‖`. Then there is a forward `G`-solution `w` from `y₀`,
 and every forward `F`-solution from `ι y₀` is `ι ∘ w` on `[0, ∞)`. -/
 theorem exists_solves_eqOn_comp_linearIsometry [FiniteDimensional ℝ E'] {F : E → E}
     {G : E' → E'} (hF : LocallyLipschitz F) (hG : ContDiff ℝ 1 G) (ι : E' →ₗᵢ[ℝ] E)

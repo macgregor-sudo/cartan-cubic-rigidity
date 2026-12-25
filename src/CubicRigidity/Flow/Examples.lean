@@ -82,7 +82,7 @@ omit [FiniteDimensional ℝ V] in
 theorem L_cubeCubic (v x y : V) : (cubeCubic v).L x y = (⟪v, x⟫ * ⟪v, y⟫) • v := rfl
 
 omit [FiniteDimensional ℝ V] in
-/-- Contracting one slot against a basis expansion: `Σₖ T(x,y,bₖ)⟪v,bₖ⟫ = T(x,y,v)`. -/
+/-- Contracting one argument against a basis expansion: `Σₖ T(x,y,bₖ)⟪v,bₖ⟫ = T(x,y,v)`. -/
 theorem sum_apply_mul_inner {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V)
     (T : SymmetricCubic V) (x y v : V) :
     ∑ k, T.apply x y (b k) * ⟪v, b k⟫ = T.apply x y v := by

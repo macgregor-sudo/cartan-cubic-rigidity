@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: >-
   Cite this software as below. It formalizes the paper On Chebyshev's problem and the
-  rigidity of Cartan's cubics by Robert R. MacGregor.
+  rigidity of Cartan's cubics by Robert R. MacGregor, version 2,
+  https://hexagonmath.org/abs/2612.02956v2.
 title: On Chebyshev's problem and the rigidity of Cartan's cubics — Lean 4 formalization
 type: software
 authors:
@@ -10,5 +11,5 @@ authors:
     orcid: https://orcid.org/0009-0003-1734-8054
 license: Apache-2.0
 repository-code: https://github.com/macgregor-sudo/cartan-cubic-rigidity
-version: 1.0.0
-date-released: 2026-12-16
+version: 1.0.1
+date-released: 2026-12-25

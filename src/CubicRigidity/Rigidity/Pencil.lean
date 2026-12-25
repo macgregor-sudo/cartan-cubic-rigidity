@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 # The pencil at a maximizer (Lemma 5.4)
 
 At a unit maximizer `e` of the cubic form, with a frame `e⊥ = U ⊕ V` satisfying the splitting
-specification (Lemma 5.1, Lemma 5.2) and the block bounds (5.3), the compressed pencil
+specification (Lemma 5.1, Lemma 5.2) and the block bounds (5.3), the pencil `P` with
 `⟪P(v)u, w⟫ = 2T(u,w,v)/√3` (5.4) satisfies the two estimates (5.5):
 
 * `|‖P(v)u‖² − ‖v‖²‖u‖²| ≤ 5δ‖v‖²‖u‖²` (the printed `‖P(v)² − I‖ ≤ 5δ`, on vectors);
@@ -365,7 +365,7 @@ open PencilBound
 
 /-- **Lemma 5.4** (paper, Lemma 5.4 with (5.5)). Under the standing hypotheses, at a
 unit maximizer with a frame satisfying the splitting specification and the block bounds, the
-compressed pencil satisfies `q = dim V ≥ 2`, `|‖P(v)u‖² − ‖v‖²‖u‖²| ≤ 5δ‖v‖²‖u‖²`, and
+pencil `P` of (5.4) satisfies `q = dim V ≥ 2`, `|‖P(v)u‖² − ‖v‖²‖u‖²| ≤ 5δ‖v‖²‖u‖²`, and
 `Σᵢ ⟪P(vᵢ)u, u⟫² > 2/3` for every orthonormal basis `(vᵢ)` of `V` and unit `u ∈ U`.
 The case `q = 1` is excluded by the preconnectedness of the unit sphere of `U` and the trace
 bound `‖h(T)‖ < n/3` of Lemma 5.2. -/

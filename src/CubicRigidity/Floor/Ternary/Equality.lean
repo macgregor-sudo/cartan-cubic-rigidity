@@ -6,7 +6,7 @@ public import CubicRigidity.Contracts.Rigidity
 /-!
 # The equality case of the ternary bound
 
-At equality in the ternary bound the third slice `J = T(e,·)` of the frame of
+At equality in the ternary bound the third slice `J = T(e,·)` of the basis of
 `CubicRigidity.exists_frame_norm_sq_le` is an isometry up to the factor `M = diagSup T`. This file
 shows that an isometric slice at a unit vector `e`, together with Banach's bound
 `‖T(x,x)‖ ≤ M‖x‖²`, forces `T` to be ternary in dimension three. With `y = T(e,e)`, averaging the
@@ -110,7 +110,7 @@ theorem norm_sq_apply_eq_of_norm_basis_eq {ι : Type*} [Fintype ι] (c : Orthono
     have : β ^ 2 = 0 := by nlinarith [sq_nonneg β]
     have : β = 0 := pow_eq_zero_iff (two_ne_zero) |>.mp this
     linarith
-  -- Expand `v` in the basis in the first slot only.
+  -- Expand `v` in the basis in the first argument only.
   have hexp : ⟪B v, B v⟫ = ∑ j, ⟪c j, v⟫ * ⟪B (c j), B v⟫ := by
     conv_lhs => arg 2; rw [← c.sum_repr' v]
     rw [map_sum, sum_inner]

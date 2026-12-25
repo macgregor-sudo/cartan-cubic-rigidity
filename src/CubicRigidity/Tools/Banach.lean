@@ -6,11 +6,11 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
-# Banach's lemma for symmetric trilinear forms
+# Banach's theorem for symmetric trilinear forms
 
 For a symmetric trilinear form `T` on a finite-dimensional real inner product space, the
 supremum of `|T(x, y, z)|` over unit vectors equals the supremum of `|T(u, u, u)|` over unit
-vectors: the polarization constant is exactly one. This is Banach's lemma (S. Banach, *Über
+vectors: the polarization constant is exactly one. This is Banach's theorem (S. Banach, *Über
 homogene Polynome in (L²)*, Studia Math. 7 (1938), §3, Hilfssatz 2), stated in the paper as
 Theorem 5.3.
 
@@ -190,7 +190,7 @@ theorem exists_unit_isMax_norm_squareMap [Nontrivial V] (T : SymmetricCubic V) :
   exact ⟨x₀, mem_sphere_zero_iff_norm.1 hx₀s,
     fun x hx => isMaxOn_iff.1 hmax x (mem_sphere_zero_iff_norm.2 hx)⟩
 
-/-- Diagonal attainment (the core of Banach's lemma): if a unit vector `x₀` maximizes
+/-- Diagonal attainment (the core of Banach's theorem): if a unit vector `x₀` maximizes
 `‖T(x,x)‖` on the unit sphere, then the maximum value is attained by `T(z,z,z)` at some
 unit `z`. -/
 theorem exists_unit_apply_eq_of_isMaxOn (T : SymmetricCubic V) {x₀ : V} (hx₀ : ‖x₀‖ = 1)
@@ -289,9 +289,9 @@ theorem exists_unit_apply_eq_of_isMaxOn (T : SymmetricCubic V) {x₀ : V} (hx₀
       rw [← hs2]; nlinarith
     nlinarith
 
-/-! ### Banach's lemma -/
+/-! ### Banach's theorem -/
 
-/-- Square form of Banach's lemma (Theorem 5.3; Banach 1938, §3, Hilfssatz 2): if
+/-- Square form of Banach's theorem (Theorem 5.3; Banach 1938, §3, Hilfssatz 2): if
 `|T(u,u,u)| ≤ m‖u‖³` for every `u`, then `‖T(x,x)‖ ≤ m‖x‖²`. -/
 theorem norm_squareMap_le_of_abs_diag_le (T : SymmetricCubic V) {m : ℝ}
     (h : ∀ u, |T.apply u u u| ≤ m * ‖u‖ ^ 3) (x : V) :
@@ -307,20 +307,20 @@ theorem norm_squareMap_le_of_abs_diag_le (T : SymmetricCubic V) {m : ℝ}
     simpa using (le_abs_self _).trans this
   exact norm_squareMap_le_of_unit T (fun u hu => (hmax u hu).trans hMm) x
 
-/-- Banach's lemma (Theorem 5.3; Banach 1938, §3, Hilfssatz 2) in homogeneous form: if
+/-- Banach's theorem (Theorem 5.3; Banach 1938, §3, Hilfssatz 2) in homogeneous form: if
 `|T(u,u,u)| ≤ m‖u‖³` for every `u`, then `|T(x,y,z)| ≤ m‖x‖‖y‖‖z‖`. -/
 theorem abs_apply_le_of_abs_diag_le (T : SymmetricCubic V) {m : ℝ}
     (h : ∀ u, |T.apply u u u| ≤ m * ‖u‖ ^ 3) (x y z : V) :
     |T.apply x y z| ≤ m * ‖x‖ * ‖y‖ * ‖z‖ :=
   abs_apply_le_of_norm_squareMap_le T (norm_squareMap_le_of_abs_diag_le T h) x y z
 
-/-- Vector form of Banach's lemma: `‖T(x,y)‖ ≤ m‖x‖‖y‖` under the diagonal bound. -/
+/-- Vector form of Banach's theorem: `‖T(x,y)‖ ≤ m‖x‖‖y‖` under the diagonal bound. -/
 theorem norm_L_le_of_abs_diag_le (T : SymmetricCubic V) {m : ℝ}
     (h : ∀ u, |T.apply u u u| ≤ m * ‖u‖ ^ 3) (x y : V) :
     ‖T.L x y‖ ≤ m * ‖x‖ * ‖y‖ :=
   norm_L_le_of_norm_squareMap_le T (norm_squareMap_le_of_abs_diag_le T h) x y
 
-/-- Banach's lemma (Theorem 5.3) for a symmetric trilinear form given as an iterated linear
+/-- Banach's theorem (Theorem 5.3) for a symmetric trilinear form given as an iterated linear
 map: if `|f(u,u,u)| ≤ m‖u‖³` for all `u` then `|f(x,y,z)| ≤ m‖x‖‖y‖‖z‖`. -/
 theorem abs_trilinear_le_of_abs_diag_le (f : V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
     (comm : ∀ x y z, f x y z = f y x z) (assoc : ∀ x y z, f x y z = f x z y) {m : ℝ}
@@ -328,7 +328,7 @@ theorem abs_trilinear_le_of_abs_diag_le (f : V →ₗ[ℝ] V →ₗ[ℝ] V →�
     |f x y z| ≤ m * ‖x‖ * ‖y‖ * ‖z‖ := by
   simpa using abs_apply_le_of_abs_diag_le (ofPolarization f comm assoc) (by simpa using h) x y z
 
-/-! ### The diagonal supremum -/
+/-! ### The largest absolute value on equal unit arguments -/
 
 /-- The supremum of `|T(u,u,u)|` over the unit sphere (zero on the zero space). -/
 noncomputable def diagSup (T : SymmetricCubic V) : ℝ :=
@@ -342,7 +342,7 @@ theorem bddAbove_abs_apply_diag (T : SymmetricCubic V) :
   exact (isCompact_range (((continuous_apply_diag T).comp continuous_subtype_val).abs)).bddAbove
 
 omit [FiniteDimensional ℝ V] in
-/-- The diagonal supremum is nonnegative. -/
+/-- The supremum of `|T(u,u,u)|` over the unit sphere is nonnegative. -/
 theorem diagSup_nonneg (T : SymmetricCubic V) : 0 ≤ diagSup T :=
   Real.iSup_nonneg fun _ => abs_nonneg _
 
@@ -353,7 +353,7 @@ theorem abs_apply_diag_le_diagSup (T : SymmetricCubic V) (u : V) :
     le_ciSup (f := fun u : Metric.sphere (0 : V) 1 => |T.apply u u u|)
       (bddAbove_abs_apply_diag T) ⟨x, mem_sphere_zero_iff_norm.2 hx⟩) u
 
-/-- Banach's lemma (Theorem 5.3): `|T(x,y,z)| ≤ (⨆_{‖u‖=1} |T(u,u,u)|)‖x‖‖y‖‖z‖`. -/
+/-- Banach's theorem (Theorem 5.3): `|T(x,y,z)| ≤ (⨆_{‖u‖=1} |T(u,u,u)|)‖x‖‖y‖‖z‖`. -/
 theorem abs_apply_le_diagSup (T : SymmetricCubic V) (x y z : V) :
     |T.apply x y z| ≤ diagSup T * ‖x‖ * ‖y‖ * ‖z‖ :=
   abs_apply_le_of_abs_diag_le T (abs_apply_diag_le_diagSup T) x y z
@@ -368,7 +368,7 @@ theorem norm_squareMap_le_diagSup (T : SymmetricCubic V) (x : V) :
     ‖T.squareMap x‖ ≤ diagSup T * ‖x‖ ^ 2 :=
   norm_squareMap_le_of_abs_diag_le T (abs_apply_diag_le_diagSup T) x
 
-/-- Attainment in Banach's lemma (Theorem 5.3): on a nonzero space some unit `e` has
+/-- Attainment in Banach's theorem (Theorem 5.3): on a nonzero space some unit `e` has
 `T(e,e,e) = ⨆_{‖u‖=1} |T(u,u,u)|` (with the sign `+`). -/
 theorem exists_unit_apply_eq_diagSup [Nontrivial V] (T : SymmetricCubic V) :
     ∃ e : V, ‖e‖ = 1 ∧ T.apply e e e = diagSup T := by
@@ -409,7 +409,7 @@ theorem iSup_norm_squareMap_eq_diagSup (T : SymmetricCubic V) :
         ⟨diagSup T, by rintro _ ⟨u, rfl⟩; exact hb u⟩ ⟨e, mem_sphere_zero_iff_norm.2 he⟩
 
 /-- At any unit maximizer `e` of `x ↦ T(x,x,x)` on the unit sphere, `T(e,e) = T(e,e,e) • e`.
-This replaces a Lagrange-multiplier step: it follows from Banach's lemma and equality in
+This replaces a Lagrange-multiplier step: it follows from Banach's theorem and equality in
 Cauchy–Schwarz. -/
 theorem squareMap_eq_of_isMaxOn (T : SymmetricCubic V) {e : V} (he : ‖e‖ = 1)
     (hmax : ∀ x, ‖x‖ = 1 → T.apply x x x ≤ T.apply e e e) :

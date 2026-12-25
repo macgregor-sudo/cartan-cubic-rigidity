@@ -15,8 +15,8 @@ metric (`ThirteenPlanes.PencilFlow.HessianBridge.aFunction_hasFDerivAt`). Since
 * `hasFDerivAt_A4`: `∇A₄(κ) = gradA4 κ = ½κ − rescaledField κ`.
 * `inner_gradA4_self`: Euler's identity `⟪∇A₄(κ), κ⟫ = 4A₄(κ)` (paper, proof of Lemma 6.9).
 * `inner_rescaledField_self`: the radial identity `⟪rescaledField κ, κ⟫ = ½‖κ‖² − 4A₄(κ)`.
-* `inner_rescaledField_self_le`: the trap `⟪rescaledField κ, κ⟫ ≤ ½‖κ‖² − c‖κ‖⁴` with
-  `c = (n+10)/(2n(n+2))`, from `X ≥ 0`.
+* `inner_rescaledField_self_le`: the bound `⟪rescaledField κ, κ⟫ ≤ ½‖κ‖² − c‖κ‖⁴` with
+  `c = (n+10)/(2n(n+2))`, from `X ≥ 0`; hence the one-loop field points inward outside a ball.
 * `sphereGradX`: the intrinsic gradient `∇_S X` on the sphere `‖T‖² = N`, the tangent
   projection of `(4/3)∇A₄(T)`; `inner_sphereGradX_self` (it is tangent) and
   `hasDerivAt_X_line` (it is the derivative of `X` along tangent lines on the sphere).
@@ -79,8 +79,9 @@ theorem inner_rescaledField_self (κ : SymmetricCubic V) :
   rw [gradA4, inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq] at h
   linarith
 
-/-- **The radial trap**: `⟪rescaledField κ, κ⟫ ≤ ½‖κ‖² − ((n+10)/(2n(n+2)))‖κ‖⁴` for every
-cubic `κ`, from `A₄(κ) ≥ ((n+10)/(8n(n+2)))‖κ‖⁴`, itself a form of `X ≥ 0`. -/
+/-- **Radial bound**: `⟪rescaledField κ, κ⟫ ≤ ½‖κ‖² − ((n+10)/(2n(n+2)))‖κ‖⁴` for every
+cubic `κ`, from `A₄(κ) ≥ ((n+10)/(8n(n+2)))‖κ‖⁴`, itself a form of `X ≥ 0`.
+Hence the one-loop field points inward outside a ball. -/
 theorem inner_rescaledField_self_le (κ : SymmetricCubic V) :
     ⟪rescaledField κ, κ⟫ ≤ 1 / 2 * ‖κ‖ ^ 2 -
       ((Module.finrank ℝ V : ℝ) + 10) / (2 * (Module.finrank ℝ V : ℝ) *

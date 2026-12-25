@@ -15,7 +15,7 @@ For a symmetric cubic `T` on a real inner product space of dimension three, with
 `M = sup_{‖u‖=1} |T(u,u,u)|` (Banach's constant `diagSup T`, so `‖T(x,y)‖ ≤ M‖x‖‖y‖`), the
 determinant of the slice `B_x = T(x,·)` is an odd continuous function of `x`. It vanishes at a
 unit vector `e₁` and again at a unit vector `e₂ ⊥ e₁`. Completing to an orthonormal basis
-`(e₁,e₂,e₃)`, the two singular slices have squared Hilbert–Schmidt norm at most `2M²` each, so
+`(e₁,e₂,e₃)`, the two singular slices have squared Frobenius norm (subscript `HS`) at most `2M²` each, so
 `‖T‖² ≤ 4M² + ‖B_{e₃}‖²_HS ≤ 7M²`. Proposition 3.7 cites Agrachev, Kozhasov and Uschmajew,
 Theorem 1.2, for the bound and gives the rank argument in the equality case.
 
@@ -23,7 +23,7 @@ Theorem 1.2, for the bound and gives the rank argument in the equality case.
 
 * `CubicRigidity.exists_unit_mem_eq_zero_of_odd`: an odd continuous function vanishes on the unit
   sphere of every subspace of dimension at least two.
-* `CubicRigidity.sum_norm_sq_le_of_apply_eq_zero`: the Hilbert–Schmidt bound for a bounded
+* `CubicRigidity.sum_norm_sq_le_of_apply_eq_zero`: the Frobenius norm bound for a bounded
   operator with a unit kernel vector.
 * `CubicRigidity.exists_frame_norm_sq_le`: an orthonormal basis `c` with
   `‖T‖² ≤ 4M² + Σⱼ ‖T(c₂, cⱼ)‖²`.
@@ -112,7 +112,7 @@ theorem exists_unit_L_eq_zero (T : SymmetricCubic E) {x : E} (hx : LinearMap.det
   · rw [map_smul, LinearMap.mem_ker.mp hk, smul_zero]
 
 omit [FiniteDimensional ℝ E] in
-/-- **Hilbert–Schmidt bound for a bounded operator with a unit kernel vector.** If
+/-- **Frobenius norm bound for a bounded operator with a unit kernel vector.** If
 `‖B v‖ ≤ D‖v‖` for all `v` and `B k = 0` for a unit `k`, then for every orthonormal basis `b`,
 `Σⱼ ‖B bⱼ‖² ≤ D²(card − 1)`. -/
 theorem sum_norm_sq_le_of_apply_eq_zero {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
@@ -136,7 +136,7 @@ theorem sum_norm_sq_le_of_apply_eq_zero {ι : Type*} [Fintype ι] (b : Orthonorm
       simp
 
 omit [FiniteDimensional ℝ E] in
-/-- The trivial Hilbert–Schmidt bound `Σⱼ ‖B bⱼ‖² ≤ D² card` for `‖B v‖ ≤ D‖v‖`. -/
+/-- The trivial Frobenius norm bound `Σⱼ ‖B bⱼ‖² ≤ D² card` for `‖B v‖ ≤ D‖v‖`. -/
 theorem sum_norm_sq_le_of_norm_le {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (B : E →ₗ[ℝ] E) {D : ℝ} (hB : ∀ v, ‖B v‖ ≤ D * ‖v‖) :
     ∑ j, ‖B (b j)‖ ^ 2 ≤ D ^ 2 * (Fintype.card ι : ℝ) := by

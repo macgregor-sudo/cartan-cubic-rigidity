@@ -11,7 +11,7 @@ In rescaled couplings `κ` the one-loop potential is (paper, equation (2.3))
 `A(κ) = −¼‖κ‖²_F + A₄(κ)`, `A₄(κ) = (3/8) tr M_κ² + ½ 𝒫(κ)`,
 with `M_κ` the double contraction and `𝒫` the tetrahedron contraction; this is
 `ThirteenPlanes.aFunction`. Its floor over all cubics is
-`A* = −n(n+2)/(8(n+10))` (`ThirteenPlanes.floorValue`), reached at scale `k² = 2/(n+10)`.
+`A* = −n(n+2)/(8(n+10))` (`ThirteenPlanes.floorValue`), reached at scale `k`, `k² = 2/(n+10)`.
 
 * `A4 κ = (3/8) tr M_κ² + ½ 𝒫(κ)`, with `aFunction κ = −¼‖κ‖² + A4 κ` (`aFunction_eq`);
 * `kSq n = k² = 2/(n+10)` and `floorA n = −N/(4(n+10))`, equal to `floorValue n`;
@@ -20,6 +20,7 @@ with `M_κ` the double contraction and `𝒫` the tetrahedron contraction; this 
 * `Solves κ₀ u`: `u` solves the flow `u' = rescaledField u` on `[0, ∞)` from `κ₀`, where
   `rescaledField κ = ½κ − ½(κ M_κ + two placements) − 2·triangle` is the field of
   cartan-cubic-planes (the negative gradient of `A` for the Frobenius metric).
+  In these files the field is this right-hand side of the flow equation.
 
 Main results: `A₄(cκ) = c⁴ A₄(κ)`; `‖shape κ‖² = N` for `κ ≠ 0`; `shape` and `X` are invariant
 under positive scaling; `shape κ = κ` and the explicit value of `X κ` on the sphere `‖κ‖² = N`.
@@ -42,11 +43,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 units (paper, equation (2.3)). -/
 def A4 (κ : SymmetricCubic V) : ℝ := 3 / 8 * κ.doubleTraceSq + 1 / 2 * κ.tetrahedron
 
-/-- The equilibrium scale `k² = 2/(n+10)` of the Cartan cubic (paper, equation (2.3)). -/
+/-- The square `k² = 2/(n+10)` of the equilibrium scale of the Cartan cubic (paper, equation (2.3)). -/
 def kSq (n : ℕ) : ℝ := 2 / ((n : ℝ) + 10)
 
-/-- The floor `A* = −N/(4(n+10)) = −n(n+2)/(8(n+10))` of the one-loop potential (paper,
-equation (2.3)). -/
+/-- The lower bound `A* = −N/(4(n+10)) = −n(n+2)/(8(n+10))` of the one-loop potential, called its
+floor in these files (paper, equation (2.3)). -/
 def floorA (n : ℕ) : ℝ := -N n / (4 * ((n : ℝ) + 10))
 
 /-- The shape `√N · κ/‖κ‖` of a coupling, on the sphere of squared radius `N` (paper,

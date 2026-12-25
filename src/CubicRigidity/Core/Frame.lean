@@ -8,7 +8,7 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 Data for the rigidity section (paper, §5, Lemma 5.1, (5.3), (5.4)). For a cubic `T`
 on a finite-dimensional real inner product space `E` and a vector `e` (a unit maximizer of the
-cubic form in the applications), `A = T(e, ·)` is the slice at `e`. A `Frame T e` packages an
+cubic form in the applications), `A = T(e, ·)` is the slice at `e`. A `Frame T e` is a splitting, not a basis: an
 orthogonal decomposition `e⊥ = U ⊕ V` into subspaces invariant under `A` (in the applications,
 `U` is the spectral space of `A|e⊥` near `1/2` and `V` the one near `−1`).
 
@@ -16,7 +16,7 @@ orthogonal decomposition `e⊥ = U ⊕ V` into subspaces invariant under `A` (in
 * `F.projU`, `F.projV`: the orthogonal projections of `E` onto `U`, `V`;
 * `BlockBound T S₁ S₂ S₃ c`: the block `T_{S₁S₂S₃}` has `‖T_{S₁S₂S₃}‖_× ≤ c`, in the homogeneous
   form `|T(x,y,z)| ≤ c ‖x‖‖y‖‖z‖` for `x ∈ S₁, y ∈ S₂, z ∈ S₃` (paper, equation (5.3));
-* `F.pencil : V →ₗ End U`, the compressed pencil with `⟪P(v)u, w⟫ = 2T(u,w,v)/√3` (paper,
+* `F.pencil : V →ₗ End U`, the pencil `P` with `⟪P(v)u, w⟫ = 2T(u,w,v)/√3` (paper,
   equation (5.4)), each `P(v)` symmetric.
 
 Main results: orthogonality of `e`, `U`, `V`; the decomposition
@@ -160,9 +160,9 @@ theorem finrank_add_finrank_add_one (he : e ≠ 0) :
   rw [finrank_span_singleton he] at hperp
   omega
 
-/-! ### The compressed pencil -/
+/-! ### The pencil of (5.4) -/
 
-/-- The compressed pencil `P : V → End U` of the mixed block `T_{UUV}` (paper, equation (5.4)):
+/-- The pencil `P : V → End U` of the mixed block `T_{UUV}` (paper, equation (5.4)):
 `P(v)u = (2/√3) · proj_U T(v, u)`, so that `⟪P(v)u, w⟫ = 2T(u,w,v)/√3` for `u, w ∈ U`. -/
 def pencil : F.V →ₗ[ℝ] Module.End ℝ F.U :=
   (2 / Real.sqrt 3 : ℝ) •

@@ -11,7 +11,7 @@ public import Mathlib.Tactic.Ring
 # Counting placements in sums of squares of symmetric arrays
 
 For a fully symmetric array on an index set split into blocks, the sum of the squares of all its
-entries counts each block pattern once for every placement of the blocks among the slots. This
+entries counts each block pattern once for every placement of the blocks among the indices. This
 file records the three lower bounds used in the proof of Lemma 6.6 (§6.3): with the index set `{e} ⊔ W` (a distinguished index and the rest),
 
 * `sum_sq_ge_of_symm_unit`: `G_eeee² + 6 Σ G_eeWW² + 4 Σ G_eWWW² + Σ G_WWWW² ≤ Σ G²`;

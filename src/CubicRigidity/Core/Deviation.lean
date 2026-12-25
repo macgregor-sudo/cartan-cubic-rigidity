@@ -108,11 +108,11 @@ end SphereSup
 (paper, Definition 2.1). -/
 def reference (T : SymmetricCubic V) : ℝ := ‖T‖ ^ 2 / N (Module.finrank ℝ V)
 
-/-- The peak squared response `sup_{‖x‖=1} ‖T(x,x)‖²` (paper, Definition 2.1). -/
+/-- The peak `sup_{‖x‖=1} ‖T(x,x)‖²` (paper, Definition 2.1). -/
 def peak (T : SymmetricCubic V) : ℝ := ⨆ x : sphere (0 : V) 1, ‖T.squareMap x‖ ^ 2
 
-/-- The uniform relative deviation `δ(T) = sup_{‖x‖=1} |‖T(x,x)‖²/r_T − 1|` of the squared
-response from the averaging bound (paper, Definition 2.1). Meaningful for `T ≠ 0`. -/
+/-- The uniform relative deviation `δ(T) = sup_{‖x‖=1} |‖T(x,x)‖²/r_T − 1|` of
+`‖T(x,x)‖²` from the averaging bound (paper, Definition 2.1). Meaningful for `T ≠ 0`. -/
 def deviation (T : SymmetricCubic V) : ℝ :=
   ⨆ x : sphere (0 : V) 1, |‖T.squareMap x‖ ^ 2 / reference T - 1|
 
@@ -194,7 +194,7 @@ theorem continuous_squareMap (T : SymmetricCubic V) : Continuous T.squareMap := 
   rw [hB]
   exact B.continuous.clm_apply continuous_id
 
-/-- The squared response `x ↦ ‖T(x,x)‖²` is continuous. -/
+/-- The function `x ↦ ‖T(x,x)‖²` is continuous. -/
 theorem continuous_norm_squareMap_sq (T : SymmetricCubic V) :
     Continuous fun x => ‖T.squareMap x‖ ^ 2 :=
   (continuous_squareMap T).norm.pow 2

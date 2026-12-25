@@ -38,9 +38,10 @@ with `A` skew, i.e. the tangent space of the orbit (paper: "normal to the orbit"
 
 ## References
 
-* Earlier AI-generated work of the author: the companion to *On the planes of Cartan's cubics*,
-  Proposition A.5(a), computes the ambient Hessian at the floor. Its formula is `hessianOperator_formula`
-  in cartan-cubic-planes.
+* Earlier AI-generated work of the author: the companion to
+  *On the planes of Cartan's cubics and the missing seven*,
+  Proposition A.5(a), computes the ambient Hessian at the floor. Its formula is
+  `hessianOperator_formula` in cartan-cubic-planes.
 -/
 
 @[expose] public section
@@ -100,7 +101,7 @@ theorem three_le_finrank_of_mem_orbit {C : SymmetricCubic V} (hC : C ∈ orbit V
     3 ≤ Module.finrank ℝ V := by
   rcases allowed_of_mem_orbit hC with h | h | h | h <;> omega
 
-/-- The floor point: `A(kC) = A*` for `C` on the Cartan orbit (paper, Lemma 6.3). -/
+/-- The minimum point `kC`: `A(kC) = A*` for `C` on the Cartan orbit (paper, Lemma 6.3). -/
 theorem aFunction_floor_of_mem_orbit {C : SymmetricCubic V} (hC : C ∈ orbit V) :
     aFunction (Real.sqrt (kSq (Module.finrank ℝ V)) • C) =
       floorValue (Module.finrank ℝ V) := by
@@ -135,7 +136,7 @@ theorem hasDerivAt_deriv_aFunction_along_line (B Y : SymmetricCubic V) :
 
 /-- Lemma 6.7, operator form. For `C` on the Cartan orbit and `Y` normal to the orbit at `C`
 (orthogonal to every infinitesimal rotation `C.insert A`, `A` skew), the Hessian of the potential
-at the floor point `B = kC` acts as `H_B Y = Y + 3k² τ*(h(Y))`, where `τ*` is the adjoint of the
+at the minimum point `B = kC` acts as `H_B Y = Y + 3k² τ*(h(Y))`, where `τ*` is the adjoint of the
 trace. -/
 theorem hessianOperator_apply_of_normal {C Y : SymmetricCubic V} (hC : C ∈ orbit V)
     (hY : Y ∈ (rotationSpace C)ᗮ) :
@@ -223,7 +224,7 @@ theorem aFunction_line_eq {C : SymmetricCubic V} (hC : C ∈ orbit V) (Y : Symme
   rw [hexp] at hA
   linear_combination hA
 
-/-- The Hessian at the floor point `kC` and the linearized residual at `C`: for every direction
+/-- The Hessian at the minimum point `kC` and the linearized residual at `C`: for every direction
 `Y`, `D²A_{kC}[Y,Y] = (3k²/2) ‖D_C Y‖²`. This is the sum of squares (Lemma 6.3) differentiated
 twice at `C`, where `E(C) = 0` (paper, proof of Lemma 6.8). -/
 theorem inner_hessianOperator_eq_norm_residualDeriv_sq {C : SymmetricCubic V}

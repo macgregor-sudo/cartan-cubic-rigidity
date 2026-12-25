@@ -30,7 +30,7 @@ form by the spectral theorem. The trace bound is Lemma 3.1 (`Floor.Mean`). If `U
 
 ## References
 
-* V. G. Tkachev (2010), on the cubic eiconal equation, Proposition 2.1 and §3 (11)–(18): the
+* V. G. Tkachev (2010), on the cubic eikonal equation, Proposition 2.1 and §3, (3.1)–(3.8): the
   exact splitting at an idempotent, perturbed here (as cited in the paper, §5.1).
 * S. Banach, *Über homogene Polynome in (L²)*, Studia Math. 7 (1938), §3, Hilfssatz 2.
 -/

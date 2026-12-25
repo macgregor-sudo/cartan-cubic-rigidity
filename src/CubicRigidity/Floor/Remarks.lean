@@ -9,7 +9,7 @@ public import ThirteenPlanes.SphereMoments.Energy
 
 Paper, Remark 3.4.
 
-* By Banach's symmetric norm theorem the peak of `‖T(x,x)‖²` on the unit sphere equals the peak
+* By Banach's theorem the peak of `‖T(x,x)‖²` on the unit sphere equals the peak
   of `f_T(x)² = T(x,x,x)²`: `max 8V_T = max f_T²`.
 * For a harmonic cubic (zero trace vector), `𝔼 f_T² = 6‖T‖²/(n(n+2)(n+4))` over the unit sphere.
 
@@ -119,7 +119,7 @@ theorem sum_mul_wickSum_six_of_traceFree (T : SymmetricCubic V) (hT : T.TraceFre
   set c := T.coefficient e with hc
   have s12 : ∀ a b d, c a b d = c b a d := fun a b d => T.coefficient_swap₁₂ e a b d
   have s23 : ∀ a b d, c a b d = c a d b := fun a b d => T.coefficient_swap₂₃ e a b d
-  -- The traces of `T` vanish in each pair of slots.
+  -- The traces of `T` vanish in each pair of indices.
   have tr : ∀ m, ∑ t, c t t m = 0 := fun m => by
     rw [hc, ← T.trace_L_basis e m]; exact hT (e m)
   have tr13 : ∀ m, ∑ t, c t m t = 0 := fun m => by

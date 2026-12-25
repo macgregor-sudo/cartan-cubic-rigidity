@@ -11,7 +11,7 @@ Its expansion at a cubic `C` reads
 `E(C + Y) = E(C) + D_C Y + Q(Y)`,
 
 with `D_C` linear in `Y` and `Q(Y) = (F(Y), M(Y)/√6, 0)` quadratic. This file proves the expansion,
-the bound `‖Q(Y)‖ ≤ √(7/6) ‖Y‖²` (both `F(Y)` and `M(Y)` have coefficient norm at most `‖Y‖²`;
+the bound `‖Q(Y)‖ ≤ √(7/6) ‖Y‖²` (both `F(Y)` and `M(Y)` have Frobenius norm at most `‖Y‖²`;
 paper, proof of Lemma 6.8), and the pairing identity `⟪∇_S X(T), w⟫ = 2⟪E(T), D_T w⟫` for
 every tangent direction `w ⊥ T` (paper, proof of Lemma 6.8).
 

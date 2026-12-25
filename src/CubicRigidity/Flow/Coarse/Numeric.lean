@@ -17,7 +17,7 @@ the norms of the blocks `UUU, UVV, VVV`, the hypotheses are
 * the tangent factor bound `2.82 D ≤ ρ + |1 − a|(3.61 + D)`;
 * the defect bound `(3/2) d ≤ 3γ + 3.84 D + LJ + 3.81 K + 2J²`.
 
-The conclusion is `d ≤ 1/5` and that the cost of (5.10), with the rounding bound
+The conclusion is `d ≤ 1/5` and that the right side of (5.10), with the bound
 `d²/(2(1 − 2d))` of Lemma 6.5 for the pencil term, is at most `16u²`.
 -/
 

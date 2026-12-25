@@ -23,7 +23,8 @@ public import CubicRigidity.Floor.Classification
 ## References
 
 * Cartan (1939) and Tkachev (2010, Theorem 1.1): the classification behind Proposition 3.3.
-* Adams (1962), Theorem 1.1, cited by the paper for the dimension list; replaced here by the
+* Bott and Milnor (1958), Corollary 1, and Adams (1962), Theorem 1.1, cited by the paper for the
+  dimension list, either of which suffices; replaced here by the
   elementary dimension step used in `CubicRigidity.Rigidity.Product`.
 -/
 
@@ -46,8 +47,8 @@ theorem floorRule : FloorRule := by
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The cube of a linear form, `T(x,y,z) = ⟪e,x⟫⟪e,y⟫⟪e,z⟫`, as a symmetric cubic (its vector
-product is `(x, y) ↦ ⟪e,x⟫⟪e,y⟫ e`). -/
+/-- The cube of a linear form, `T(x,y,z) = ⟪e,x⟫⟪e,y⟫⟪e,z⟫`, as a symmetric cubic (its bilinear
+map is `(x, y) ↦ ⟪e,x⟫⟪e,y⟫ e`). -/
 def linearCube (e : E) : SymmetricCubic E :=
   ofProduct
     (LinearMap.mk₂ ℝ (fun x y => (⟪e, x⟫ * ⟪e, y⟫) • e)

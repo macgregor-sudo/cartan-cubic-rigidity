@@ -5,7 +5,7 @@ public import CubicRigidity.Flow.Shape.Equations
 public import CubicRigidity.Flow.Shape.Time
 
 /-!
-# Separating shape from strength (paper, Lemma 6.9)
+# Separating shape from size (paper, Lemma 6.9)
 
 Let `κ` be a nonzero solution of the one-loop flow `κ̇ = −∇A(κ)`. Write `κ = ρ κ̂` with `ρ > 0`
 and `‖κ̂‖² = N`, put `dτ/ds = ρ²`, `τ(0) = 0`. Then (6.6)
@@ -42,7 +42,7 @@ open ThirteenPlanes ThirteenPlanes.SymmetricCubic ThirteenPlanes.PencilFlow.Stat
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
 /-- What a convergence argument uses about the trajectory `u` from `κ₀`, stated for the shape
-curve `Y s = shape (u s)` and the squared strength `ρ²(s) = strengthSq (u s)` in the original
+curve `Y s = shape (u s)` and `ρ²(s) = strengthSq (u s)`, the strength divided by `N`, in the infrared
 time `s ≥ 0` (paper, Lemma 6.9 in the time `s`). -/
 structure ShapeTrajectory (κ₀ : SymmetricCubic V) (u : ℝ → SymmetricCubic V) : Prop where
   /-- `u = ρ • Y` with `ρ = √(ρ²)`. -/

@@ -38,7 +38,7 @@ open Challenge.CartanRigidity ThirteenPlanes ThirteenPlanes.SymmetricCubic
 
 variable {n : ℕ}
 
-/-- The two normalizations `N n = n(n+2)/2` agree, the proof side being evaluated at the
+/-- The two normalizations `N n = n(n+2)/2` agree, that of the library being evaluated at the
 dimension of `ℝⁿ`. -/
 theorem N_eq_N_finrank (n : ℕ) :
     Challenge.CartanRigidity.N n = CubicRigidity.N (Module.finrank ℝ (E n)) := by
@@ -66,7 +66,7 @@ theorem deviation_eq {T : Tensor n} (hT : Sym T) :
 theorem eq_zero_iff {T : Tensor n} (hT : Sym T) : T = 0 ↔ toCubic n ⟨T, hT⟩ = 0 := by
   rw [← norm_eq_zero (a := toCubic n ⟨T, hT⟩), norm_toCubic, norm_eq_zero]
 
-/-- A symmetric array is ternary (dimension three, and its diagonal cubic a nonzero multiple of
+/-- A symmetric array is ternary (dimension three, and its cubic form `T(x,x,x)` a nonzero multiple of
 `4⟪e,x⟫³ − 3⟪e,x⟫‖x‖²` for a unit `e`) exactly when `n = 3` and its cubic is ternary. -/
 theorem ternary_iff {T : Tensor n} (hT : Sym T) :
     Challenge.CartanRigidity.ternary T ↔ n = 3 ∧ IsTernary (toCubic n ⟨T, hT⟩) := by

@@ -2,14 +2,13 @@ version: v0.4
 project:
   name: "On Chebyshev's problem and the rigidity of Cartan's cubics"
   description: |-
-    How small can the peak of ‖T(x,x)‖² on the unit sphere be at fixed Frobenius norm? For a nonzero real symmetric cubic tensor T in dimension n ≥ 3, Theorem A gives the lower bound r = ‖T‖²/N, where N = n(n+2)/2. Equality holds exactly for Cartan’s cubics in dimensions 5, 8, 14 and 26, up to scale and orthogonal change of variables. Let C consist of zero and all equality cases. In other dimensions C = {0}. The deviation δ = max_{‖x‖=1} |‖T(x,x)‖²/r − 1| satisfies δ ≥ c dist(T,C)/‖T‖ with c = 1/100. Outside the four dimensions, δ has a minimum in each dimension. In dimension three it is 1/14, attained only by the ternary Chebyshev cubic up to scale and rotation. In every excluded dimension n ≥ 4 it exceeds 1/14.
+    For a nonzero real symmetric trilinear form T in dimension n ≥ 3, Theorem A bounds the peak of ‖T(x,x)‖² on the unit sphere below by r = ‖T‖²/N, where ‖T‖ is the Frobenius norm and N = n(n+2)/2. Equality holds exactly for Cartan’s cubics (n = 5, 8, 14, 26), up to scale and orthogonal change of variables. Let C consist of zero and all equality cases. The deviation δ = max_{‖x‖=1} |‖T(x,x)‖²/r−1| satisfies δ ≥ dist(T,C)/(100‖T‖). In every other dimension C = {0} and δ has a minimum. It is 1/14 in dimension three, attained only by the Chebyshev form s³−3s‖y‖² up to scale and rotation, and exceeds 1/14 in the others.
 
-    Theorem B assumes the rescaled one-loop Wess–Zumino equation. Its gradient potential A is bounded below by −N/(4(n+10)) on real symmetric couplings in n ≥ 3 dimensions, with equality exactly at Cartan cubics of squared norm 2N/(n+10). From nonzero symmetric initial data the forward solution exists uniquely and stays symmetric and nonzero. Write A₄ for the quartic part of A and T̂ = √N T/‖T‖. The quartic excess X = (4/3)(A₄(T̂) − N(n+10)/16) never increases. Initial X ≤ 1/196 forces one of the four dimensions and convergence to a single minimizer.
+    Theorem B concerns the rescaled one-loop Wess–Zumino equation, the gradient flow of a potential A on real symmetric couplings, n ≥ 3. A ≥ A* = −N/(4(n+10)), with equality exactly at Cartan cubics of squared norm 2N/(n+10). Outside the four dimensions A−A* > 1/(66(n+10)²). Nonzero symmetric data give a unique forward solution, always symmetric and nonzero. With A₄ the quartic part of A and T̂ = √N T/‖T‖, the excess X = (4/3)(A₄(T̂)−N(n+10)/16) is nonnegative and never increases. Initial X ≤ 1/196 forces one of the four dimensions and convergence to a single minimizer. For this X, the initial T̂ is within √X/2 of the normalized Cartan cubics and its path has length at most 2√X/3.
 
-    For a bilinear map μ from ℝᵈ × ℝᵈ to ℝᵈ, d ≥ 1, suppose |‖μ(x,y)‖² − ‖x‖²‖y‖²| ≤ ε‖x‖²‖y‖² for all x,y. Lean proves d ∈ {1,2,4,8} for ε ≤ 31/169 or ε < 1/d. The paper proves this dimension restriction for all ε < 1. For ε < 1/d or ε ≤ 1/16, one length-multiplying product satisfies both the Frobenius and operator bounds of Theorem 4.2.
+    For bilinear μ on ℝᵈ, d ≥ 1, suppose |‖μ(x,y)‖² − ‖x‖²‖y‖²| ≤ ε‖x‖²‖y‖² for all x,y. Lean proves d ∈ {1,2,4,8} for ε ≤ 31/169 or ε < 1/d, the paper for ε < 1. For ε < 1/d or ε ≤ 1/16, one length-multiplying ν satisfies both distance bounds of Theorem 4.2. For ε ≤ 1/16, ‖μ−ν‖_F ≤ 4εd and ‖(μ−ν)(x,y)‖ ≤ 16ε at unit x, y.
   authors:
-    - name: "Robert R. MacGregor"
-      orcid: "0009-0003-1734-8054"
+    - "Robert R. MacGregor"  # https://orcid.org/0009-0003-1734-8054
   responsible_maintainers:
     - Robert R. MacGregor
   license: Apache-2.0
@@ -21,8 +20,9 @@ sources:
     title: "On Chebyshev's problem and the rigidity of Cartan's cubics"
     authors: ["Robert R. MacGregor"]
     relationship: formalizes
+    id: "https://hexagonmath.org/abs/2612.02956v2"
     location: "Theorems A and B and part of Theorem 4.2 (tolerant Hurwitz theorem)"
-    note: "docs/PAPER-COVERAGE.tsv records the scope of the Lean results for each numbered statement."
+    note: "Version 2, 24 December 2026. docs/PAPER-COVERAGE.tsv records the scope of the Lean results for each numbered statement."
   - type: paper
     title: "Sur des familles remarquables d'hypersurfaces isoparamétriques dans les espaces sphériques"
     authors: ["É. Cartan"]
@@ -64,7 +64,7 @@ sources:
     relationship: background
     id: "https://doi.org/10.4064/sm-7-1-36-44"
     location: "Studia Math. 7 (1938), 36–44, §3, Hilfssatz 2, pp. 40–41"
-    note: "The norm of a symmetric multilinear form equals its diagonal supremum; proved in the library."
+    note: "The norm of a symmetric multilinear form equals its largest absolute value on equal unit arguments; proved in the library."
   - type: paper
     title: "Convexity properties of the cone of nonnegative polynomials"
     authors: ["G. Blekherman"]
@@ -73,7 +73,7 @@ sources:
     location: "Discrete Comput. Geom. 32 (2004), 345–371, Theorem 6.3"
     note: "Maximum of a nonnegative form against its sphere average; the degree-four case is proved in the library."
   - type: paper
-    title: "Ueber die Composition der quadratischen Formen von beliebig vielen Variabeln"
+    title: "Über die Composition der quadratischen Formen von beliebig vielen Variabeln"
     authors: ["A. Hurwitz"]
     relationship: background
     location: "Nachr. Königl. Ges. Wiss. Göttingen, Math.-Phys. Kl. (1898), 309–316"
@@ -105,40 +105,91 @@ sources:
     id: "https://doi.org/10.1007/JHEP12(2021)033"
     location: "J. High Energy Phys. 2021(12) 033, (2.1)–(2.3)"
     note: "Equation (2.1) gives the one-loop beta function. Lean takes the rescaled component equation in Section 2.4 of the paper as the definition of the flow."
+  - type: paper
+    title: "Lineare Scharen orthogonaler Matrizen"
+    authors: ["J. Radon"]
+    relationship: background
+    id: "https://doi.org/10.1007/BF02940576"
+    location: "Abh. Math. Sem. Univ. Hamburg 1 (1922), 1–14"
+    note: "Exact linear families of orthogonal matrices; background for the exact pencils."
+  - type: paper
+    title: "Spectral properties of nonassociative algebras and breaking regularity for nonlinear elliptic type PDEs"
+    authors: ["V. G. Tkachev"]
+    relationship: background
+    id: "https://arxiv.org/abs/1901.02765v3"
+    location: "Algebra i Analiz 31 (2019), no. 2, 51–74, arXiv:1901.02765v3, proof of Proposition 3.5, (49)"
+    note: "The splitting at an idempotent, cited for Remark 5.8."
+  - type: paper
+    title: "Idempotent manifolds and quadratic flows of cubic forms with radial infinity-Laplacian"
+    authors: ["D. J. F. Fox", "V. G. Tkachev"]
+    relationship: background
+    id: "https://arxiv.org/abs/2611.41364v1"
+    location: "arXiv:2611.41364v1 (2026), Theorems A and B(i)–(ii)"
+    note: "The maximum sets and their tangent spaces, cited in the commentary on Remark 5.8 and not formalized here."
+  - type: paper
+    title: "On orthogonal tensors and best rank-one approximation ratio"
+    authors: ["Z. Li", "Y. Nakatsukasa", "T. Soma", "A. Uschmajew"]
+    relationship: background
+    id: "https://arxiv.org/abs/1707.02569v2"
+    location: "SIAM J. Matrix Anal. Appl. 39 (2018), 400–425, arXiv:1707.02569v2"
+    note: "Related work on orthogonal tensors."
+  - type: paper
+    title: "Lower bounds on the entanglement needed to play XOR non-local games"
+    authors: ["W. Slofstra"]
+    relationship: background
+    id: "https://arxiv.org/abs/1007.2248v2"
+    location: "J. Math. Phys. 52 (2011), 102202, arXiv:1007.2248v2"
+    note: "Related work on approximate representations."
+  - type: paper
+    title: "Inverse and stability theorems for approximate representations of finite groups"
+    authors: ["W. T. Gowers", "O. Hatami"]
+    relationship: background
+    id: "https://arxiv.org/abs/1510.04085v2"
+    location: "Sb. Math. 208 (2017), 1784–1817, arXiv:1510.04085v2"
+    note: "Related work on approximate representations."
 related_formalizations:
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000073-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000130&version=1
+    relationship: supersedes
+    note: "Version 1.0.0 of this package, commit 1c921b988e92d1661df6d328449ff43a8aab879d, tag v1.0.0, registry version 1. The present version 1.0.1 has the same Lean code, dependency pins and toolchain. Only comments, documentation and package metadata were revised, to follow version 2 of the paper."
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000073&version=1
     relationship: builds-on
-    note: "cartan-cubic-planes v1.0.2 at 1757cc7c89275ab7add4f8bbde4ca7171422bbc4, an earlier AI-generated formalization of the author, is a Lake dependency; registered at v1.0.0, 38a79db212924d3f85f38d86277330d833f8c83f, with the same Lean sources. It supplies the symmetric cubics, the four model cubics, the classification of cubics of constant energy, the one-loop potential, the orthogonal-product form of Hurwitz's theorem and the quaternionic closed planes. The statement file reproduces its complex and Hermitian matrix definitions and adapts its quaternionic scalar-star instance. The library adapts its interval-gluing and polarization proofs. See THIRD_PARTY_NOTICES.md."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-12-10-000057-v1.json
+    note: "cartan-cubic-planes v1.0.2 at 1757cc7c89275ab7add4f8bbde4ca7171422bbc4, an earlier AI-generated formalization of the author, is a Lake dependency; registered at v1.0.0, 38a79db212924d3f85f38d86277330d833f8c83f, with the same Lean sources. It supplies the symmetric cubics, the four model cubics, the classification of cubics of constant energy (‖T(x,x)‖² constant on the unit sphere), the one-loop potential, the orthogonal-product form of Hurwitz's theorem and the quaternionic closed planes. The statement file reproduces its complex and Hermitian matrix definitions and adapts its quaternionic scalar-star instance. The library adapts its interval-gluing and polarization proofs. See THIRD_PARTY_NOTICES.md."
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-10-000057&version=1
     relationship: builds-on
     note: "quaternionic-mub-bound v1.0.0 at 12f6e508223a02fe465e4fb7f0c8e454daf720f3, an earlier AI-generated formalization of the author, is a Lake dependency, used only for Corollary 5.12 through QuaternionicMUB.DimensionThree.maximum_four."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000005-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000005&version=1
     relationship: builds-on
-    note: "albert-sequential-measurements v2.0.0 at 10e5ca8ce341a1cb3a812569d3081005a40007c8, an earlier AI-generated formalization of the author, is a transitive Lake dependency through cartan-cubic-planes and quaternionic-mub-bound. Its CompositionAlgebra.hurwitz_classification is used, and the octonion conventions of the statement file follow its src/Challenge.lean."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-08-29-000018-v1.json
+    note: "albert-sequential-measurements v2.0.0 at 10e5ca8ce341a1cb3a812569d3081005a40007c8, registry version 1, an earlier AI-generated formalization of the author, is a transitive Lake dependency through cartan-cubic-planes and quaternionic-mub-bound. Its CompositionAlgebra.hurwitz_classification is used, and the octonion conventions of the statement file follow its src/Challenge.lean. Registry version 2 (https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000005&version=2), software v3.0.1, is later and is not used here."
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-08-29-000018&version=1
     relationship: builds-on
-    note: "Composition Algebras supplies the Hurwitz classification adapted within the albert-sequential-measurements dependency."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-10-16-000013-v1.json
+    note: "composition-algebras by Bryan Ehrlich, Apache-2.0, at 98d4437ce1bfd8d042b8383e0cfe28ec3e595eee, supplies the Hurwitz classification adapted within the albert-sequential-measurements dependency."
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-10-16-000013&version=1
     relationship: other
     note: "compact-albert-recognition at 40d3b344180d9ddb78aaa2876873377c1e631515, an earlier AI-generated formalization of the author, on frames in the compact Albert algebra. No code was taken directly from this package."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-10-29-000034-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-10-29-000034&version=1
     relationship: other
     note: "tight-39-code at 46f01c135aacea9003435e7f1dc99b4a69568e83, an earlier AI-generated formalization of the author, on tight codes in the Cayley plane. No code was taken directly from this package."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-09-13-000001-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-09-13-000001&version=1
     relationship: other
     note: "albert-frame-triple-invariants at dd06ef5d423a0e4a5d814d2c221e999b98887ee1, an earlier AI-generated formalization of the author, on frame triples in the split Albert algebra. No code was taken directly from this package."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-12-11-000005-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000005&version=1
     relationship: other
     note: "finite-quantum-memory at cfa30b0baf15776a75eb6007e1189391b1891b56, an earlier AI-generated formalization of the author, on cones of squares in Jordan algebras. No code was taken directly from this package."
-  - id: https://github.com/macgregor-sudo/projective-face-lattices/tree/d78acdbe78c750816e90d13c31c9cdddbb366f3d
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000165&version=1
     relationship: other
-    note: "projective-face-lattices v1.0.0, an earlier AI-generated formalization of the author, on convex bodies whose faces form a projective space. No code was taken directly from this package."
+    note: "projective-face-lattices v1.0.0 at d78acdbe78c750816e90d13c31c9cdddbb366f3d, an earlier AI-generated formalization of the author, on convex bodies whose faces form a projective space. No code was taken directly from this package."
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000118&version=1
+    relationship: other
+    note: "entangled-quantum-loops v1.0.1 at 81731d98337fcb01dcb1898badad871b6e1f6fcd, an AI-generated formalization of the author, on entangled quantum loops and the Cayley plane. No code was taken directly from this package."
 automation:
   methods:
     - method: agent
+      models: [Claude Opus 5.6]
+      note: Revised comments and documents for this version; no Lean code.
+    - method: agent
       models: [Anthropic Claude, OpenAI models]
       tool_setup: AI generation under Robert R. MacGregor's direction
-      note: Except for attributed material, the text, mathematics, proofs and Lean code were generated by AI and have not been understood without AI interpretation.
+      note: Except for attributed material, the text, proofs and Lean code of this package were generated by AI with the models listed here. The paper's text and mathematics were prepared with Claude (Fable 5.2, Opus 5.5), GPT (Astra 6.3, Sol 6.2) and Gemini 4 (Carbon, Neon), as its AI Statement says. None of this content has been understood without AI interpretation.
     - method: other
       tool_setup: Lean 4.36.0 and dependencies pinned in lake-manifest.json
       note: Lean checking and statement comparison are separate from mathematical and editorial review.
@@ -147,7 +198,7 @@ review:
   reviewers:
     - Anthropic Claude
     - OpenAI models
-  notes: Claude reviewers restated the compared statements and library definitions without seeing the paper. Another compared the statements with the paper and reran the build, axiom check and statement comparison. Separate OpenAI reviewers checked statement correspondence, scope and attribution. These are AI reviews.
+  notes: Claude reviewers restated the compared statements and library definitions without seeing the paper. Another compared the statements with the paper and reran the build, axiom check and statement comparison. Separate OpenAI reviewers checked statement correspondence, scope and attribution. These are AI reviews of version 1.0.0, whose Lean code is the same.
 status:
   scope: The README states all three theorems selected in comparator.json. The coverage table in docs/PAPER-COVERAGE.tsv distinguishes the formal statements from the printed ones. Theorem 2.4 (Adams) is outside the formalization.
   permitted_axioms: [propext, Quot.sound, Classical.choice]
@@ -160,14 +211,14 @@ status:
     - name: Challenge.CartanRigidity.tolerant_hurwitz
       comparator_config: comparator.json
   supporting_results:
-    - The sphere mean of ‖T(x,x)‖² (Lemma 3.1), the peak bound and its equality case (Proposition 3.3), the three-field case (Proposition 3.7) and the bound from the peak alone (Corollary 3.9).
+    - The sphere mean of ‖T(x,x)‖² (Lemma 3.1), the averaging bound r on the peak and its equality case (Proposition 3.3), the three-field case (Proposition 3.7) and the bound from the peak alone (Corollary 3.9).
     - Banach's theorem, the degree-four case of Blekherman's bound and the classification of cubics of constant energy, proved or imported in the forms used.
-    - Rounding of nearly isometric symmetric pencils (Lemma 4.1) and the dimension restriction m ∈ {1,2,4,8} for linear pencils of symmetric operators on ℝ²ᵐ with m+1 real parameters, m ≥ 1, and squared norms on unit pairs in [0.69B, B] for B > 0.
-    - The nearly length-preserving product (Lemma 5.5), the gap (Theorem 5.6), stability with constant 13 for δ ≤ 1/100 (Theorem 5.9), the rigidity corollary (Corollary 5.10), the dimension restriction n = 26 for δ = 0 and five pairwise orthogonal closed two-planes (Corollary 5.12) and two fields (Remark 5.13).
-    - The round flow (Proposition 6.1), the gap of the potential (Proposition 6.4), the coarse distance bound (Lemma 6.6), the gradient inequality (Lemma 6.8), the region of attraction (Theorem 6.10) and the rates (Corollary 6.13).
+    - Rounding of symmetric pencils P with P(v)² close to ‖v‖² I (Lemma 4.1) and the dimension restriction m ∈ {1,2,4,8} for linear pencils of symmetric operators on ℝ²ᵐ with m+1 real parameters, m ≥ 1, and squared norms on unit pairs in [0.69B, B] for B > 0. Rounding replaces such a P by a nearby pencil with P(v)² = ‖v‖² I.
+    - The nearly length-multiplying product (Lemma 5.5), the gap (Theorem 5.6), the distance bound with constant 13 for δ ≤ 1/100 (Theorem 5.9), the rigidity corollary (Corollary 5.10), the dimension restriction n = 26 for δ = 0 and five pairwise orthogonal closed two-planes (W is closed if T(x,x) is in W for every x in W; Corollary 5.12) and two fields (Remark 5.13).
+    - Constant energy along the flow (Proposition 6.1), the gap of the potential (Proposition 6.4), the first distance bound, later improved (Lemma 6.6), the gradient inequality (Lemma 6.8), convergence from X ≤ 1/196 (Theorem 6.10) and the rates (Corollary 6.13).
     - The four-field bounds of the discussion.
   scope_notes:
     - The dimension clause of Theorem 4.2 is formalized for ε ≤ 31/169 or ε < 1/d. The paper also proves it for all ε < 1.
     - Theorem B uses the rescaled one-loop equation in Section 2.4. The proof includes forward existence and uniqueness, preservation of symmetry and nonvanishing from nonzero initial data.
-    - Theorem A proves δ ≥ c dist(T,C)/‖T‖ with c = 1/100 for nonzero real symmetric cubic tensors in dimension n ≥ 3.
+    - Theorem A proves δ ≥ c dist(T,C)/‖T‖ with c = 1/100 for nonzero real symmetric trilinear forms in dimension n ≥ 3.
     - Apache-2.0 covers the software.

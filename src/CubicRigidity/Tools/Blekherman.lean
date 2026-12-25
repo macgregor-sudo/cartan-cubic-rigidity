@@ -330,7 +330,7 @@ theorem apply_le_mul_sphereAverage_of_nonneg {P : V → ℝ} (hP : P ∈ quartic
   rw [sphereAverage_eq_radau hP hx₀, ← hD_def, mul_add, mul_div_cancel₀ _ (by linarith : D ≠ 0)]
   nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ D) (mul_nonneg hc hS)]
 
-/-- Blekherman's bound for the field energy of a cubic: for every symmetric cubic `T` and
+/-- Blekherman's bound for the squared length `‖T(x,x)‖²`: for every symmetric cubic `T` and
 unit `x₀`, `‖T(x₀,x₀)‖² ≤ (n(n+1)/2) · 𝔼 ‖T(x,x)‖²`. -/
 theorem norm_squareMap_sq_le_mul_sphereAverage (T : SymmetricCubic V) {x₀ : V}
     (hx₀ : ‖x₀‖ = 1) :

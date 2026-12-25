@@ -9,9 +9,9 @@ public import CubicRigidity.Floor.Classification
 Paper, Remark 5.13. For a nonzero cubic in dimension two the bounds use the orbit of
 `Re z³` (`CubicRigidity.Binary.binaryOrbit`) in place of the Cartan orbit:
 
-* the floor `r_T ≤ peak T`, with equality exactly on the binary cone;
-* `δ(T) = 0` exactly on the binary cone ("at zero error the form is on the orbit");
-* stability: if `δ(T) ≤ 1/100`, some `C` in the binary orbit has `‖T − √r_T C‖ ≤ 2 δ(T) ‖T‖`
+* the averaging bound `r_T ≤ peak T`, with equality exactly on the binary cone;
+* `δ(T) = 0` exactly on the binary cone;
+* distance bound: if `δ(T) ≤ 1/100`, some `C` in the binary orbit has `‖T − √r_T C‖ ≤ 2 δ(T) ‖T‖`
   (with `‖T‖² = 4`, squared distance at most `16 δ²`);
 * rigidity: `δ(T) ≥ (1/100) dist(T, binary cone)/‖T‖` for every nonzero `T`.
 
@@ -51,7 +51,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 def binaryG (a b c d p q : ℝ) : ℝ :=
   (a * p ^ 2 + 2 * b * p * q + c * q ^ 2) ^ 2 + (b * p ^ 2 + 2 * c * p * q + d * q ^ 2) ^ 2
 
-/-- **The mean on the circle** (paper: "the mean error is `|h|²/8`"). If
+/-- **The mean on the circle** (paper, Remark 5.13: for `r = 1` the mean is `1 + |h|²/8`). If
 `|G − r‖x‖⁴| ≤ δ r ‖x‖⁴` for all `x` with `r = (a² + 3b² + 3c² + d²)/4`, then the trace vector
 satisfies `|h|² = (a + c)² + (b + d)² ≤ 8 δ r`. Averaging over the four points
 `0, π/4, π/2, 3π/4` gives the circle mean exactly. -/
@@ -172,7 +172,8 @@ theorem apply_sub_smul (T C : SymmetricCubic E) (s : ℝ) (x y z : E) :
   rw [sub_eq_add_neg, apply_add, ← neg_one_smul ℝ (s • C), apply_smul, apply_smul]
   ring
 
-/-- **Binary stability** (paper, Remark 5.13). In dimension two, if `T ≠ 0` and
+/-- **Binary distance bound** (paper, Remark 5.13; compare Theorem 5.9).
+In dimension two, if `T ≠ 0` and
 `δ(T) ≤ 1/100`, some `C` in the orbit of `Re z³` satisfies `‖T − √r_T C‖ ≤ 2 δ(T) ‖T‖`. -/
 theorem binary_stab (h2 : finrank ℝ E = 2) {T : SymmetricCubic E} (hT : T ≠ 0)
     (hδ : deviation T ≤ 1 / 100) :
@@ -256,7 +257,7 @@ theorem binary_rigidity (h2 : finrank ℝ E = 2) {T : SymmetricCubic E} (hT : T 
   have hδ0 := deviation_nonneg T
   rw [div_le_iff₀ hTpos]
   by_cases hδ : deviation T ≤ 1 / 100
-  · -- the stability bound, with the approximant in the cone
+  · -- the distance bound `binary_stab`, with the approximant in the cone
     obtain ⟨C, hC, hd⟩ := binary_stab h2 hT hδ
     have hmem : Real.sqrt (reference T) • C ∈ binaryCone E := Or.inr ⟨_, C, hC, rfl⟩
     have h := Metric.infDist_le_dist_of_mem hmem (x := T)
@@ -269,8 +270,8 @@ theorem binary_rigidity (h2 : finrank ℝ E = 2) {T : SymmetricCubic E} (hT : T 
     rw [not_le] at hδ
     nlinarith
 
-/-- **Zero deviation in dimension two** (paper, Remark 5.13: "at zero error the form is on
-the orbit"). For `T ≠ 0`, `δ(T) = 0` iff `T` lies in the binary cone. -/
+/-- **Zero deviation in dimension two** (paper, Remark 5.13).
+For `T ≠ 0`, `δ(T) = 0` iff `T` lies in the binary cone. -/
 theorem binary_deviation_eq_zero_iff (h2 : finrank ℝ E = 2) {T : SymmetricCubic E}
     (hT : T ≠ 0) : deviation T = 0 ↔ T ∈ binaryCone E := by
   constructor
@@ -286,7 +287,7 @@ theorem binary_deviation_eq_zero_iff (h2 : finrank ℝ E = 2) {T : SymmetricCubi
     rw [deviation_smul hc]
     exact (binaryOrbit_facts hC).2.2.2.2
 
-/-- **Binary floor** (paper, Remark 5.13, peak bound). In dimension two, `r_T ≤ peak T`,
+/-- **Binary averaging bound** (paper, Remark 5.13). In dimension two, `r_T ≤ peak T`,
 and for `T ≠ 0` equality holds exactly on the binary cone. -/
 theorem binary_floor (h2 : finrank ℝ E = 2) (T : SymmetricCubic E) :
     reference T ≤ peak T ∧ (T ≠ 0 → (peak T = reference T ↔ T ∈ binaryCone E)) := by

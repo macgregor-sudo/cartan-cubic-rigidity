@@ -5,7 +5,7 @@ public import CubicRigidity.Main.Corollaries.Squares
 public import CubicRigidity.Main.Corollaries.Product
 
 /-!
-# Consequences of the splitting, stability and gap estimates
+# Consequences of the splitting, distance and gap estimates
 
 The following results combine the estimates in `CubicRigidity.Contracts.Rigidity`.
 

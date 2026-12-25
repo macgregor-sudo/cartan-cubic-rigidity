@@ -10,7 +10,7 @@ public import CubicRigidity.Tools.Blekherman
 # The averaging bound and its equality cases
 
 For a real symmetric cubic `T` on a finite-dimensional real inner product space `V` of dimension
-`n`, the peak `sup_{‖x‖=1} ‖T(x,x)‖²` is at least the reference value `r_T = ‖T‖²/N`,
+`n`, the peak `sup_{‖x‖=1} ‖T(x,x)‖²` is at least the averaging bound `r_T = ‖T‖²/N`,
 `N = n(n+2)/2`; equivalently `sup V_T ≥ ‖T‖²/(4n(n+2))` for the energy `V_T = ‖T(x,x)‖²/8`. For
 `n ≥ 3` and `T ≠ 0` equality holds exactly on the Cartan cone (paper, Proposition 3.3).
 
@@ -31,7 +31,7 @@ vector to vanish, and the nonnegative quartic `peak·‖x‖⁴ − ‖T(x,x)‖
 Blekherman's bound (Theorem 3.8) it vanishes on the sphere. After scaling, the Cartan–Tkachev
 classification of trace-free eikonal cubics (`eikonal_traceFree_classification`) places `T` on
 the cone. The converse is Lemma 3.2. (The printed proof reaches constancy on the sphere
-by continuity; the Lean uses the Radau bound in its place.)
+by continuity; the Lean uses Blekherman's bound in its place.)
 
 ## References
 

@@ -6,17 +6,17 @@ public import CubicRigidity.Rigidity.Gap
 /-!
 # The gap of the one-loop potential (paper, Proposition 6.4)
 
-Let `n ≥ 3`, `ν = ‖κ‖²`, `ν* = N k²` and `α_n = 1/(8ν*)`. The scale identity (6.4),
+Let `n ≥ 3`, `ν = ‖κ‖²`, `ν* = N k²` and `α_n = 1/(8ν*)`. The identity (6.4),
 `A(κ) − A* = α_n (ν − ν*)² + 3X(κ)ν²/(n²(n+2)²)` for `κ ≠ 0`, is
 `CubicRigidity.aFunction_sub_floorA_eq` (in `CubicRigidity.Flow.Squares.Residual`). This file
 proves the rest of Proposition 6.4.
 
 * `allowed_of_X_le`: if `X(κ) ≤ 1/196` for some `κ ≠ 0`, then `n ∈ {5, 8, 14, 26}`.
 * `one_div_196_lt_X`: outside these dimensions `X(κ) > 1/196` for every `κ ≠ 0`.
-* `gapValue_lt_aFunction_sub_floorA` and `one_div_lt_gapValue`: outside these dimensions, at
-  every scale including zero, `A(κ) − A* > g_n(1/196) > 1/(66(n+10)²)`, where
+* `gapValue_lt_aFunction_sub_floorA` and `one_div_lt_gapValue`: outside these dimensions, for
+  every `κ`, including `κ = 0`, `A(κ) − A* > g_n(1/196) > 1/(66(n+10)²)`, where
   `g_n(X) = α_n σ ν*²/(α_n + σ)`, `σ = 3X/(n²(n+2)²)` (`gapValue`), is the minimum over the
-  scale of the right side of (6.4).
+  strength `ν` of the right side of (6.4).
 * `X_le_of_aFunction_sub_floorA_le`: `A(κ) − A* ≤ g_n(1/196)` forces `X(κ) ≤ 1/196`, the form
   in which the gap enters Theorem 6.10.
 
@@ -39,7 +39,7 @@ noncomputable section
 
 open ThirteenPlanes ThirteenPlanes.SymmetricCubic
 
-/-- The minimum over the scale in (6.4) (paper, proof of Proposition 6.4): with `ν* = N k²`,
+/-- The minimum over the strength `ν` in (6.4) (paper, proof of Proposition 6.4): with `ν* = N k²`,
 `α = 1/(8ν*)` and `σ = 3x/(n²(n+2)²)`, `g_n(x) = α σ ν*²/(α + σ)`. -/
 def gapValue (n : ℕ) (x : ℝ) : ℝ :=
   1 / (8 * (N n * kSq n)) * (3 * x / ((n : ℝ) ^ 2 * ((n : ℝ) + 2) ^ 2)) * (N n * kSq n) ^ 2 /
@@ -73,7 +73,7 @@ theorem gapValue_lt_gapValue {n : ℕ} (hn : 0 < n) {x y : ℝ} (hx : 0 ≤ x) (
       = α ^ 2 * c ^ 2 * (3 * x / D - 3 * y / D) := by ring
   nlinarith [mul_pos (mul_pos (pow_pos hα 2) hc2) (sub_pos.mpr hsxy)]
 
-/-- For `κ ≠ 0`, `g_n(X(κ)) ≤ A(κ) − A*` ((6.4) minimized over the scale). -/
+/-- For `κ ≠ 0`, `g_n(X(κ)) ≤ A(κ) − A*` ((6.4) minimized over the strength). -/
 theorem gapValue_X_le {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {κ : SymmetricCubic V} (hκ : κ ≠ 0) :
     gapValue (finrank ℝ V) (X κ) ≤ aFunction κ - floorA (finrank ℝ V) := by
@@ -117,7 +117,7 @@ theorem one_div_lt_gapValue {n : ℕ} (hn : 0 < n) :
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
 /-- **Proposition 6.4, dimension clause.** For `n ≥ 3` and `κ ≠ 0`, `X(κ) ≤ 1/196` forces
-`n ∈ {5, 8, 14, 26}`. By (6.3) the normalized shape `T` has `δ(T) ≤ √X(T) ≤ 1/14`; for
+`n ∈ {5, 8, 14, 26}`. By (6.3) the shape `T` has `δ(T) ≤ √X(T) ≤ 1/14`; for
 `n ≥ 4` the dimension clause of Theorem 5.6 applies, and for `n = 3` Proposition 3.7 gives
 `δ(T) ≥ 1/14`, so `δ(T) = √X(T) = 1/14`, which the equality case of (6.3) excludes. -/
 theorem allowed_of_X_le (ht : TernaryRule) (hn : 3 ≤ finrank ℝ E) {κ : SymmetricCubic E}
@@ -153,8 +153,8 @@ theorem one_div_196_lt_X (ht : TernaryRule) (hn : 3 ≤ finrank ℝ E)
     (hna : ¬ allowed (finrank ℝ E)) {κ : SymmetricCubic E} (hκ : κ ≠ 0) : 1 / 196 < X κ :=
   lt_of_not_ge fun h => hna (allowed_of_X_le ht hn hκ h)
 
-/-- **Proposition 6.4, the potential gap.** Outside `{5, 8, 14, 26}`, `n ≥ 3`, at every scale including
-zero, `A(κ) − A* > g_n(1/196)`. For `κ ≠ 0` minimize (6.4) over the scale and use
+/-- **Proposition 6.4, the potential gap.** Outside `{5, 8, 14, 26}`, `n ≥ 3`, for every `κ`, including
+`κ = 0`, `A(κ) − A* > g_n(1/196)`. For `κ ≠ 0` minimize (6.4) over the strength and use
 `X(κ) > 1/196` with the strict monotonicity of `g_n`; at `κ = 0` use `−A* = ν*/8`. -/
 theorem gapValue_lt_aFunction_sub_floorA (ht : TernaryRule) (hn : 3 ≤ finrank ℝ E)
     (hna : ¬ allowed (finrank ℝ E)) (κ : SymmetricCubic E) :

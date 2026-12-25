@@ -7,7 +7,7 @@ public import CubicRigidity.Tools.CoeffRound
 # The joint defect of the pencil from the quartic residual
 
 In the proof of Lemma 6.6 (paper, §6) the joint Clifford defect `𝒟ᵢⱼ = ½(PᵢPⱼ + PⱼPᵢ) − δᵢⱼ I`
-of the compressed pencil `Pᵢ = P(vᵢ)` is read off from the `UUVV` entries of `G = F(T) − R`.
+of the pencil `Pᵢ = P(vᵢ)` of (5.4) is read off from the `UUVV` entries of `G = F(T) − R`.
 For `a, b` indexing an eigenbasis of `U` and `i, j` one of `V` (`entry_defect`),
 
 `(3/2)(𝒟ᵢⱼ)_{ab} = 3 G_{abij} − δ_{ab}δ_{ij}(λ_a μ_i + 1/2) − Σ_{c∈U} T_{abc}T_{ijc}
@@ -15,10 +15,10 @@ For `a, b` indexing an eigenbasis of `U` and `i, j` one of `V` (`entry_defect`),
 
 Minkowski's and Cauchy–Schwarz's inequalities then give (`three_halves_sqrt_defectSq_le`)
 
-`(3/2) d ≤ 3 ‖G_UUVV‖ + ‖(λ_a μ_i + 1/2)‖ + L J + s K + 2 J²`,
+`(3/2) d ≤ 3 ‖G_UUVV‖ + ‖(λ_a μ_i + 1/2)‖ + L J + √s K + 2 J²`,
 
-where `L, J, K` are the Frobenius norms of the blocks `UUU, UVV, VVV` and `s` bounds the slice
-map `V → U ⊗ U`.
+where `L, J, K` are the Frobenius norms of the blocks `UUU, UVV, VVV` and `s` bounds the
+square of the norm of the map `x ↦ T(·,·,x)` from `V` to `U ⊗ U`, with the Frobenius norm on `U ⊗ U`.
 -/
 
 @[expose] public section
@@ -48,7 +48,7 @@ theorem entry_defect (he : ‖e‖ = 1) (hU : ∀ a, T.L e (bU a) = lamU a • (
         ∑ k, (T.apply (bU a) (bU b) (bV k) * T.apply (bV i) (bV j) (bV k) +
           T.apply (bU a) (bV i) (bV k) * T.apply (bU b) (bV j) (bV k) +
           T.apply (bU a) (bV j) (bV k) * T.apply (bU b) (bV i) (bV k)) := by
-  -- Parseval in the frame basis and in `U`
+  -- Parseval in the adapted basis and in `U`
   have hP : ∀ X Y : E, ⟪X, Y⟫ = ⟪X, e⟫ * ⟪Y, e⟫ + ∑ c, ⟪X, (bU c : E)⟫ * ⟪Y, (bU c : E)⟫ +
       ∑ k, ⟪X, (bV k : E)⟫ * ⟪Y, (bV k : E)⟫ := fun X Y => by
     rw [← (frameBasis F bU bV he).sum_inner_mul_inner X Y]
@@ -138,8 +138,8 @@ theorem slice_coord_le (s : ℝ)
 
 /-- **The defect bound** (paper, proof of Lemma 6.6):
 `(3/2) d ≤ 3 ‖G_UUVV‖ + ‖(λ_a μ_i + 1/2)‖ + L J + √s K + 2 J²`, with `L² = Σ T_{UUU}²`,
-`J² = Σ T_{UVV}²` (one placement), `K² = Σ T_{VVV}²` and `s` a bound for the slice map
-`V → U ⊗ U` in Frobenius norm. -/
+`J² = Σ T_{UVV}²` (one placement), `K² = Σ T_{VVV}²` and `s` a bound for the square
+of the norm of the map `x ↦ T(·,·,x)` from `V` to `U ⊗ U`, with the Frobenius norm on `U ⊗ U`. -/
 theorem three_halves_sqrt_defectSq_le (he : ‖e‖ = 1)
     (hU : ∀ a, T.L e (bU a) = lamU a • (bU a : E))
     (hV : ∀ i, T.L e (bV i) = lamV i • (bV i : E)) (s : ℝ)

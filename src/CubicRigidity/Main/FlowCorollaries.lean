@@ -22,9 +22,9 @@ as hypotheses.
 
 * `gradientRule`: the local gradient inequality `GradientRule V` (Lemma 6.8 with
   Lemma 6.6 and Proposition 6.4).
-* `gap_proposition` (Proposition 6.4): the scale identity (6.4), the dimension clause, and outside
+* `gap_proposition` (Proposition 6.4): the identity (6.4), the dimension clause, and outside
   `{5, 8, 14, 26}` the excess gap `X > 1/196` for nonzero couplings and the potential gap
-  `A − A* > g_n(1/196) > 1/(66(n+10)²)` at every scale including zero.
+  `A − A* > g_n(1/196) > 1/(66(n+10)²)` for every coupling, including zero.
 * `coarse` (Lemma 6.6) and `lojasiewicz` (Lemma 6.8).
 * `basin` (Theorem 6.10), `basin_of_aFunction_sub_floorA_le` (the potential form of its
   hypothesis), and `existsUnique_basin` (existence and uniqueness of the flow together with the
@@ -65,9 +65,9 @@ theorem gradientRule (hn : 3 ≤ finrank ℝ V) : GradientRule V :=
 
 * For `κ ≠ 0`, (6.4): `A(κ) − A* = α_n(ν − ν*)² + 3X(κ)ν²/(n²(n+2)²)`.
 * If `X(κ) ≤ b₀² = 1/196` for some `κ ≠ 0`, then `n ∈ {5, 8, 14, 26}`.
-* If `n ∉ {5, 8, 14, 26}`, then `X(κ) > 1/196` for every `κ ≠ 0`, and at every scale,
+* If `n ∉ {5, 8, 14, 26}`, then `X(κ) > 1/196` for every `κ ≠ 0`, and for every `κ`,
   including zero, `A(κ) − A* > g_n(1/196) > 1/(66(n+10)²)`, where `g_n(x)` is the minimum over
-  the scale of the right side of (6.4) (`gapValue`). -/
+  the strength `ν` of the right side of (6.4) (`gapValue`). -/
 theorem gap_proposition (hn : 3 ≤ finrank ℝ V) :
     (∀ κ : SymmetricCubic V, κ ≠ 0 →
       aFunction κ - floorA (finrank ℝ V) =
@@ -105,7 +105,7 @@ theorem lojasiewicz (hn : 3 ≤ finrank ℝ V) {T : SymmetricCubic V}
 
 /-- **Theorem 6.10.** Let `n ≥ 3` and let `u` solve the one-loop flow from `κ₀ ≠ 0` with
 `X(κ₀) ≤ b₀² = 1/196`. Then `n ∈ {5, 8, 14, 26}`; the trajectory stays in the sublevel; in the
-time `τ` (`flowTimeInv u` is the inverse of the clock change `s ↦ τ`),
+time `τ` (`flowTimeInv u` is the inverse of the time change `s ↦ τ`),
 `X(τ) ≤ X(0)e^{−27τ/4}`, and the shape speed `‖κ̂'(v)‖ = ‖−(3/4)∇_S X(κ̂)‖` is integrable on
 `(τ, ∞)` with `∫_τ^∞ ‖κ̂'‖ ≤ (2/3)√X(τ)`; the shape curve has length at most `(2/3)√X(κ₀)`; the
 shape converges to a single point `C ∈ 𝒪`, `ρ² → k²`, and `κ → kC`. -/

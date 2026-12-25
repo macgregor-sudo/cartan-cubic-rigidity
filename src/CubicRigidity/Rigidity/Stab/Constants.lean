@@ -3,10 +3,10 @@ module
 public import CubicRigidity.Tools.Round
 
 /-!
-# Numerical constants of the stability theorem (Theorem 5.9)
+# Numerical constants of the distance bound (Theorem 5.9)
 
-The proof of Theorem 5.9 rounds the compressed pencil with defect `t = 5δ` (Lemma 4.1) and bounds
-the rounding cost `∑_{j<q} (r_j² + (q - 1 - j) b_j²)` by a multiple of `δ²`. This file proves
+The proof of Theorem 5.9 rounds the pencil of (5.4) with relative error `t = 5δ` (Lemma 4.1) and
+bounds the sum in (4.1), `∑_{j<q} (r_j² + (q - 1 - j) b_j²)`, by a multiple of `δ²`. This file proves
 that bound and the four numerical inequalities `B_m ≤ 169 N` closing the theorem.
 
 ## Main results
@@ -28,13 +28,13 @@ namespace CubicRigidity
 
 noncomputable section
 
-/-- The constant multiplying `δ²` in the rounding cost at defect `5δ` (paper, proof of Theorem 5.9,
-with the uniform bound `12/11` on `1/(1 - t_j)`). -/
+/-- The constant multiplying `δ²` in the bound for the sum in (4.1) at relative error `5δ` (paper, proof of
+Theorem 5.9, with the uniform bound `12/11` on `1/(1 - t_j)`). -/
 def costConst (q : ℕ) : ℝ :=
   ∑ j ∈ Finset.range q,
     (100 / (20 - (j : ℝ))) ^ 2 * ((13 / 25) ^ 2 + ((q - 1 - j : ℕ) : ℝ) * (12 / 11))
 
-/-- One term of the rounding cost. For `0 ≤ δ ≤ 1/100`, `j ≤ 8` and `k ≥ 0`, with
+/-- One term of the sum in (4.1). For `0 ≤ δ ≤ 1/100`, `j ≤ 8` and `k ≥ 0`, with
 `t = t_j(5δ) = 5δ/(1 - 5jδ)`, `r = 1 - √(1 - t)` and `b = t/√(1 - t)`:
 `r² + k b² ≤ δ² (100/(20 - j))² (0.52² + 12k/11)`. The steps are `t ≤ 100δ/(20 - j) ≤ 1/12`,
 `r ≤ 0.52 t` and `b² = t²/(1 - t) ≤ 12t²/11`. -/
@@ -44,7 +44,7 @@ theorem roundR_sq_add_le {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 100) {j 
       δ ^ 2 * ((100 / (20 - (j : ℝ))) ^ 2 * ((13 / 25) ^ 2 + k * (12 / 11))) := by
   have hJ : (j : ℝ) ≤ 8 := by exact_mod_cast hj
   have hJ0 : (0 : ℝ) ≤ j := Nat.cast_nonneg j
-  -- the defect `t = 5δ / (1 - 5jδ)` and its two bounds
+  -- the error bound `t = 5δ / (1 - 5jδ)` and its two estimates
   set t := roundT (5 * δ) j with ht
   have hden : (20 - (j : ℝ)) / 20 ≤ 1 - (j : ℝ) * (5 * δ) := by nlinarith
   have hden0 : 0 < (20 - (j : ℝ)) / 20 := by linarith
@@ -86,7 +86,7 @@ theorem roundR_sq_add_le {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 100) {j 
         gcongr
     _ = _ := by ring
 
-/-- **Rounding cost at defect `5δ`** (paper, proof of Theorem 5.9). For `0 ≤ δ ≤ 1/100` and
+/-- **The sum in (4.1) at relative error `5δ`** (paper, proof of Theorem 5.9). For `0 ≤ δ ≤ 1/100` and
 `q ≤ 9`, `∑_{j<q} (r_j² + (q - 1 - j) b_j²) ≤ δ² · costConst q`, where `r_j`, `b_j` are the
 constants of Lemma 4.1 at `ε = 5δ`. -/
 theorem stabCostBound_le {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 100) {q : ℕ} (hq : q ≤ 9) :

@@ -8,7 +8,7 @@ public import ThirteenPlanes.HessianSpectrum.SquaresInvariance
 
 For a unit vector `e` of a real inner product space `E` of dimension `n`, the **axial cubic**
 `f_n(x) = s³ − 3s‖y‖²`, `x = s e + y`, `y ⊥ e`, equivalently
-`f_n(x) = 4⟪e,x⟫³ − 3⟪e,x⟫‖x‖²`. It is the cubic of the paper's Example 3.6; on the
+`f_n(x) = 4⟪e,x⟫³ − 3⟪e,x⟫‖x‖²`. It is the Chebyshev form `f_n` of the paper's Example 3.6; on the
 unit sphere it is the Chebyshev polynomial `4s³ − 3s` of `s = ⟪e,x⟫`.
 
 ## Main results
@@ -129,7 +129,7 @@ theorem norm_sq_eq_sum_norm_L_sq {ι : Type*} [Fintype ι] (b : OrthonormalBasis
   ring
 
 omit [FiniteDimensional ℝ E] in
-/-- One slice of the axial cubic in Hilbert–Schmidt norm: for unit `e` and every orthonormal
+/-- One slice of the axial cubic in Frobenius norm: for unit `e` and every orthonormal
 basis `b`, `Σⱼ ‖T(x, bⱼ)‖² = (n − 2)⟪e,x⟫² + 2‖x‖²`. -/
 theorem sum_norm_L_axialCubic_sq {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     {e : E} (he : ‖e‖ = 1) (x : E) :

@@ -73,7 +73,7 @@ theorem stdBasis_inner (x : E n) (i : Fin n) : ⟪stdBasis n i, x⟫ = x i :=
 
 /-! ### The subspace of symmetric arrays -/
 
-/-- The subspace of arrays symmetric under every permutation of the three slots. -/
+/-- The subspace of arrays symmetric under every permutation of the three indices. -/
 def symSpace (n : ℕ) : Submodule ℝ (Tensor n) where
   carrier := {T | Sym T}
   zero_mem' := fun i j k => by simp
@@ -89,7 +89,7 @@ def symSpace (n : ℕ) : Submodule ℝ (Tensor n) where
 /-- Membership in `symSpace n` is the symmetry predicate of the statement file. -/
 @[simp] theorem mem_symSpace {T : Tensor n} : T ∈ symSpace n ↔ Sym T := Iff.rfl
 
-/-- A symmetric array is unchanged by the transposition of the first and last slots. -/
+/-- A symmetric array is unchanged by the transposition of the first and last indices. -/
 theorem Sym.swap₁₃ {T : Tensor n} (hT : Sym T) (i j k : Fin n) : T (i,j,k) = T (k,j,i) := by
   rw [(hT i j k).1, (hT j i k).2, (hT j k i).1]
 
@@ -179,7 +179,7 @@ theorem embed_injective : Function.Injective (embed n) := (embed n).injective
 
 /-! ### Multilinear expansion in coordinates -/
 
-/-- Expansion of the first slot of a cubic in the standard basis. -/
+/-- Expansion of the first argument of a cubic in the standard basis. -/
 theorem apply_eq_sum₁ (κ : SymmetricCubic (E n)) (x y z : E n) :
     κ.apply x y z = ∑ a, x a * κ.apply (stdBasis n a) y z := by
   conv_lhs => rw [← (stdBasis n).sum_repr' x]
@@ -191,7 +191,7 @@ theorem apply_rotate (κ : SymmetricCubic (E n)) (x y z : E n) :
     κ.apply x y z = κ.apply z x y := by
   rw [apply_swap₁₂ κ z x y, apply_swap₂₃ κ x z y]
 
-/-- Expansion of the first two slots of a cubic in the standard basis. -/
+/-- Expansion of the first two arguments of a cubic in the standard basis. -/
 theorem apply_eq_sum₂ (κ : SymmetricCubic (E n)) (x y z : E n) :
     κ.apply x y z = ∑ i, ∑ j, x i * y j * κ.apply (stdBasis n i) (stdBasis n j) z := by
   rw [apply_eq_sum₁]
@@ -219,7 +219,7 @@ theorem toCubic_apply {T : Tensor n} (hT : Sym T) (x y z : E n) :
 
 /-! ### The dictionary -/
 
-/-- The vector square `sq T x` is the square map `T(x,x)` of the cubic. -/
+/-- `sq T x` is the vector square `T(x,x)` of the cubic. -/
 theorem sq_eq_squareMap {T : Tensor n} (hT : Sym T) (x : E n) :
     sq T x = (toCubic n ⟨T, hT⟩).squareMap x := by
   ext k
@@ -231,13 +231,13 @@ theorem sq_eq_squareMap {T : Tensor n} (hT : Sym T) (x : E n) :
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   ring
 
-/-- The diagonal cubic `cubic T x` is `T(x,x,x)`. -/
+/-- `cubic T x` is the cubic form `T(x,x,x)`. -/
 theorem cubic_eq_apply {T : Tensor n} (hT : Sym T) (x : E n) :
     cubic T x = (toCubic n ⟨T, hT⟩).apply x x x := by
   rw [cubic, sq_eq_squareMap hT]
   rfl
 
-/-- `toCubic` preserves the norm: the Frobenius norm of the array is the coefficient norm. -/
+/-- `toCubic` preserves the norm: the Frobenius norm of the array is that of the cubic. -/
 @[simp] theorem norm_toCubic {T : Tensor n} (hT : Sym T) : ‖toCubic n ⟨T, hT⟩‖ = ‖T‖ := by
   rw [LinearIsometryEquiv.norm_map]
   rfl
@@ -297,7 +297,7 @@ theorem A_eq_aFunction {T : Tensor n} (hT : Sym T) :
     norm_toCubic]
   ring
 
-/-- The A-function of a cubic is the statement-side potential of its coefficient array. -/
+/-- The A-function of a cubic is the potential, in the statement file, of its coefficient array. -/
 theorem aFunction_eq_A (κ : SymmetricCubic (E n)) : aFunction κ = A (embed n κ) := by
   rw [A_eq_aFunction (sym_embed κ), toCubic_embed]
 
@@ -312,7 +312,7 @@ theorem floorA_eq_floorValue (n : ℕ) : floorA n = floorValue n := by
 theorem gram_comm (T : Tensor n) (i j : Fin n) : gram T i j = gram T j i := by
   simp only [gram, mul_comm]
 
-/-- A symmetric array is invariant under cyclic permutation of its slots. -/
+/-- A symmetric array is invariant under cyclic permutation of its indices. -/
 theorem Sym.rotate {T : Tensor n} (hT : Sym T) (i j k : Fin n) : T (i,j,k) = T (k,i,j) := by
   rw [(hT k i j).1, (hT i k j).2]
 
@@ -322,7 +322,7 @@ theorem apply_sub_eq (κ μ : SymmetricCubic (E n)) (x y z : E n) :
   rw [sub_eq_add_neg, apply_add, ← neg_one_smul ℝ μ, apply_smul]
   ring
 
-/-- Inserting the double contraction in the first slot contracts with the Gram matrix. -/
+/-- Inserting the double contraction in the first argument contracts with the Gram matrix. -/
 theorem apply_doubleContraction_basis {T : Tensor n} (hT : Sym T) (i j k : Fin n) :
     (toCubic n ⟨T, hT⟩).apply ((toCubic n ⟨T, hT⟩).doubleContraction (stdBasis n i))
       (stdBasis n j) (stdBasis n k) = ∑ a, gram T i a * T (a,j,k) := by
@@ -343,7 +343,7 @@ theorem field_eq_embed_rescaledField {T : Tensor n} (hT : Sym T) :
     apply_rotate (toCubic n ⟨T, hT⟩) (stdBasis n i) (stdBasis n j),
     apply_doubleContraction_basis hT, apply_doubleContraction_basis hT,
     apply_doubleContraction_basis hT]
-  -- The three placements of the Gram matrix, written with the first slot contracted.
+  -- The three placements of the Gram matrix, written with the first index contracted.
   have hs : ∑ a, (T (i,j,a) * gram T a k + T (i,k,a) * gram T a j + T (j,k,a) * gram T a i) =
       ∑ a, gram T i a * T (a,j,k) + ∑ a, gram T j a * T (a,i,k) +
         ∑ a, gram T k a * T (a,i,j) := by
@@ -418,7 +418,7 @@ theorem locallyLipschitz_rescaledField :
     LocallyLipschitz (PencilFlow.Statements.rescaledField : SymmetricCubic (E n) → _) :=
   (contDiff_rescaledField (m := 1)).locallyLipschitz
 
-/-- The statement-side trajectories are the forward solutions of the abstract layer. -/
+/-- The trajectories of the statement file are the forward solutions of the abstract layer. -/
 theorem solves_iff (T : Tensor n) (u : ℝ → Tensor n) : solves T u ↔ ODE.Solves field T u :=
   Iff.rfl
 

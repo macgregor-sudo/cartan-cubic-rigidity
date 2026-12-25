@@ -6,8 +6,8 @@ public import CubicRigidity.Floor.Mean
 /-!
 # Constant energy on the sphere and the axial family
 
-If the field energy `8V_T(x) = ‖T(x,x)‖²` of a nonzero cubic is constant on the unit sphere, the
-mean value lemma (Lemma 3.1) fixes that constant, and the deviation is
+If, for a nonzero cubic, the squared length `8V_T(x) = ‖T(x,x)‖²` is constant on the unit sphere,
+Lemma 3.1 (the mean over the sphere) fixes that constant, and the deviation is
 `δ(T) = ‖h(T)‖²/(2‖T‖²)` (paper, Remark 3.5, (3.2)). Applied to the axial cubic
 `f_n = s³ − 3s‖y‖²`, with `‖f_n‖² = 3n − 2` and `h = −(n − 2)e`, this gives
 `δ(f_n) = (n − 2)²/(2(3n − 2))` (paper, Example 3.6).
@@ -42,7 +42,7 @@ theorem deviation_eq_of_norm_squareMap_sq_const {T : SymmetricCubic E} (hT : T �
   have : Nontrivial E := Module.nontrivial_of_finrank_pos hn
   have hnR : (0 : ℝ) < finrank ℝ E := by exact_mod_cast hn
   have hTn : 0 < ‖T‖ := norm_pos_iff.mpr hT
-  -- The mean value lemma identifies the constant.
+  -- Lemma 3.1 (the mean over the sphere) identifies the constant.
   have hmean : c = (2 * ‖T‖ ^ 2 + ‖T.trVector‖ ^ 2) /
       ((finrank ℝ E : ℝ) * (finrank ℝ E + 2)) := by
     rw [← sphereAverage_norm_squareMap_sq_eq_trVector T,

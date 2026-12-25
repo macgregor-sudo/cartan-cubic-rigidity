@@ -12,15 +12,15 @@ public import ThirteenPlanes.Peirce.SlotTransport
 The statement file describes Cartan's isoparametric cubics in coordinates
 (`Challenge.CartanRigidity.orbit n`): a symmetric array `T` lies in the orbit when there is a real
 linear isomorphism `I` from `ℝⁿ` onto the traceless Hermitian `3 × 3` matrices over `ℝ, ℂ, ℍ` or
-the octonions that carries the Euclidean inner product to the trace pairing and the diagonal cubic
+the octonions that carries the Euclidean inner product to the trace pairing and the cubic form
 of `T` to `√6 · Re tr (I x)³` (with the Jordan product in the octonionic case). The proofs use
 `CubicRigidity.orbit V`, the pullbacks of the four model cubics of cartan-cubic-planes by linear
 isometry equivalences. This file proves that the two descriptions agree.
 
 The argument is the same for all four models. Each model has a surjective real linear map
-`Ψ` from the model space of cartan-cubic-planes onto the statement-side model space that carries
+`Ψ` from the model space of cartan-cubic-planes onto the model space of the statement file that carries
 the inner product to the trace pairing and the model cubic to `√6 · Re tr X³`
-(`cartanForm_iff_pullback`); a cubic is determined by its diagonal (polarization), and a linear
+(`cartanForm_iff_pullback`); a cubic is determined by its cubic form (polarization), and a linear
 isomorphism that preserves inner products is a linear isometry equivalence.
 
 ## Main results
@@ -29,9 +29,9 @@ isomorphism that preserves inner products is a linear isometry equivalence.
   with coefficients `T` lies in `CubicRigidity.orbit (E n)`; `embed_mem_orbit_iff` is the same
   statement for cubics.
 * `cone_iff`, `embed_mem_cone_iff`: the same for the cones.
-* `orbit_eq_image`, `cone_eq_image`: the statement-side orbit and cone are the images under
-  `embed` of the proof-side ones.
-* `orbit_nonempty_iff_allowed`, `allowed_iff`: the statement-side orbit is nonempty exactly in
+* `orbit_eq_image`, `cone_eq_image`: the orbit and cone of the statement file are the images
+  under `embed` of those of the library.
+* `orbit_nonempty_iff_allowed`, `allowed_iff`: the orbit of the statement file is nonempty exactly in
   dimensions `5, 8, 14, 26`, and the two `allowed` predicates agree.
 * `infDist_cone`, `infDist_embed_orbit`, `infDist_embed_cone`: distances to the orbit and the cone
   are the same on both sides.
@@ -109,7 +109,7 @@ end Generic
 /-! ### The real model -/
 
 /-- The real symmetric matrix of a point of the real model of cartan-cubic-planes, as an element of
-the statement-side real model. -/
+the real model of the statement file. -/
 def realModelMap : Peirce.RealTracelessSymmetric3 →ₗ[ℝ] RealModel where
   toFun x := ⟨⟨Peirce.realTraceMatrix x, by
       have h := ((Peirce.realTraceMatrix_range (Peirce.realTraceMatrix x)).1 ⟨x, rfl⟩).1
@@ -142,7 +142,7 @@ theorem realModelMap_surjective : Function.Surjective realModelMap := by
 /-! ### The complex model -/
 
 /-- The complex Hermitian matrix of a point of the complex model of cartan-cubic-planes, as an
-element of the statement-side complex model. The additive and module structures of the source are
+element of the complex model of the statement file. The additive and module structures of the source are
 named explicitly as those coming from its inner product space structure, so that this map has the
 same type as the comparison expected in `cartanForm_iff_pullback` (the submodule structures are
 definitionally equal, but unifying them unfolds the complex matrix entries and is very slow). -/
@@ -199,7 +199,7 @@ theorem rtrace_eq_re_trace (A : Matrix (Fin 3) (Fin 3) (Quaternion ℝ)) :
   simp [QuaternionicMUB.rtrace, Matrix.trace, Fin.sum_univ_three]
 
 /-- The quaternionic Hermitian matrix of a point of the quaternionic model of cartan-cubic-planes,
-as an element of the statement-side quaternionic model. -/
+as an element of the quaternionic model of the statement file. -/
 def quatModelMap : QuaternionicMUB.TracelessHilbert →ₗ[ℝ] QuatModel where
   toFun x := ⟨⟨QuaternionicMUB.traceMat x, QuaternionicMUB.traceMat_hermitian x⟩,
     quaternion_trace_eq_zero (QuaternionicMUB.traceMat_hermitian x)
@@ -232,7 +232,7 @@ theorem quatModelMap_surjective : Function.Surjective quatModelMap := by
 /-! ### The octonionic model -/
 
 /-- The octonionic Hermitian coordinates of a point of the native Albert model of
-cartan-cubic-planes (`Challenge.Bridge.albertModel`), as an element of the statement-side model. -/
+cartan-cubic-planes (`Challenge.Bridge.albertModel`), as an element of the model of the statement file. -/
 def albertModelMap : NativeTraceless →ₗ[ℝ] Challenge.CartanRigidity.TracelessHermitian3 :=
   (Challenge.Bridge.albertModel : NativeTraceless ≃ₗ[ℝ] Challenge.TracelessHermitian3).toLinearMap
 
@@ -240,7 +240,7 @@ def albertModelMap : NativeTraceless →ₗ[ℝ] Challenge.CartanRigidity.Tracel
 theorem albertModelMap_surjective : Function.Surjective albertModelMap :=
   Challenge.Bridge.albertModel.surjective
 
-/-- The statement-side Jordan product is that of cartan-cubic-planes' Challenge (same text). -/
+/-- The Jordan product of the statement file is that of cartan-cubic-planes' Challenge (same text). -/
 theorem jordanMul_eq_challenge (x y : Hermitian3) :
     jordanMul x y = Challenge.jordanMul x y := by
   unfold jordanMul Challenge.jordanMul hermitianMatrix Challenge.hermitianMatrix octMatrixMul
@@ -248,7 +248,7 @@ theorem jordanMul_eq_challenge (x y : Hermitian3) :
     Challenge.octScalar
   rfl
 
-/-- The statement-side Jordan trace is that of cartan-cubic-planes' Challenge (same text). -/
+/-- The Jordan trace of the statement file is that of cartan-cubic-planes' Challenge (same text). -/
 theorem jordanTrace_eq_challenge (x : Hermitian3) :
     jordanTrace x = Challenge.jordanTrace x := rfl
 
@@ -290,7 +290,7 @@ theorem realForm_iff (κ : SymmetricCubic V) :
     (fun a b => (Peirce.realTraceMatrix_inner a b).symm)
     (fun a => (Peirce.realCartanCubic_diagonal a).symm) κ
 
-/-- Complex case of `realForm_iff`, with the statement-side `ComplexCartanForm`. -/
+/-- Complex case of `realForm_iff`, with `ComplexCartanForm` of the statement file. -/
 theorem complexForm_iff (κ : SymmetricCubic V) :
     ComplexCartanForm (fun x => κ.apply x x x) (Real.sqrt 6) ↔
       ∃ J : V ≃ₗᵢ[ℝ] ThirteenPlanes.TracelessHermitian3,
@@ -332,7 +332,7 @@ theorem quatForm_iff (κ : SymmetricCubic V) :
       rw [Peirce.quaternionCartanCubic_diagonal, rtrace_eq_re_trace]
       rfl) κ
 
-/-- Octonionic case of `realForm_iff`, with the statement-side `AlbertCartanForm`. -/
+/-- Octonionic case of `realForm_iff`, with `AlbertCartanForm` of the statement file. -/
 theorem albertForm_iff (κ : SymmetricCubic V) :
     AlbertCartanForm (fun x => κ.apply x x x) (Real.sqrt 6) ↔
       ∃ J : V ≃ₗᵢ[ℝ] NativeTraceless, κ = Peirce.nativeCartanCubic.pullback J.toLinearMap :=
@@ -355,7 +355,7 @@ theorem eq_finrank_of_isometry {X : Type*} [NormedAddCommGroup X] [InnerProductS
     (J : E n ≃ₗᵢ[ℝ] X) : n = Module.finrank ℝ X := by
   rw [← J.toLinearEquiv.finrank_eq, finrank_euclideanSpace_fin]
 
-/-- Orbit membership of an array through any cubic with the same diagonal. -/
+/-- Orbit membership of an array through any cubic with the same cubic form. -/
 theorem mem_orbit_iff_of_cubic {T : Tensor n} (hT : Sym T) (κ : SymmetricCubic (E n))
     (hc : ∀ x, cubic T x = κ.apply x x x) :
     T ∈ Challenge.CartanRigidity.orbit n ↔ κ ∈ CubicRigidity.orbit (E n) := by
@@ -437,7 +437,7 @@ theorem embed_mem_cone_iff (κ : SymmetricCubic (E n)) :
     embed n κ ∈ Challenge.CartanRigidity.cone n ↔ κ ∈ CubicRigidity.cone (E n) := by
   rw [cone_iff (sym_embed κ), toCubic_embed]
 
-/-- The two predicates `allowed` (statement side and proofs) agree. -/
+/-- The two predicates `allowed` (of the statement file and of the library) agree. -/
 theorem allowed_iff : Challenge.CartanRigidity.allowed n ↔ CubicRigidity.allowed n := Iff.rfl
 
 /-- The coordinate orbit is nonempty exactly in the Cartan dimensions `5, 8, 14, 26`. -/

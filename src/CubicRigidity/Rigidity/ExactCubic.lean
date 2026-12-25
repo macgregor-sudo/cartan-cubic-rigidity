@@ -3,7 +3,7 @@ module
 public import CubicRigidity.Rigidity.ExactCubic.NormalForm
 
 /-!
-# The exact cubic and its cost (Lemma 5.7, (5.10))
+# The exact cubic and its distance from `T` (Lemma 5.7, (5.10))
 
 This module proves the statement `ExactCubicRule`. For a unit vector `e` with a frame
 `e⊥ = U ⊕ V`, `dim U = 2m`, `dim V = m + 1`, `m > 0`, and an exact pencil `Q`:
@@ -100,7 +100,7 @@ variable {F}
 normal-form cubic `C` of any symmetric pencil `Q` and all orthonormal bases `(uᵢ)` of `U` and
 `(vⱼ)` of `V`,
 `‖T − C‖² = (a − 1)² + 3‖A − A₀‖² + ‖S‖² + (9/4) Σⱼ ‖P(vⱼ) − Q(vⱼ)‖²`, where `A₀ = ½ ⊕ (−1)`,
-`S` collects the blocks `UUU, UVV, VVV` with all placements and `P` is the compressed pencil.
+`S` collects the blocks `UUU, UVV, VVV` with all placements and `P` is the pencil of (5.4).
 The blocks `eeU`, `eeV` vanish because `T(e,e) = a e`, the block `eUV` vanishes because `A`
 preserves `U`, and the block `UUV` of `T − C` is `(√3/2)(P − Q)`, counted three times. -/
 theorem costcubic (he : ‖e‖ = 1) {Q : F.V →ₗ[ℝ] Module.End ℝ F.U}

@@ -8,7 +8,7 @@ public import CubicRigidity.Main.Assembly
 /-!
 # Theorem A in coordinates
 
-Theorem A of the paper for nonzero real symmetric cubic tensors `T` on `ℝⁿ`, `n ≥ 3`, in the coordinate
+Theorem A of the paper for nonzero real symmetric trilinear forms `T` on `ℝⁿ`, `n ≥ 3`, in the coordinate
 form of the compared statement (`Challenge.CartanRigidity.theorem_A`):
 
 * the averaging bound `‖T‖²/N ≤ sup_{‖x‖=1} ‖T(x,x)‖²` (Proposition 3.3), with equality exactly on
@@ -43,7 +43,7 @@ open Metric Set Filter Topology
 namespace Challenge.CartanRigidity
 
 /-- **Theorem A from the rigidity corollary.** Peak, equality, uniform distance, sharp dimension
-gap and its attainment, for real symmetric cubic tensors on `ℝⁿ`, `n ≥ 3`, assuming the
+gap and its attainment, for real symmetric trilinear forms on `ℝⁿ`, `n ≥ 3`, assuming the
 rigidity corollary (Corollary 5.10) in the form `RigidityRule`. The text after the hypothesis
 `hr` is that of the compared statement. -/
 theorem _root_.CubicRigidity.theorem_A_of (hr : CubicRigidity.RigidityRule)

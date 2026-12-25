@@ -6,7 +6,7 @@ public import CubicRigidity.Contracts.Rigidity
 # Sharp pencil bounds at a maximizer
 
 At a unit maximizer `e` of the cubic form `f_T`, with a frame `e⊥ = U ⊕ V` satisfying the
-splitting, block and pencil specifications of §5, the compressed pencil `P = F.pencil`
+splitting, block and pencil specifications of §5, the pencil `P = F.pencil` of (5.4)
 (`⟪P(v)u, w⟫ = 2T(u,w,v)/√3`) satisfies the sharp bounds of `SharpPencilSpec`:
 
 * `⟪Ax, x⟫ ≤ 0.502 a ‖x‖²` on `U`, where `A = T(e,·)` and `a = f_T(e)`;
@@ -382,7 +382,7 @@ section Interval
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {T : SymmetricCubic E} {δ : ℝ} {e : E} {F : Frame T e}
 
-/-- Under the standing hypotheses the reference value is one and
+/-- Under the standing hypotheses the averaging bound `r_T` is one and
 `|‖T(x,x)‖² − ‖x‖⁴| ≤ δ ‖x‖⁴`. -/
 theorem abs_norm_squareMap_sq_sub_le_of_standing (hSt : Standing T δ) (x : E) :
     |‖T.squareMap x‖ ^ 2 - ‖x‖ ^ 4| ≤ δ * ‖x‖ ^ 4 := by

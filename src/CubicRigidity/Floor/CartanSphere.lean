@@ -33,9 +33,9 @@ factor `√6`; their normalization therefore agrees with the paper's (the conver
 ## Method
 
 Harmonicity is proved once for every cubic with Cartan's normal form in marked coordinates
-`(α, β, u, p, q)` (`traceFree_of_cartanNormalForm`): in the orthonormal frame adapted to these
+`(α, β, u, p, q)` (`traceFree_of_cartanNormalForm`): in the orthonormal basis adapted to these
 coordinates the trace of `C(x, ·)` is a sum of explicit coefficients which cancel. The vector
-square of the real model is checked in the same frame; the other three come from the square laws
+square of the real model is checked in the same basis; the other three come from the square laws
 of the package. The norm follows from the sphere mean of `‖C(x,x)‖²`
 (`ThirteenPlanes.sphereAverage_norm_squareMap_sq`) without coordinates. The classification is
 `ThirteenPlanes.Peirce.harmonicRoundCubic_identification` applied at a unit idempotent.
@@ -128,7 +128,7 @@ theorem norm_sq_of_traceFree_of_norm_squareMap [Nontrivial V] (T : SymmetricCubi
   classical
   let e := stdOrthonormalBasis ℝ V
   have hmean := sphereAverage_norm_squareMap_sq e T
-  -- On the unit sphere the field energy is identically one.
+  -- On the unit sphere the squared length `‖T(x,x)‖²` is identically one.
   have hone : sphereAverage (fun x : V => ‖T.squareMap x‖ ^ 2) = 1 := by
     rw [sphereAverage_congr_sphere (g := fun _ : V => (1 : ℝ)) (fun x hx => by
       rw [hsq, hx]; norm_num), sphereAverage_const]
@@ -160,7 +160,7 @@ def cartanFrame {ι : Type*} [Fintype ι] (f : OrthonormalBasis ι ℝ K) :
       (Sum.elim (fun i => (0, 0, 0, f i, 0)) (fun i => (0, 0, 0, 0, f i))))
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ K] in
-/-- In marked coordinates with the direct-sum metric, the adapted frame is orthonormal. -/
+/-- In marked coordinates with the direct-sum metric, the adapted basis vectors are orthonormal. -/
 theorem orthonormal_cartanFrame {ι : Type*} [Fintype ι] (e : CartanCoordinates K ≃ₗ[ℝ] V)
     (hpair : ∀ x y : CartanCoordinates K,
       ⟪e x, e y⟫ = x.a * y.a + x.minusPair y + x.halfPair y)
@@ -172,7 +172,7 @@ theorem orthonormal_cartanFrame {ι : Type*} [Fintype ι] (e : CartanCoordinates
     CartanCoordinates.b, CartanCoordinates.first, CartanCoordinates.second,
     CartanCoordinates.third, CartanCoordinates.minusPair, CartanCoordinates.halfPair]
 
-/-- The orthonormal basis of `V` given by the adapted frame of marked coordinates. -/
+/-- The orthonormal basis of `V` given by the adapted basis of marked coordinates. -/
 def cartanFrameBasis {ι : Type*} [Fintype ι] (e : CartanCoordinates K ≃ₗ[ℝ] V)
     (hpair : ∀ x y : CartanCoordinates K,
       ⟪e x, e y⟫ = x.a * y.a + x.minusPair y + x.halfPair y)
@@ -217,7 +217,7 @@ theorem traceFree_of_cartanNormalForm (h : SymmetricCubic V)
   let b := cartanFrameBasis e hC.pairing f
   intro x
   obtain ⟨t, rfl⟩ := e.surjective x
-  -- The trace is the sum of the diagonal coefficients `C(x, b_j, b_j)` in the adapted frame.
+  -- The trace is the sum of the diagonal coefficients `C(x, b_j, b_j)` in the adapted basis.
   rw [SymmetricCubic.trace_eq_sum_inner b]
   have hterm (j : Fin 2 ⊕ Fin (Module.finrank ℝ K) ⊕ Fin (Module.finrank ℝ K) ⊕
       Fin (Module.finrank ℝ K)) :
@@ -271,7 +271,7 @@ theorem norm_squareMap_sqrt_six_smul {V : Type*} [NormedAddCommGroup V] [InnerPr
   ring
 
 /-- Real Cartan cubic, paper Lemma 3.2: `‖C(x,x)‖ = ‖x‖²`. Checked in the
-orthonormal frame of Cartan's marked coordinates. -/
+orthonormal basis of Cartan's marked coordinates. -/
 theorem realCartan_norm_squareMap (x : RealTracelessSymmetric3) :
     ‖realCartanCubic.squareMap x‖ = ‖x‖ ^ 2 := by
   have hC := cartanCoordinateConditions_of_normalForm realCartanCubic realCartanEquiv

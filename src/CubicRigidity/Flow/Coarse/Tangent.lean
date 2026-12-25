@@ -13,9 +13,9 @@ where `T(e,e) = a e`:
 * `fourDefect_ee_of_eig`: `3 G(e,e,x,y) = (2λλ' + aλ − 1)⟪x,y⟫` for eigenvectors `x, y ⊥ e`
   (so `3 G_eeWW = 2A² + aA − I`);
 * `fourDefect_e_of_eig`: `G(e,x,y,z) = ((λ_x + λ_y + λ_z)/3) T(x,y,z)` (the mean eigenvalue
-  multiplies each tangent cubic entry).
+  multiplies each entry of `T` orthogonal to `e`).
 
-From these, in a frame basis of eigenvectors:
+From these, in an adapted basis of eigenvectors:
 
 * `sum_sq_fourDefect_ee`: `Σ G(e,e,w,w')² = (1/9) Σ_w (2λ_w² + aλ_w − 1)²`;
 * `sum_sq_fourDefect_e_ge`: with eigenvalues within `0.09` of `1/2` on `U` and of `−1` on `V`,
@@ -71,7 +71,7 @@ theorem fourDefect_ee_of_eig (he : ‖e‖ = 1) (hsq : T.squareMap e = cubicForm
     real_inner_comm y x]
   ring
 
-/-- **The mean eigenvalue multiplies the tangent cubic:**
+/-- **The mean eigenvalue multiplies the entries of `T` orthogonal to `e`:**
 `G(e,x,y,z) = ((λ_x + λ_y + λ_z)/3) T(x,y,z)` for eigenvectors orthogonal to `e`. -/
 theorem fourDefect_e_of_eig {x y z : E} {lx ly lz : ℝ} (hex : ⟪e, x⟫ = 0) (hey : ⟪e, y⟫ = 0)
     (hez : ⟪e, z⟫ = 0) (hx : T.L e x = lx • x) (hy : T.L e y = ly • y)
@@ -91,7 +91,7 @@ theorem fourDefect_e_of_eig {x y z : E} {lx ly lz : ℝ} (hex : ⟪e, x⟫ = 0) 
   rw [h1, h2, h3]
   ring
 
-/-! ### In a frame basis of eigenvectors -/
+/-! ### In an adapted basis of eigenvectors -/
 
 section Frame
 

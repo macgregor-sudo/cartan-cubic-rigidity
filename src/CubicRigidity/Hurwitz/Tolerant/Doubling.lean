@@ -14,13 +14,13 @@ Squared-norm bounds for `L` pass to the adjoint and hence to the doubled operato
 ## Main results
 
 * `CubicRigidity.dblOp`, `CubicRigidity.grading`, `CubicRigidity.inlL`, `CubicRigidity.inrL`:
-  the block operators and the two slot inclusions.
+  the block operators and the inclusions of the two summands.
 * `CubicRigidity.dblOp_adjoint_isSymmetric`: the doubled operator is symmetric.
 * `CubicRigidity.grading_mul_dblOp`: it anticommutes with the grading.
 * `CubicRigidity.le_norm_sq_adjoint` and `CubicRigidity.norm_sq_adjoint_le`: the bounds
   `c ‖w‖² ≤ ‖L w‖² ≤ C ‖w‖²` also hold for the adjoint.
 * `CubicRigidity.hs_half_of_anticommute`: for a symmetric operator anticommuting with the
-  grading, the squared Hilbert–Schmidt sum over the second slot equals that over the first.
+  grading, the squared Frobenius sum over the second summand equals that over the first.
 -/
 
 @[expose] public section
@@ -39,16 +39,16 @@ def dblOp (A B : W →ₗ[ℝ] W) : Module.End ℝ (WithLp 2 (W × W)) :=
   (WithLp.linearEquiv 2 ℝ (W × W)).symm.toLinearMap ∘ₗ
     LinearMap.prod (A ∘ₗ WithLp.sndₗ 2 ℝ W W) (B ∘ₗ WithLp.fstₗ 2 ℝ W W)
 
-/-- The grading `(u₁, u₂) ↦ (u₁, -u₂)` on `W ⊕₂ W`. -/
+/-- The operator `(u₁, u₂) ↦ (u₁, -u₂)` on `W ⊕₂ W`, called the grading in this file. -/
 def grading : Module.End ℝ (WithLp 2 (W × W)) :=
   (WithLp.linearEquiv 2 ℝ (W × W)).symm.toLinearMap ∘ₗ
     LinearMap.prod (WithLp.fstₗ 2 ℝ W W) (-WithLp.sndₗ 2 ℝ W W)
 
-/-- The inclusion of the first slot, `y ↦ (y, 0)`. -/
+/-- The inclusion of the first summand, `y ↦ (y, 0)`. -/
 def inlL : W →ₗ[ℝ] WithLp 2 (W × W) :=
   (WithLp.linearEquiv 2 ℝ (W × W)).symm.toLinearMap ∘ₗ LinearMap.inl ℝ W W
 
-/-- The inclusion of the second slot, `y ↦ (0, y)`. -/
+/-- The inclusion of the second summand, `y ↦ (0, y)`. -/
 def inrL : W →ₗ[ℝ] WithLp 2 (W × W) :=
   (WithLp.linearEquiv 2 ℝ (W × W)).symm.toLinearMap ∘ₗ LinearMap.inr ℝ W W
 
@@ -85,19 +85,19 @@ theorem ext_fst_snd {u v : WithLp 2 (W × W)} (h₁ : u.fst = v.fst) (h₂ : u.s
   have : WithLp.ofLp u = WithLp.ofLp v := Prod.ext h₁ h₂
   simpa using congrArg (WithLp.toLp 2) this
 
-/-- The inner product on `W ⊕₂ W` is the sum of the slot inner products. -/
+/-- The inner product on `W ⊕₂ W` is the sum of the inner products in the two summands. -/
 theorem inner_eq_fst_snd (u v : WithLp 2 (W × W)) :
     ⟪u, v⟫_ℝ = ⟪u.fst, v.fst⟫_ℝ + ⟪u.snd, v.snd⟫_ℝ := rfl
 
 omit [InnerProductSpace ℝ W] in
-/-- The squared norm on `W ⊕₂ W` is the sum of the slot squared norms. -/
+/-- The squared norm on `W ⊕₂ W` is the sum of the squared norms in the two summands. -/
 theorem norm_sq_eq_fst_snd (u : WithLp 2 (W × W)) : ‖u‖ ^ 2 = ‖u.fst‖ ^ 2 + ‖u.snd‖ ^ 2 :=
   WithLp.prod_norm_sq_eq_of_L2 u
 
-/-- The first-slot inclusion is isometric. -/
+/-- The inclusion of the first summand is isometric. -/
 @[simp] theorem norm_inlL (y : W) : ‖inlL y‖ = ‖y‖ := WithLp.norm_toLp_fst 2 W W y
 
-/-- The second-slot inclusion is isometric. -/
+/-- The inclusion of the second summand is isometric. -/
 @[simp] theorem norm_inrL (y : W) : ‖inrL y‖ = ‖y‖ := WithLp.norm_toLp_snd 2 W W y
 
 /-- The doubled operator anticommutes with the grading. -/
@@ -236,7 +236,7 @@ theorem sum_inner_sq_eq_norm_sq {ι : Type*} [Fintype ι] (e : OrthonormalBasis 
   rw [real_inner_comm a (e k)]; ring
 
 omit [FiniteDimensional ℝ W] in
-/-- An operator anticommuting with the grading maps the second slot into the first:
+/-- An operator anticommuting with the grading maps the second summand into the first:
 `(S (0, y))₂ = 0`. -/
 theorem snd_apply_inrL_of_anticommute {S : Module.End ℝ (WithLp 2 (W × W))}
     (hG : grading * S = -(S * grading)) (y : W) : (S (inrL y)).snd = 0 := by
@@ -251,7 +251,7 @@ theorem snd_apply_inrL_of_anticommute {S : Module.End ℝ (WithLp 2 (W × W))}
   exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
 
 omit [FiniteDimensional ℝ W] in
-/-- An operator anticommuting with the grading maps the first slot into the second:
+/-- An operator anticommuting with the grading maps the first summand into the second:
 `(S (y, 0))₁ = 0`. -/
 theorem fst_apply_inlL_of_anticommute {S : Module.End ℝ (WithLp 2 (W × W))}
     (hG : grading * S = -(S * grading)) (y : W) : (S (inlL y)).fst = 0 := by
@@ -265,12 +265,12 @@ theorem fst_apply_inlL_of_anticommute {S : Module.End ℝ (WithLp 2 (W × W))}
 
 omit [FiniteDimensional ℝ W] in
 /-- A symmetric operator `S` on `W ⊕₂ W` anticommuting with the grading: the squared images of
-the second-slot basis vectors have the same total as those of the first-slot basis vectors. -/
+the basis vectors of the second summand have the same total as those of the first. -/
 theorem hs_half_of_anticommute {ι : Type*} [Fintype ι] (e : OrthonormalBasis ι ℝ W)
     (S : Module.End ℝ (WithLp 2 (W × W))) (hS : S.IsSymmetric)
     (hG : grading * S = -(S * grading)) :
     ∑ j, ‖S (inrL (e j))‖ ^ 2 = ∑ j, ‖S (inlL (e j))‖ ^ 2 := by
-  -- `S` maps each slot into the other one.
+  -- `S` maps each summand into the other one.
   have hr := snd_apply_inrL_of_anticommute hG
   have hl := fst_apply_inlL_of_anticommute hG
   -- Expand both sides in the basis and exchange the order of summation.

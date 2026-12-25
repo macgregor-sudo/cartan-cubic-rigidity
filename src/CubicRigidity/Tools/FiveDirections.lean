@@ -11,13 +11,14 @@ Let `U`, `V` be finite-dimensional real inner product spaces with `finrank U = 2
 (`CubicRigidity.pencil_dim`).
 
 For an exact pencil (`P v ^ 2 = ‖v‖²`) this is a consequence of the classification of real
-Clifford modules, or of Adams's theorem on vector fields on spheres (Adams 1962, Theorem 1.1)
-in the form used by the paper. Here only linear algebra is used:
+Clifford modules, or of Adams's theorem on vector fields on spheres (Adams 1962, Theorem 1.1).
+Here only linear algebra is used:
 
-* Repair one coefficient direction at a time with the sign step of
+* Treat one coefficient direction at a time with the sign step of
   `CubicRigidity.Tools.SignStep` (`CubicRigidity.exists_repair`). Up to five steps give successive
   lower ratios `.69 → .65 → .60 → .53 → .42 → .21`. They produce pairwise anticommuting
-  symmetric involutions and a residual pencil anticommuting with them. Its slices at
+  symmetric involutions and a residual pencil, on the directions not yet treated, anticommuting
+  with them. Its slices at
   nonzero parameters remain nonsingular.
 * For `m ≥ 3`, `I = J₂ J₃` and `K = J₂ J₄` are anticommuting skew complex structures on the
   `+1` space of `J₁`, which has dimension `m`; quaternionic four-frames `x, I x, K x, I K x`
@@ -415,13 +416,13 @@ theorem two_mul_finrank_le_of_exchange (P : V →ₗ[ℝ] Module.End ℝ U) {a B
 
 end Evaluation
 
-/-! ### One repair step -/
+/-! ### One sign step -/
 
 section Repair
 
 variable [FiniteDimensional ℝ U]
 
-/-- One repair step (the sign step of `CubicRigidity.Tools.SignStep` at a unit direction).
+/-- One step: the sign step of `CubicRigidity.Tools.SignStep` at a unit direction.
 From a symmetric pencil with `Bounds P a B` on a nonzero space `V`, there are a symmetric
 involution `J` (the sign of one slice) and a symmetric residual pencil `Q` on a hyperplane `W`
 of `V` with `Bounds Q a' B` for any `a' ≤ a - (1 - a)² / (4 a)`, anticommuting with `J`. Every
@@ -500,15 +501,15 @@ variable [FiniteDimensional ℝ U] [FiniteDimensional ℝ V]
 `finrank V = m + 1`, `0 < m`, and let `P : V →ₗ[ℝ] Module.End ℝ U` have symmetric values with
 `0.69 B ‖v‖² ‖u‖² ≤ ‖P v u‖² ≤ B ‖v‖² ‖u‖²`, `0 < B`. Then `m ∈ {1, 2, 4, 8}`.
 
-For exact pencils this is classical (Hurwitz 1923, Radon 1922; Adams 1962, Theorem 1.1, in
-the form used by the paper). The proof here repairs up to five coefficient directions with
+For exact pencils this is classical (Hurwitz 1923, Radon 1922). In Lemma 5.5
+the paper uses Bott and Milnor 1958, Corollary 1, or Adams 1962, Theorem 1.1. The proof here treats up to five coefficient directions with
 the sign step and counts dimensions of joint sign spaces. -/
 theorem pencil_dim (m : ℕ) (B : ℝ) (P : V →ₗ[ℝ] Module.End ℝ U) (hm : 0 < m) (hB : 0 < B)
     (hU : finrank ℝ U = 2 * m) (hV : finrank ℝ V = m + 1) (hP : ∀ v, (P v).IsSymmetric)
     (hb : Bounds P (69 / 100) B) : m = 1 ∨ m = 2 ∨ m = 4 ∨ m = 8 := by
   by_cases hm3 : m < 3
   · omega
-  -- Four repair steps: `J₁, …, J₄` and the residual pencil `Q₄`.
+  -- Four sign steps: `J₁, …, J₄` and the residual pencil `Q₄`.
   obtain ⟨J₁, W₁, Q₁, hd₁, hJ₁s, hJ₁, hQ₁s, hb₁, hJ₁Q₁, ht₁⟩ :=
     exists_repair P hP (a' := 65 / 100) (by norm_num) hB (ladder_69_65 le_rfl) hb (by omega)
   obtain ⟨J₂, W₂, Q₂, hd₂, hJ₂s, hJ₂, hQ₂s, hb₂, hJ₂Q₂, ht₂⟩ :=
@@ -544,7 +545,7 @@ theorem pencil_dim (m : ℕ) (B : ℝ) (P : V →ₗ[ℝ] Module.End ℝ U) (hm 
   rw [hS] at hframe
   by_cases hm5 : m < 5
   · omega
-  -- A fifth repair step: `J₅` and the residual pencil `Q₅` on a space of dimension `m - 4`.
+  -- A fifth sign step: `J₅` and the residual pencil `Q₅` on a space of dimension `m - 4`.
   obtain ⟨J₅, W₅, Q₅, hd₅, -, hJ₅, -, hb₅, hJ₅Q₅, ht₅⟩ :=
     exists_repair Q₄ hQ₄s (a' := 21 / 100) (by norm_num) hB (ladder_42_21 le_rfl) hb₄
       (by omega)

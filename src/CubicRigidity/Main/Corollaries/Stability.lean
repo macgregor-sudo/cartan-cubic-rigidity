@@ -6,7 +6,7 @@ public import CubicRigidity.Floor.Ternary.Axis
 public import CubicRigidity.Flow.Lojasiewicz
 
 /-!
-# Unconditional forms of the gap, stability and rigidity statements
+# Unconditional forms of the gap theorem, the distance bound and the rigidity corollary
 
 The statements `GapRule`, `StabRule`, `RigidityRule` and `TernaryRule` are proved
 (`CubicRigidity.Main.Assembly`, `CubicRigidity.Floor.Ternary`). This file restates the printed

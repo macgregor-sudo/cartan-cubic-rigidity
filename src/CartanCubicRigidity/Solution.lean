@@ -34,8 +34,8 @@ theorem theorem_A (n : ℕ) (hn : 3 ≤ n) :
       (n = 3 → deviation T = 1/14) ∧ (4 ≤ n → 1/14 < deviation T)) :=
   CubicRigidity.theorem_A n hn
 
-/-- B. Global lower bound, off-dimension gaps, existence and uniqueness, monotonicity and convergence.
-The distance concerns the starting shape. The length concerns the whole shape trajectory. -/
+/-- B. Global lower bound, gaps in dimensions other than 5, 8, 14 and 26, existence and uniqueness,
+monotonicity and convergence. The distance concerns the starting shape. The length concerns the whole shape trajectory. -/
 theorem theorem_B (n : ℕ) (hn : 3 ≤ n) (T : Tensor n) (hT : Sym T) :
     floorA n ≤ A T ∧ (A T = floorA n ↔ ∃ C ∈ orbit n, T = scale n • C) ∧
     (¬ allowed n → 1 / (66 * ((n : ℝ) + 10)^2) < A T - floorA n) ∧
@@ -52,7 +52,7 @@ theorem theorem_B (n : ℕ) (hn : 3 ≤ n) (T : Tensor n) (hT : Sym T) :
           eVariationOn (shape ∘ u) (Ici 0) ≤ ENNReal.ofReal (2/3 * Real.sqrt (X T)))) :=
   CubicRigidity.theorem_B n hn T hT
 
-/-- Tolerant composition. A relative error at most `31/169` already forces the dimension.
+/-- Tolerant Hurwitz theorem. A relative error at most `31/169` already forces the dimension.
 One exact product realizes both distance bounds, including their small-error specializations. -/
 theorem tolerant_hurwitz (d : ℕ) (hd : 1 ≤ d) (μ : ProductMap d) (ε : ℝ)
     (h : ∀ x y, |‖μ x y‖ ^ 2 - ‖x‖ ^ 2 * ‖y‖ ^ 2| ≤ ε * ‖x‖ ^ 2 * ‖y‖ ^ 2) :
